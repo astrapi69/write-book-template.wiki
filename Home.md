@@ -3,11 +3,17 @@
 ## Introduction
 Welcome to the **Write-Book-Template** repository! This template provides an intuitive structure for writing and managing book projects, ensuring ease of use and consistency across different types of publications.
 
-## Getting Started
-### Cloning the Repository
-To get started, clone the repository using:
-```sh
-git clone <repository-url>
+### 1️⃣ Create Your Book Repository from this Template
+
+- Click on the green **`Use this template`** button at the top of this repository page.
+- Choose **`Create a new repository`**.
+- Enter a name for your new book repository and complete the setup.
+
+Then, clone your newly created repository to your local machine:
+
+```bash
+git clone https://github.com/YOUR_USERNAME/YOUR_BOOK_REPO.git
+cd YOUR_BOOK_REPO
 ```
 
 ### Setting Up
