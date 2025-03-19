@@ -23,7 +23,7 @@ Ensure you have the following dependencies installed:
 - Python (optional, for automation scripts)
 
 ## How to Write
-Refer to [`[how-to-write.md](https://github.com/astrapi69/write-book-template/blob/main/how-to-write.md)`](how-to-write.md) for detailed guidelines on:
+Refer to [how-to-write.md](https://github.com/astrapi69/write-book-template/wiki/How-to-Write-a-Book) for detailed guidelines on:
 - Structuring chapters
 - Formatting best practices
 - Managing images and references
