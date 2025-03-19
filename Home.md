@@ -29,7 +29,7 @@ Refer to [how-to-write-a-book.md](https://github.com/astrapi69/write-book-templa
 - Managing images and references
 
 ## Creating Project Documentation
-Follow the steps outlined in [`[create-project-documentation.md](https://github.com/astrapi69/write-book-template/wiki/Generate-Project-Structure) to:
+Follow the steps outlined in [create-project-documentation.md](https://github.com/astrapi69/write-book-template/wiki/Generate-Project-Structure) to:
 - Organize project documentation effectively
 - Use consistent formatting and metadata
 
