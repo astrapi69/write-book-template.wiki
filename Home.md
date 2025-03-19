@@ -34,7 +34,7 @@ Follow the steps outlined in [`[create-project-documentation.md](https://github.
 - Use consistent formatting and metadata
 
 ## Exporting Documentation
-The repository includes methods for exporting documentation. Read [`[full-export-documentation.md](https://github.com/astrapi69/write-book-template/blob/main/full-export-documentation.md)`](full-export-documentation.md) for details on:
+The repository includes methods for exporting documentation. Read [full-export-documentation.md](https://github.com/astrapi69/write-book-template/wiki/Automatically-Export-Book) for details on:
 - Supported formats (PDF, HTML, etc.)
 - Tools and scripts to assist with exporting
 
