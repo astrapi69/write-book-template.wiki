@@ -30,15 +30,16 @@ brew install pandoc calibre
 
 ## 2. Create a New Book Project
 
-(Preconditions: You created your own repository as described in the [introduction section](https://github.com/astrapi69/write-book-template/wiki#1%EF%B8%8F%E2%83%A3-create-your-book-repository-from-this-template).)<br/>
-Run the following script to generate a structured project directory:
+✅ Precondition: You’ve already created your own repository based on this [template](https://github.com/astrapi69/write-book-template/wiki#1%EF%B8%8F%E2%83%A3-create-your-book-repository-from-this-template).
+
+Run the following script to automatically generate a well-structured directory layout for your book project:
 
 ```bash
 chmod +x create_project_structure.sh
 ./create_project_structure.sh
 ```
 
-This will create:
+This will create the following structure (replace book-project/ with your actual repository name):
 
 ```
 book-project/
