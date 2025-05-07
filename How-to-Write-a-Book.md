@@ -138,7 +138,7 @@ Enhance your book readability by adding:
 
 ---
 
-For detailed usage of the export script, see the [documentation for `full_export_book.py`](full-export-documentation.md).
+For detailed usage of the export script, see the [documentation for `full_export_book.py`](https://github.com/astrapi69/write-book-template/wiki/Automatically-Export-Book).
 
 ---
 
