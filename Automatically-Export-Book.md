@@ -261,7 +261,123 @@ For any issues, check `export.log` or open an issue in the repository.
 ✔ **Works seamlessly with Poetry**
 ✔ **Now supports flexible EPUB covers**
 ✔ **Drop-in ready for the `write-book-template` project**  
-✔ **Extendable for MOBI, HTML, PDF styles, etc.**  
+✔ **Extendable for MOBI, HTML, PDF styles, etc.** 
+
+* * *
+
+🆕 New Features
+---------------
+
+### 🎨 Add a Cover Image to EPUB Output
+
+You can now pass a custom cover image for EPUB output using the `--cover` argument:
+
+```bash
+poetry run full-export --format=epub --cover=assets/covers/cover-image.jpg
+```
+
+✅ Requirements:
+
+* Accepted formats: `.jpg`, `.jpeg`, `.png`
+    
+* Path should be relative to the project root (or absolute)
+    
+
+If you omit the `--cover` flag, the EPUB will be generated without an embedded cover image.
+
+* * *
+
+### 🚀 Built-in Shortcuts (Optional Scripts)
+
+You can run predefined export scenarios using the following shortcuts:
+
+```bash
+poetry run export-epub
+```
+
+→ Exports the book only as EPUB.
+
+```bash
+poetry run export-epub-with-cover
+```
+
+→ Exports the book as EPUB with the default cover located at `assets/covers/cover-image.jpg`.
+
+These are defined in `scripts/shortcuts.py` and linked in `pyproject.toml`:
+
+```python
+from scripts.full_export_book import main as export_main
+import sys
+
+def epub_only():
+    sys.argv = ["full-export", "--format=epub"]
+    export_main()
+
+def epub_with_cover():
+    sys.argv = [
+        "full-export",
+        "--format=epub",
+        "--cover=./assets/covers/cover-image.jpg"
+    ]
+    export_main()
+```
+
+### ✨ How to Extend `shortcuts.py`
+
+You can freely add more shortcut functions to suit your workflow.  
+For example, to create a shortcut for PDF-only export:
+
+```python
+def pdf_only():
+    sys.argv = ["full-export", "--format=pdf"]
+    export_main()
+```
+
+Then register it in `pyproject.toml`:
+
+```toml
+[tool.poetry.scripts]
+export-pdf = "scripts.shortcuts:pdf_only"
+```
+
+* * *
+
+### 💠 Emoji Replacement for KDP Compliance
+
+To avoid issues with unsupported characters in EPUB/PDF uploads (especially for Kindle), use the emoji cleanup tool:
+
+```bash
+poetry run replace-emojis
+```
+
+This script:
+
+* Replaces emojis in Markdown files with safe printable symbols
+    
+* Processes files inside `front-matter`, `chapters`, and `back-matter`
+    
+* Uses `scripts/emoji_map.py` as its replacement reference
+    
+
+### 🧩 How to Extend `emoji_map.py`
+
+You can easily add new emoji mappings in `scripts/emoji_map.py`.
+
+Example addition:
+
+```python
+EMOJI_MAP = {
+    ...
+    "📱": "⌁",    # Smartphone icon → symbol
+    "💡": "⚡",    # Lightbulb icon → lightning bolt
+}
+```
+
+Just rerun `poetry run replace-emojis` and the new replacements will apply.
+
+* * *
+
+ 
 
 🚀 **Now ready for use in any book project!** 🚀  
 
