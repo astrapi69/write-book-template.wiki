@@ -230,7 +230,11 @@ choco install pandoc  # Windows
     
 
 ### **3️⃣ Images Missing**
-
+If you see:
+```
+[WARNING] This document format requires a nonempty <title> element.
+```
+Ensure `config/metadata.yaml` exists.  
 * Use absolute paths by default (`--skip-images` off)
     
 * Ensure referenced files exist in `assets/`
@@ -239,7 +243,7 @@ choco install pandoc  # Windows
 ### **4️⃣ Pandoc Metadata Warning**
 
 Ensure `config/metadata.yaml` exists.  
-If missing, the script will **auto-generate** a fallback file.
+If missing, the script will **automatically generate** a default one.
 
 ---
 
