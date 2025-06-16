@@ -4,11 +4,13 @@
 The `full_export_book.py` script automates the export of a book into multiple formats (**Markdown, PDF, EPUB, DOCX**) using **Pandoc**.
 
 ### ✨ Features
+
 👉 Converts **relative image paths** to **absolute paths** before export  
 👉 Handles **both Markdown images (`![alt](path)`) and HTML `<img>` tags**  
 👉 Exports book content into multiple formats using **Pandoc**  
 👉 Converts **absolute paths back to relative paths** after export  
 👉 Supports **custom arguments** for flexible execution  
+👉 **Optional EPUB cover image support via `--cover` parameter**  
 👉 **Poetry integration**: Run via `poetry run full-export`
 
 ---
@@ -97,21 +99,47 @@ poetry run full-export --format pdf,epub
 
 ---
 
-### **3️⃣ Skip Image Processing**
+### **3️⃣ Add a Cover to EPUB**
+
+Use the `--cover` option to specify a cover image for the EPUB:
+
+```bash
+poetry run full-export --format=epub --cover=assets/covers/cover.jpg
+```
+
+📌 Notes:
+
+* Only applies to **EPUB** export
+    
+* If used without `--format=epub`, it will be ignored
+    
+* Supported formats: `.jpg`, `.jpeg`, `.png`
+    
+
+* * *
+
+### **4️⃣ Skip Image Processing**
+
 If images are already correctly linked, you can **skip image conversion**:
+
 ```bash
 poetry run full-export --skip-images
 ```
+
 🚀 **Use case:** Faster builds when testing content changes.
 
----
+* * *
 
-## 📃 Logs
+📃 Logs
+-------
+
 All logs are saved in `export.log`.  
 To view logs in real-time:
+
 ```bash
 tail -f export.log
 ```
+
 If errors occur, check `export.log` for debugging.
 
 ---
@@ -192,21 +220,26 @@ brew install pandoc  # macOS
 choco install pandoc  # Windows
 ```
 
-### **2️⃣ Images Not Found in PDF/EPUB**
-- Ensure images exist in `assets/`
-- Try running with **absolute paths enabled**:
-  ```bash
-  poetry run full-export
-  ```
-- Verify image paths inside your Markdown files.
+### **2️⃣ Cover Not Showing in EPUB**
 
-### **3️⃣ Pandoc Metadata Warning**
-If you see:
-```
-[WARNING] This document format requires a nonempty <title> element.
-```
+* Ensure you pass `--cover=...`
+    
+* Use `.jpg` or `.png`
+    
+* Use an EPUB reader like **Calibre** or **Thorium** to verify
+    
+
+### **3️⃣ Images Missing**
+
+* Use absolute paths by default (`--skip-images` off)
+    
+* Ensure referenced files exist in `assets/`
+    
+
+### **4️⃣ Pandoc Metadata Warning**
+
 Ensure `config/metadata.yaml` exists.  
-If missing, the script will **automatically generate** a default one.
+If missing, the script will **auto-generate** a fallback file.
 
 ---
 
@@ -222,6 +255,9 @@ For any issues, check `export.log` or open an issue in the repository.
 ✔ **Optimized for flexibility**  
 ✔ **Fully compatible with `write-book-template`**  
 ✔ **Works seamlessly with Poetry**
+✔ **Now supports flexible EPUB covers**
+✔ **Drop-in ready for the `write-book-template` project**  
+✔ **Extendable for MOBI, HTML, PDF styles, etc.**  
 
 🚀 **Now ready for use in any book project!** 🚀  
 
