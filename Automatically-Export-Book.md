@@ -1,7 +1,9 @@
 # Full Export Book Script Documentation
 
 ## 📚 Overview
-The `full_export_book.py` script automates the export of a book into multiple formats (**Markdown, PDF, EPUB, DOCX**) using **Pandoc**.
+
+The `full_export_book.py` script automates the export of a book into multiple formats (**Markdown, PDF, EPUB, DOCX**)
+using **Pandoc**.
 
 ### ✨ Features
 
@@ -16,24 +18,33 @@ The `full_export_book.py` script automates the export of a book into multiple fo
 ---
 
 ## ❓ Why Convert Paths to Absolute?
+
 ### 🔍 **The Problem**
+
 Pandoc **does not always resolve relative paths correctly**, especially when exporting to:
+
 - **PDF (via LaTeX)**
 - **EPUB (due to internal resource handling)**
 - **DOCX (for embedded images)**
 
 Example **problematic image reference**:
+
 ```markdown
 ![Figure 1](../../assets/figures/diagram.png)
 ```
+
 This may result in **broken references or missing images**.
 
 ### ✅ **The Solution**
+
 Before export, the script **automatically converts** all image paths to **absolute paths**:
+
 ```markdown
 ![Figure 1](/absolute/path/to/assets/figures/diagram.png)
 ```
+
 This ensures:
+
 - **No missing images** in **PDF, EPUB, and DOCX**
 - **Platform-independent behavior** (Windows, macOS, Linux)
 - **Correct image embedding across formats**
@@ -43,26 +54,35 @@ After export, the script **restores relative paths** to keep the Markdown clean.
 ---
 
 ## 🚀 Installation & Requirements
+
 ### **1️⃣ Install Pandoc**
+
 Ensure **Pandoc** is installed:  
 🔗 [https://pandoc.org/installing.html](https://pandoc.org/installing.html)
+
 ```bash
 pandoc --version
 ```
 
 ### **2️⃣ Install Python & Poetry**
+
 Ensure **Python 3.13+** and **Poetry** are installed:
+
 ```bash
 python3 --version
 poetry --version
 ```
+
 If Poetry is not installed:
+
 ```bash
 pip install poetry
 ```
 
 ### **3️⃣ Install Dependencies**
+
 Run:
+
 ```bash
 poetry install
 ```
@@ -70,11 +90,15 @@ poetry install
 ---
 
 ## 🛠 How to Use
+
 ### **1️⃣ Default Export (All Formats)**
+
 ```bash
 poetry run full-export
 ```
+
 This will:
+
 - Convert images to **absolute paths**
 - Compile the book into **Markdown, PDF, EPUB, and DOCX**
 - Restore **relative paths** after export
@@ -82,17 +106,22 @@ This will:
 ---
 
 ### **2️⃣ Export Specific Formats**
+
 Specify formats using `--format` (comma-separated):
+
 ```bash
 poetry run full-export --format pdf,epub
 ```
+
 **Available formats:**
+
 - `markdown` (GitHub Flavored Markdown)
 - `pdf`
 - `epub`
 - `docx`
 
 Example: **Export only PDF and EPUB**
+
 ```bash
 poetry run full-export --format pdf,epub
 ```
@@ -110,11 +139,10 @@ poetry run full-export --format=epub --cover=assets/covers/cover.jpg
 📌 Notes:
 
 * Only applies to **EPUB** export
-    
+
 * If used without `--format=epub`, it will be ignored
-    
+
 * Supported formats: `.jpg`, `.jpeg`, `.png`
-    
 
 * * *
 
@@ -145,6 +173,7 @@ If errors occur, check `export.log` for debugging.
 ---
 
 ## 📂 Project Structure
+
 ```plaintext
 book-project/
 │── manuscript/
@@ -208,12 +237,17 @@ book-project/
 ---
 
 ## ⚠️ Troubleshooting
+
 ### **1️⃣ Pandoc Not Found**
+
 If you see:
+
 ```bash
 Command 'pandoc' not found
 ```
+
 Install Pandoc:
+
 ```bash
 sudo apt install pandoc  # Ubuntu/Debian
 brew install pandoc  # macOS
@@ -223,22 +257,24 @@ choco install pandoc  # Windows
 ### **2️⃣ Cover Not Showing in EPUB**
 
 * Ensure you pass `--cover=...`
-    
+
 * Use `.jpg` or `.png`
-    
+
 * Use an EPUB reader like **Calibre** or **Thorium** to verify
-    
 
 ### **3️⃣ Images Missing**
+
 If you see:
+
 ```
 [WARNING] This document format requires a nonempty <title> element.
 ```
-Ensure `config/metadata.yaml` exists.  
+
+Ensure `config/metadata.yaml` exists.
+
 * Use absolute paths by default (`--skip-images` off)
-    
+
 * Ensure referenced files exist in `assets/`
-    
 
 ### **4️⃣ Pandoc Metadata Warning**
 
@@ -248,20 +284,23 @@ If missing, the script will **automatically generate** a default one.
 ---
 
 ## 🎉 Final Notes
-This script **automates the entire export process**, making it easy for any user to generate a **professional-quality book**! 📚🌟
+
+This script **automates the entire export process**, making it easy for any user to generate a **professional-quality
+book**! 📚🌟
 
 For any issues, check `export.log` or open an issue in the repository.
 
 ---
 
 ### ✅ **This version:**
+
 ✔ **Includes all recent improvements**  
 ✔ **Optimized for flexibility**  
 ✔ **Fully compatible with `write-book-template`**  
 ✔ **Works seamlessly with Poetry**
 ✔ **Now supports flexible EPUB covers**
 ✔ **Drop-in ready for the `write-book-template` project**  
-✔ **Extendable for MOBI, HTML, PDF styles, etc.** 
+✔ **Extendable for MOBI, HTML, PDF styles, etc.**
 
 * * *
 
@@ -279,9 +318,8 @@ poetry run full-export --format=epub --cover=assets/covers/cover-image.jpg
 ✅ Requirements:
 
 * Accepted formats: `.jpg`, `.jpeg`, `.png`
-    
+
 * Path should be relative to the project root (or absolute)
-    
 
 If you omit the `--cover` flag, the EPUB will be generated without an embedded cover image.
 
@@ -289,14 +327,15 @@ If you omit the `--cover` flag, the EPUB will be generated without an embedded c
 
 ### ⚡ Quick Export Shortcuts (`shortcuts.py`)
 
-To speed up your workflow, you can use predefined export shortcuts implemented in `scripts/shortcuts.py`. These functions wrap common export tasks using Python, bypassing the need to type full commands every time.
+To speed up your workflow, you can use predefined export shortcuts implemented in `scripts/shortcuts.py`. These
+functions wrap common export tasks using Python, bypassing the need to type full commands every time.
 
 #### 📋 Available Shortcuts
 
 Each function is mapped in `pyproject.toml` under `[tool.poetry.scripts]`, so you can run them like any CLI tool:
 
 | Shortcut                               | Description                                             |
-| -------------------------------------- | ------------------------------------------------------- |
+|----------------------------------------|---------------------------------------------------------|
 | `poetry run export-epub`               | Export the book as **EPUB** only                        |
 | `poetry run export-markdown`           | Export the book as **Markdown** only                    |
 | `poetry run export-epub-with-cover`    | Export EPUB with a **cover image**                      |
@@ -304,7 +343,8 @@ Each function is mapped in `pyproject.toml` under `[tool.poetry.scripts]`, so yo
 | `poetry run export-all-with-cover`     | Export **PDF**, **EPUB (with cover)**, and **DOCX**     |
 
 ⚠️ **Warning**:  
-The `export-print-version-epub` shortcut will **automatically run `git restore .`** at the end to reset all file changes (like link stripping or emoji replacements).  
+The `export-print-version-epub` shortcut will **automatically run `git restore .`** at the end to reset all file
+changes (like link stripping or emoji replacements).  
 👉 Be sure to **commit or stash** your changes before running it to avoid losing uncommitted work.
 
 These shortcuts internally invoke the main export scripts and simulate CLI arguments using `sys.argv`.
@@ -317,6 +357,7 @@ These shortcuts internally invoke the main export scripts and simulate CLI argum
 def export_epub():
     sys.argv = ["full-export", "--format=epub"]
     export_main()
+
 
 def export_epub_with_cover():
     sys.argv = [
@@ -367,11 +408,10 @@ poetry run replace-emojis
 This script:
 
 * Replaces emojis in Markdown files with safe printable symbols
-    
+
 * Processes files inside `front-matter`, `chapters`, and `back-matter`
-    
+
 * Uses `scripts/emoji_map.py` as its replacement reference
-    
 
 ### 🧩 How to Extend `emoji_map.py`
 
@@ -382,8 +422,8 @@ Example addition:
 ```python
 EMOJI_MAP = {
     ...
-    "📱": "⌁",    # Smartphone icon → symbol
-    "💡": "⚡",    # Lightbulb icon → lightning bolt
+"📱": "⌁",  # Smartphone icon → symbol
+"💡": "⚡",  # Lightbulb icon → lightning bolt
 }
 ```
 
@@ -391,7 +431,7 @@ Just rerun `poetry run replace-emojis` and the new replacements will apply.
 
 * * *
 
- 
+
 
 🚀 **Now ready for use in any book project!** 🚀  
 
