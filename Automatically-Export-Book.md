@@ -287,48 +287,48 @@ If you omit the `--cover` flag, the EPUB will be generated without an embedded c
 
 * * *
 
-### 🚀 Built-in Shortcuts (Optional Scripts)
+### ⚡ Quick Export Shortcuts (`shortcuts.py`)
 
-You can run predefined export scenarios using the following shortcuts:
+To speed up your workflow, you can use predefined export shortcuts implemented in `scripts/shortcuts.py`. These functions wrap common export tasks using Python, bypassing the need to type full commands every time.
 
-```bash
-poetry run export-epub
-```
+#### 📋 Available Shortcuts
 
-→ Exports the book only as EPUB.
+Each function is mapped in `pyproject.toml` under `[tool.poetry.scripts]`, so you can run them like any CLI tool:
 
-```bash
-poetry run export-epub-with-cover
-```
+| Shortcut | Description |
+| --- | --- |
+| `poetry run export-epub` | Export the book as **EPUB** only |
+| `poetry run export-markdown` | Export the book as **Markdown** only |
+| `poetry run export-epub-with-cover` | Export EPUB with a **cover image** |
+| `poetry run export-print-version-epub` | Run the print-version build pipeline (EPUB only) |
+| `poetry run export-all-with-cover` | Export **PDF**, **EPUB (with cover)**, and **DOCX** |
 
-→ Exports the book as EPUB with the default cover located at `assets/covers/cover-image.jpg`.
+These shortcuts internally invoke the main export scripts and simulate CLI arguments using `sys.argv`.
 
-These are defined in `scripts/shortcuts.py` and linked in `pyproject.toml`:
+#### 🧠 Example: Shortcut Implementation
 
 ```python
-from scripts.full_export_book import main as export_main
-import sys
+# scripts/shortcuts.py
 
-def epub_only():
+def export_epub():
     sys.argv = ["full-export", "--format=epub"]
     export_main()
 
-def epub_with_cover():
+def export_epub_with_cover():
     sys.argv = [
         "full-export",
         "--format=epub",
-        "--cover=./assets/covers/cover-image.jpg"
+        "--cover=./assets/covers/cover.jpg"
     ]
     export_main()
 ```
 
-### ✨ How to Extend `shortcuts.py`
+#### 🛠 Extend with Custom Shortcuts
 
-You can freely add more shortcut functions to suit your workflow.  
-For example, to create a shortcut for PDF-only export:
+You can freely create your own shortcuts in the same file. For example, to export PDF only:
 
 ```python
-def pdf_only():
+def export_pdf():
     sys.argv = ["full-export", "--format=pdf"]
     export_main()
 ```
@@ -337,8 +337,18 @@ Then register it in `pyproject.toml`:
 
 ```toml
 [tool.poetry.scripts]
-export-pdf = "scripts.shortcuts:pdf_only"
+export-pdf = "scripts.shortcuts:export_pdf"
 ```
+
+#### ⚙️ CLI Dispatcher (Optional)
+
+You can also run shortcuts directly by name:
+
+```bash
+python scripts/shortcuts.py export_epub
+```
+
+This is made possible by the built-in command parser in the script.
 
 * * *
 
