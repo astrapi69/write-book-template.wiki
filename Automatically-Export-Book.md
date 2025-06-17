@@ -295,13 +295,17 @@ To speed up your workflow, you can use predefined export shortcuts implemented i
 
 Each function is mapped in `pyproject.toml` under `[tool.poetry.scripts]`, so you can run them like any CLI tool:
 
-| Shortcut | Description |
-| --- | --- |
-| `poetry run export-epub` | Export the book as **EPUB** only |
-| `poetry run export-markdown` | Export the book as **Markdown** only |
-| `poetry run export-epub-with-cover` | Export EPUB with a **cover image** |
-| `poetry run export-print-version-epub` | Run the print-version build pipeline (EPUB only) |
-| `poetry run export-all-with-cover` | Export **PDF**, **EPUB (with cover)**, and **DOCX** |
+| Shortcut                               | Description                                             |
+| -------------------------------------- | ------------------------------------------------------- |
+| `poetry run export-epub`               | Export the book as **EPUB** only                        |
+| `poetry run export-markdown`           | Export the book as **Markdown** only                    |
+| `poetry run export-epub-with-cover`    | Export EPUB with a **cover image**                      |
+| `poetry run export-print-version-epub` | Run the print-version build pipeline (**EPUB only**) ⚠️ |
+| `poetry run export-all-with-cover`     | Export **PDF**, **EPUB (with cover)**, and **DOCX**     |
+
+⚠️ **Warning**:  
+The `export-print-version-epub` shortcut will **automatically run `git restore .`** at the end to reset all file changes (like link stripping or emoji replacements).  
+👉 Be sure to **commit or stash** your changes before running it to avoid losing uncommitted work.
 
 These shortcuts internally invoke the main export scripts and simulate CLI arguments using `sys.argv`.
 
