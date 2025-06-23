@@ -1,0 +1,149 @@
+📘 Translate Markdown with DeepL – `translate_book_deepl.py`
+============================================================
+
+This script translates Markdown (`.md`) files using the DeepL Free API, **overwrites the original files**, and maintains a `.skiplist` to prevent duplicate work.
+
+* * *
+
+🚀 Features
+-----------
+
+* ✅ Translate single Markdown files or entire directories
+    
+* ✅ Overwrites original `.md` files
+    
+* ✅ Automatically skips and logs empty files
+    
+* ✅ `.skiplist` tracks already translated files
+    
+* ✅ Supports dry-run mode (no writing)
+    
+* ✅ Logs skipped files with reason to `logs/skipped.log`
+    
+* ✅ Reads DeepL API key from `.env` file
+    
+
+* * *
+
+📦 Setup
+--------
+
+1. **Install dependencies (via Poetry):**
+    
+
+```bash
+poetry install
+```
+
+2. **Set your DeepL API key in `.env`:**
+    
+
+```
+DEEPL_AUTH_KEY=your_deepl_api_key_here
+```
+
+3. **Make sure this line is in `.gitignore`:**
+    
+
+```gitignore
+.skiplist
+logs/
+.env
+```
+
+* * *
+
+🧑‍💻 CLI Usage
+---------------
+
+### Translate a single file:
+
+```bash
+poetry run translate-book-deepl \
+  --file manuscript/chapters/01-intro.md \
+  --target-lang DE
+```
+
+### Translate a full directory:
+
+```bash
+poetry run translate-book-deepl \
+  --base-dir manuscript/chapters \
+  --target-lang DE
+```
+
+### Simulate translation (dry run):
+
+```bash
+poetry run translate-book-deepl \
+  --file manuscript/chapters/01-intro.md \
+  --target-lang DE \
+  --dry-run
+```
+
+* * *
+
+⚙️ Options
+----------
+
+| Argument | Description | Example |
+| --- | --- | --- |
+| `--file` | Translate a specific Markdown file | `--file path/to/file.md` |
+| `--base-dir` | Translate all `.md` files recursively in folder | `--base-dir manuscript/` |
+| `--target-lang` | Language code to translate into (required) | `--target-lang DE` |
+| `--source-lang` | Language code to translate from (default: EN) | `--source-lang EN` |
+| `--dry-run` | Skip writing and `.skiplist` update | `--dry-run` |
+
+* * *
+
+📁 Files & Logs
+---------------
+
+### `.skiplist`
+
+* Tracks files already processed
+    
+* Used to skip files in future runs
+    
+
+### `logs/skipped.log`
+
+* Contains lines like:
+    
+    ```
+    skiplist: manuscript/chapters/01-intro.md
+    empty: manuscript/chapters/05-empty.md
+    not_found: manuscript/chapters/ghost.md
+    ```
+    
+
+* * *
+
+🧠 Best Practices
+-----------------
+
+* 🛡 **Protect your `.env`** — never commit it to Git
+    
+* ✍ **Commit translations** after verification
+    
+* 🧪 Use `--dry-run` before bulk operations
+    
+
+* * *
+
+✅ Example `.env` File
+---------------------
+
+```env
+DEEPL_AUTH_KEY=abc123-your-api-key
+```
+
+* * *
+
+📜 License
+----------
+
+MIT or same license as your project.  
+This script uses the DeepL Free API with a free limit of 500,000 characters/month.
+
+* * *
