@@ -147,3 +147,58 @@ MIT or same license as your project.
 This script uses the DeepL Free API with a free limit of 500,000 characters/month.
 
 * * *
+
+🧠 Bonus: Other Free Translation Alternatives
+---------------------------------------------
+
+If DeepL isn’t enough or you want fallback options, here are more tools:
+
+### 1. **LibreTranslate**
+
+* 🔓 Open-source, REST API
+    
+* Public instance: `https://libretranslate.com`
+    
+* Example:
+    
+
+```bash
+curl -X POST https://libretranslate.com/translate \
+-H 'Content-Type: application/json' \
+-d '{
+  "q": "Hello!",
+  "source": "en",
+  "target": "fr",
+  "format": "text"
+}'
+```
+
+### 2. **Argos Translate**
+
+* 🔒 100% offline/local translation
+    
+* Use in Python, no API key required
+    
+
+```bash
+pip install argostranslate
+```
+
+### 3. **MarianMT / OpenNMT (HuggingFace)**
+
+* 🧪 Best for custom/local AI setups
+    
+* Requires Python and GPU for best performance
+    
+* Self-hosted or offline use
+    
+
+* * *
+
+🏁 Conclusion
+-------------
+
+If you want to avoid the complexity and costs of Google Translate, the **DeepL Free API** is a fantastic choice—with generous limits, great quality, and ease of use. Combine it with **LibreTranslate** for fallback or **Argos Translate** for local, offline use.
+
+> ✨ Ready to build? Start with DeepL, and scale up with open-source alternatives when needed.
+
