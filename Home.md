@@ -20,7 +20,7 @@ cd YOUR_BOOK_REPO
 Ensure you have the following dependencies installed:
 - A markdown editor (e.g., VSCode, Typora)
 - Git for version control
-- Python (optional, for automation scripts)
+- Python (for automation scripts)
 
 ## How to Write
 Refer to [how-to-write-a-book.md](https://github.com/astrapi69/write-book-template/wiki/How-to-Write-a-Book) for detailed guidelines on:
