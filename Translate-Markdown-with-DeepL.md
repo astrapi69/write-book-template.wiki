@@ -83,6 +83,44 @@ poetry run translate-book-deepl \
 
 * * *
 
+🌍 Translate from German to English
+-----------------------------------
+
+By default, the script assumes the source language is English.  
+To translate **from German to English**, add the `--source-lang DE` flag:
+
+### Translate a directory (DE → EN):
+
+```bash
+poetry run translate-book-deepl \
+  --source-lang DE \
+  --target-lang EN \
+  --base-dir manuscript
+```
+
+### Translate a single file (DE → EN):
+
+```bash
+poetry run translate-book-deepl \
+  --source-lang DE \
+  --target-lang EN \
+  --file manuscript/chapters/01-intro.md
+```
+
+### Optional: Auto-detect source language (remove `--source-lang`)
+
+You can also remove the `--source-lang` flag to let DeepL auto-detect the language. This works well for longer texts:
+
+```bash
+poetry run translate-book-deepl \
+  --target-lang EN \
+  --base-dir manuscript
+```
+
+> 🧠 Tip: For short fragments or single lines, specifying `--source-lang DE` may improve accuracy.
+
+* * *
+
 ⚙️ Options
 ----------
 
@@ -91,7 +129,7 @@ poetry run translate-book-deepl \
 | `--file` | Translate a specific Markdown file | `--file path/to/file.md` |
 | `--base-dir` | Translate all `.md` files recursively in folder | `--base-dir manuscript/` |
 | `--target-lang` | Language code to translate into (required) | `--target-lang DE` |
-| `--source-lang` | Language code to translate from (default: EN) | `--source-lang EN` |
+| `--source-lang` | Language code to translate from (default: EN) | `--source-lang DE` |
 | `--dry-run` | Skip writing and `.skiplist` update | `--dry-run` |
 
 * * *
@@ -110,12 +148,12 @@ poetry run translate-book-deepl \
 
 * Contains lines like:
     
-    ```
-    skiplist: manuscript/chapters/01-intro.md
-    empty: manuscript/chapters/05-empty.md
-    not_found: manuscript/chapters/ghost.md
-    ```
-    
+
+```
+skiplist: manuscript/chapters/01-intro.md
+empty: manuscript/chapters/05-empty.md
+not_found: manuscript/chapters/ghost.md
+```
 
 * * *
 
@@ -159,8 +197,6 @@ If DeepL isn’t enough or you want fallback options, here are more tools:
     
 * Public instance: `https://libretranslate.com`
     
-* Example:
-    
 
 ```bash
 curl -X POST https://libretranslate.com/translate \
@@ -201,4 +237,3 @@ pip install argostranslate
 If you want to avoid the complexity and costs of Google Translate, the **DeepL Free API** is a fantastic choice—with generous limits, great quality, and ease of use. Combine it with **LibreTranslate** for fallback or **Argos Translate** for local, offline use.
 
 > ✨ Ready to build? Start with DeepL, and scale up with open-source alternatives when needed.
-
