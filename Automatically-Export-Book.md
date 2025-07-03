@@ -158,6 +158,56 @@ poetry run full-export --skip-images
 
 * * *
 
+### **5️⃣ Force EPUB 2 Format (Epubli Compatibility)**
+
+Some platforms like **Epubli** and the **Tolino network** still require **EPUB 2** instead of the newer EPUB 3 standard.
+
+To ensure compatibility, use the `--epub2` flag:
+
+```bash
+poetry run full-export --format=epub --cover=assets/covers/cover.jpg --epub2
+```
+
+✅ This will:
+
+* Instruct **Pandoc** to export the EPUB in **EPUB 2.0 format**
+    
+* Avoid common EPUB validation errors like:
+    
+    * `RSC-005` Invalid metadata
+        
+    * `OPF-092` Language tag issues (`Deutsch (de-DE)` → `de-DE`)
+        
+
+📌 Notes:
+
+* Only applies to **EPUB** output
+    
+* Has no effect on PDF, DOCX, or Markdown
+    
+* You can combine it with `--cover` and `--order`
+    
+
+Use this option **only** if your distribution platform explicitly requires EPUB 2.
+
+
+📖 **Need more details about EPUB 2?**
+
+Check the full guide here:  
+👉 [Export to EPUB 2 – Compatibility Guide](https://github.com/astrapi69/write-book-template/wiki/Export-to-EPUB-2)
+
+This page explains:
+
+* Why some platforms still require EPUB 2
+    
+* How to validate your EPUB file
+    
+* Common pitfalls and how to avoid them
+    
+* Tips for using `--epub2` effectively with Pandoc
+    
+* * *
+
 📃 Logs
 -------
 
