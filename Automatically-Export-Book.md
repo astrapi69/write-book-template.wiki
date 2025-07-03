@@ -13,6 +13,7 @@ using **Pandoc**.
 👉 Converts **absolute paths back to relative paths** after export  
 👉 Supports **custom arguments** for flexible execution  
 👉 **Optional EPUB cover image support via `--cover` parameter**  
+👉 **Auto-detects language from `metadata.yaml` (or override with `--lang`)**  
 👉 **Poetry integration**: Run via `poetry run full-export`
 
 ---
@@ -73,7 +74,7 @@ python3 --version
 poetry --version
 ```
 
-If Poetry is not installed:
+If Poetry is missing:
 
 ```bash
 pip install poetry
@@ -154,7 +155,7 @@ If images are already correctly linked, you can **skip image conversion**:
 poetry run full-export --skip-images
 ```
 
-🚀 **Use case:** Faster builds when testing content changes.
+🚀 Speeds up builds when you're not changing image paths.
 
 * * *
 
@@ -171,22 +172,22 @@ poetry run full-export --format=epub --cover=assets/covers/cover.jpg --epub2
 ✅ This will:
 
 * Instruct **Pandoc** to export the EPUB in **EPUB 2.0 format**
-    
+
 * Avoid common EPUB validation errors like:
-    
+
     * `RSC-005` Invalid metadata
-        
+
     * `OPF-092` Language tag issues (`Deutsch (de-DE)` → `de-DE`)
-        
+
 
 📌 Notes:
 
 * Only applies to **EPUB** output
-    
+
 * Has no effect on PDF, DOCX, or Markdown
-    
+
 * You can combine it with `--cover` and `--order`
-    
+
 
 Use this option **only** if your distribution platform explicitly requires EPUB 2.
 
@@ -199,20 +200,48 @@ Check the full guide here:
 This page explains:
 
 * Why some platforms still require EPUB 2
-    
+
 * How to validate your EPUB file
-    
+
 * Common pitfalls and how to avoid them
-    
+
 * Tips for using `--epub2` effectively with Pandoc
-    
+
+* * *
+
+### **6️⃣ Specify Language Metadata (Optional)**
+
+The script auto-detects the language from `config/metadata.yaml`.  
+However, you can override it:
+
+```bash
+poetry run full-export --lang de
+```
+
+🧠 Behavior:
+
+* If `--lang` is not provided, the script uses `lang:` from `metadata.yaml`
+
+* If both exist and mismatch, a **warning** is shown
+
+* If neither is set, defaults to `'en'`
+
+Example in `config/metadata.yaml`:
+
+```yaml
+title: "My Book"
+author: "Author Name"
+lang: "en"
+```
+
 * * *
 
 📃 Logs
 -------
 
-All logs are saved in `export.log`.  
-To view logs in real-time:
+All logs are saved in `export.log`.
+
+To monitor live:
 
 ```bash
 tail -f export.log
@@ -332,30 +361,19 @@ Ensure `config/metadata.yaml` exists.
 If missing, the script will **automatically generate** a default one.
 
 ---
+### Language mismatch warning?
 
-## 🎉 Final Notes
+You'll see:
 
-This script **automates the entire export process**, making it easy for any user to generate a **professional-quality
-book**! 📚🌟
+```
+⚠️⚠️⚠️ LANGUAGE MISMATCH DETECTED ⚠️⚠️⚠️
+Metadata file says: 'de' but CLI argument is: 'en'
+Using CLI argument value.
+```
 
-For any issues, check `export.log` or open an issue in the repository.
-
----
-
-### ✅ **This version:**
-
-✔ **Includes all recent improvements**  
-✔ **Optimized for flexibility**  
-✔ **Fully compatible with `write-book-template`**  
-✔ **Works seamlessly with Poetry**
-✔ **Now supports flexible EPUB covers**
-✔ **Drop-in ready for the `write-book-template` project**  
-✔ **Extendable for MOBI, HTML, PDF styles, etc.**
+This is just a warning. It still works, but you may want to keep it consistent.
 
 * * *
-
-🆕 New Features
----------------
 
 ### 🎨 Add a Cover Image to EPUB Output
 
@@ -407,7 +425,7 @@ Example addition:
 
 ```python
 EMOJI_MAP = {
-    ...
+  ...
 "📱": "⌁",  # Smartphone icon → symbol
 "💡": "⚡",  # Lightbulb icon → lightning bolt
 }
@@ -415,9 +433,23 @@ EMOJI_MAP = {
 
 Just rerun `poetry run replace-emojis` and the new replacements will apply.
 
+
+🎉 Final Notes
+--------------
+
+This script helps you create a **clean, professional, multi-format export** of your book with:
+
+* 📦 automatic asset handling
+
+* 🌍 multi-language metadata support
+
+* 💻 full CLI integration with Poetry
+
+* ✅ EPUB 2 compatibility for commercial distribution
+
+For emoji compatibility, cover images, and other enhancements, check the Wiki.
+
 * * *
-
-
 
 🚀 **Now ready for use in any book project!** 🚀  
 
