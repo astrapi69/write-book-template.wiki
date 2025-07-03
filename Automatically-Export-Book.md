@@ -1,9 +1,10 @@
-# Full Export Book Script Documentation
+Full Export Book Script Documentation
+=====================================
 
-## 📚 Overview
+📚 Overview
+-----------
 
-The `full_export_book.py` script automates the export of a book into multiple formats (**Markdown, PDF, EPUB, DOCX**)
-using **Pandoc**.
+The `full_export_book.py` script automates the export of a book into multiple formats (**Markdown, PDF, EPUB, DOCX**) using **Pandoc**.
 
 ### ✨ Features
 
@@ -13,51 +14,51 @@ using **Pandoc**.
 👉 Converts **absolute paths back to relative paths** after export  
 👉 Supports **custom arguments** for flexible execution  
 👉 **Optional EPUB cover image support via `--cover` parameter**  
+👉 **Auto-detects language from `metadata.yaml` (or override with `--lang`)**  
 👉 **Poetry integration**: Run via `poetry run full-export`
 
----
+* * *
 
-## ❓ Why Convert Paths to Absolute?
+❓ Why Convert Paths to Absolute?
+--------------------------------
 
 ### 🔍 **The Problem**
 
-Pandoc **does not always resolve relative paths correctly**, especially when exporting to:
+Pandoc does not always resolve relative paths correctly, especially when exporting to:
 
-- **PDF (via LaTeX)**
-- **EPUB (due to internal resource handling)**
-- **DOCX (for embedded images)**
+* **PDF (via LaTeX)**
+    
+* **EPUB (due to internal resource handling)**
+    
+* **DOCX (for embedded images)**
+    
 
-Example **problematic image reference**:
+Example problematic image reference:
 
 ```markdown
 ![Figure 1](../../assets/figures/diagram.png)
 ```
 
-This may result in **broken references or missing images**.
+This may result in broken references or missing images.
 
 ### ✅ **The Solution**
 
-Before export, the script **automatically converts** all image paths to **absolute paths**:
+Before export, the script automatically converts all image paths to absolute paths:
 
 ```markdown
 ![Figure 1](/absolute/path/to/assets/figures/diagram.png)
 ```
 
-This ensures:
+After export, relative paths are restored to keep your Markdown files clean and portable.
 
-- **No missing images** in **PDF, EPUB, and DOCX**
-- **Platform-independent behavior** (Windows, macOS, Linux)
-- **Correct image embedding across formats**
+* * *
 
-After export, the script **restores relative paths** to keep the Markdown clean.
-
----
-
-## 🚀 Installation & Requirements
+🚀 Installation & Requirements
+------------------------------
 
 ### **1️⃣ Install Pandoc**
 
-Ensure **Pandoc** is installed:  
+Ensure Pandoc is installed:  
 🔗 [https://pandoc.org/installing.html](https://pandoc.org/installing.html)
 
 ```bash
@@ -66,14 +67,12 @@ pandoc --version
 
 ### **2️⃣ Install Python & Poetry**
 
-Ensure **Python 3.13+** and **Poetry** are installed:
-
 ```bash
 python3 --version
 poetry --version
 ```
 
-If Poetry is not installed:
+If Poetry is missing:
 
 ```bash
 pip install poetry
@@ -81,15 +80,14 @@ pip install poetry
 
 ### **3️⃣ Install Dependencies**
 
-Run:
-
 ```bash
 poetry install
 ```
 
----
+* * *
 
-## 🛠 How to Use
+🛠 How to Use
+-------------
 
 ### **1️⃣ Default Export (All Formats)**
 
@@ -99,38 +97,35 @@ poetry run full-export
 
 This will:
 
-- Convert images to **absolute paths**
-- Compile the book into **Markdown, PDF, EPUB, and DOCX**
-- Restore **relative paths** after export
+* Convert images to absolute paths
+    
+* Compile the book into Markdown, PDF, EPUB, and DOCX
+    
+* Restore relative paths after export
+    
 
----
+* * *
 
 ### **2️⃣ Export Specific Formats**
 
-Specify formats using `--format` (comma-separated):
-
 ```bash
 poetry run full-export --format pdf,epub
 ```
 
-**Available formats:**
+Available formats:
 
-- `markdown` (GitHub Flavored Markdown)
-- `pdf`
-- `epub`
-- `docx`
+* `markdown`
+    
+* `pdf`
+    
+* `epub`
+    
+* `docx`
+    
 
-Example: **Export only PDF and EPUB**
-
-```bash
-poetry run full-export --format pdf,epub
-```
-
----
+* * *
 
 ### **3️⃣ Add a Cover to EPUB**
-
-Use the `--cover` option to specify a cover image for the EPUB:
 
 ```bash
 poetry run full-export --format=epub --cover=assets/covers/cover.jpg
@@ -138,286 +133,154 @@ poetry run full-export --format=epub --cover=assets/covers/cover.jpg
 
 📌 Notes:
 
-* Only applies to **EPUB** export
-
-* If used without `--format=epub`, it will be ignored
-
+* Only applies to EPUB
+    
 * Supported formats: `.jpg`, `.jpeg`, `.png`
+    
 
 * * *
 
 ### **4️⃣ Skip Image Processing**
 
-If images are already correctly linked, you can **skip image conversion**:
-
 ```bash
 poetry run full-export --skip-images
 ```
 
-🚀 **Use case:** Faster builds when testing content changes.
+🚀 Speeds up builds when you're not changing image paths.
 
 * * *
 
 ### **5️⃣ Force EPUB 2 Format (Epubli Compatibility)**
 
-Some platforms like **Epubli** and the **Tolino network** still require **EPUB 2** instead of the newer EPUB 3 standard.
-
-To ensure compatibility, use the `--epub2` flag:
-
 ```bash
 poetry run full-export --format=epub --cover=assets/covers/cover.jpg --epub2
 ```
 
-✅ This will:
+✅ Required by platforms like Tolino and Epubli.
 
-* Instruct **Pandoc** to export the EPUB in **EPUB 2.0 format**
-    
-* Avoid common EPUB validation errors like:
-    
-    * `RSC-005` Invalid metadata
-        
-    * `OPF-092` Language tag issues (`Deutsch (de-DE)` → `de-DE`)
-        
-
-📌 Notes:
-
-* Only applies to **EPUB** output
-    
-* Has no effect on PDF, DOCX, or Markdown
-    
-* You can combine it with `--cover` and `--order`
-    
-
-Use this option **only** if your distribution platform explicitly requires EPUB 2.
-
-
-📖 **Need more details about EPUB 2?**
-
-Check the full guide here:  
+📘 More details:  
 👉 [Export to EPUB 2 – Compatibility Guide](https://github.com/astrapi69/write-book-template/wiki/Export-to-EPUB-2)
 
-This page explains:
+* * *
 
-* Why some platforms still require EPUB 2
+### **6️⃣ Specify Language Metadata (Optional)**
+
+The script auto-detects the language from `config/metadata.yaml`.  
+However, you can override it:
+
+```bash
+poetry run full-export --lang de
+```
+
+🧠 Behavior:
+
+* If `--lang` is not provided, the script uses `lang:` from `metadata.yaml`
     
-* How to validate your EPUB file
+* If both exist and mismatch, a **warning** is shown
     
-* Common pitfalls and how to avoid them
+* If neither is set, defaults to `'en'`
     
-* Tips for using `--epub2` effectively with Pandoc
-    
+
+Example in `config/metadata.yaml`:
+
+```yaml
+title: "My Book"
+author: "Author Name"
+lang: "en"
+```
+
 * * *
 
 📃 Logs
 -------
 
-All logs are saved in `export.log`.  
-To view logs in real-time:
+All logs are saved in `export.log`.
+
+To monitor live:
 
 ```bash
 tail -f export.log
 ```
 
-If errors occur, check `export.log` for debugging.
+* * *
 
----
-
-## 📂 Project Structure
+📂 Project Structure
+--------------------
 
 ```plaintext
 book-project/
-│── manuscript/
+├── manuscript/
 │   ├── chapters/
-│   │   ├── 01-introduction.md
-│   │   ├── 02-chapter.md
-│   │   ├── ...
 │   ├── front-matter/
-│   │   ├── toc.md
-│   │   ├── preface.md
-│   │   ├── foreword.md
-│   │   ├── acknowledgments.md
 │   ├── back-matter/
-│   │   ├── about-the-author.md
-│   │   ├── appendix.md
-│   │   ├── bibliography.md
-│   │   ├── faq.md
-│   │   ├── glossary.md
-│   │   ├── index.md
 │   ├── figures/
-│   │   ├── fig1.png
-│   │   ├── fig2.svg
-│   │   ├── ...
 │   ├── tables/
-│   │   ├── table1.csv
-│   │   ├── table2.csv
-│   │   ├── ...
-│   ├── references.bib  # If using citations (e.g., BibTeX, APA, MLA formats supported)
-│── assets/ # Images, media, illustrations (for book content, cover design, and figures)
+├── assets/
 │   ├── covers/
-│   │   ├── cover-design.png
 │   ├── figures/
-│   │   ├── diagrams/
-│   │   ├── infographics/
-│── config/ # Project configuration (metadata, styling, and optional Pandoc settings)
-│   ├── metadata.yaml   # Title, author, ISBN, etc. (used for all formats: PDF, EPUB, MOBI)
-│   ├── styles.css      # Custom styles for PDF/eBook
-│   ├── template.tex    # LaTeX template (if needed)
-│── output/             # Compiled book formats
-│   ├── book.pdf
-│   ├── book.epub
-│   ├── book.mobi
-│   ├── book.docx
-│── scripts/ # Scripts and tools (initialize project, convert book, update metadata, and export formats)
-│   ├── convert_book.sh                # Converts Markdown to multiple formats
-│   ├── convert_img_tags.sh            # Converts the paths of the img tags
-│   ├── convert_to_absolute.sh         # Converts the relative paths to absolute paths of the md images
-│   ├── convert_to_relative.sh         # Converts back the absolute paths to relative paths of the md images
-│   ├── create_project_structure.sh    # Initializes project structure
-│   ├── full_export_book.py            # Exports book to all publishing formats with backup
-│   ├── metadata_values_example.json   # example metadata values json file
-│   ├── update_metadata_values.py      # Automates metadata population
-│── create-project-documentation.md           # Documentation for generate the project structure
-│── full-export-documentation.md              # Documentation the export
-│── how-to-write.md                           # Documentation how to use the project structure and save the files
-│── LICENSE                                   # If open-source
-│── pyproject.toml                            # Configuration file for poetry
-│── README.md                                 # Project description
+├── config/
+│   ├── metadata.yaml
+│   ├── styles.css
+│   ├── template.tex
+├── output/
+├── scripts/
+│   ├── convert_to_absolute.py
+│   ├── convert_to_relative.py
+│   ├── convert_img_tags.py
+│   ├── full_export_book.py
+│   ├── ...
+├── full-export-documentation.md
+├── README.md
 ```
 
----
+* * *
 
-## ⚠️ Troubleshooting
+⚠️ Troubleshooting
+------------------
 
-### **1️⃣ Pandoc Not Found**
-
-If you see:
-
-```bash
-Command 'pandoc' not found
-```
-
-Install Pandoc:
+### Pandoc not found?
 
 ```bash
-sudo apt install pandoc  # Ubuntu/Debian
 brew install pandoc  # macOS
+sudo apt install pandoc  # Debian/Ubuntu
 choco install pandoc  # Windows
 ```
 
-### **2️⃣ Cover Not Showing in EPUB**
+### EPUB cover not showing?
 
-* Ensure you pass `--cover=...`
+* Use `--cover=...`
+    
+* Use valid formats: `.jpg`, `.png`
+    
 
-* Use `.jpg` or `.png`
+### Language mismatch warning?
 
-* Use an EPUB reader like **Calibre** or **Thorium** to verify
-
-### **3️⃣ Images Missing**
-
-If you see:
+You'll see:
 
 ```
-[WARNING] This document format requires a nonempty <title> element.
+⚠️⚠️⚠️ LANGUAGE MISMATCH DETECTED ⚠️⚠️⚠️
+Metadata file says: 'de' but CLI argument is: 'en'
+Using CLI argument value.
 ```
 
-Ensure `config/metadata.yaml` exists.
-
-* Use absolute paths by default (`--skip-images` off)
-
-* Ensure referenced files exist in `assets/`
-
-### **4️⃣ Pandoc Metadata Warning**
-
-Ensure `config/metadata.yaml` exists.  
-If missing, the script will **automatically generate** a default one.
-
----
-
-## 🎉 Final Notes
-
-This script **automates the entire export process**, making it easy for any user to generate a **professional-quality
-book**! 📚🌟
-
-For any issues, check `export.log` or open an issue in the repository.
-
----
-
-### ✅ **This version:**
-
-✔ **Includes all recent improvements**  
-✔ **Optimized for flexibility**  
-✔ **Fully compatible with `write-book-template`**  
-✔ **Works seamlessly with Poetry**
-✔ **Now supports flexible EPUB covers**
-✔ **Drop-in ready for the `write-book-template` project**  
-✔ **Extendable for MOBI, HTML, PDF styles, etc.**
+This is just a warning. It still works, but you may want to keep it consistent.
 
 * * *
 
-🆕 New Features
----------------
+🎉 Final Notes
+--------------
 
-### 🎨 Add a Cover Image to EPUB Output
+This script helps you create a **clean, professional, multi-format export** of your book with:
 
-You can now pass a custom cover image for EPUB output using the `--cover` argument:
+* 📦 automatic asset handling
+    
+* 🌍 multi-language metadata support
+    
+* 💻 full CLI integration with Poetry
+    
+* ✅ EPUB 2 compatibility for commercial distribution
+    
 
-```bash
-poetry run full-export --format=epub --cover=assets/covers/cover-image.jpg
-```
-
-✅ Requirements:
-
-* Accepted formats: `.jpg`, `.jpeg`, `.png`
-
-* Path should be relative to the project root (or absolute)
-
-If you omit the `--cover` flag, the EPUB will be generated without an embedded cover image.
+For emoji compatibility, cover images, and other enhancements, check the Wiki.
 
 * * *
-
-### ⚡ Quick Export Shortcuts
-
-We've moved the shortcut documentation to its own dedicated page:
-
-👉 [View the Shortcut Reference →](https://github.com/astrapi69/write-book-template/wiki/Shortcuts)
-
-* * *
-
-### 💠 Emoji Replacement for KDP Compliance
-
-To avoid issues with unsupported characters in EPUB/PDF uploads (especially for Kindle), use the emoji cleanup tool:
-
-```bash
-poetry run replace-emojis
-```
-
-This script:
-
-* Replaces emojis in Markdown files with safe printable symbols
-
-* Processes files inside `front-matter`, `chapters`, and `back-matter`
-
-* Uses `scripts/emoji_map.py` as its replacement reference
-
-### 🧩 How to Extend `emoji_map.py`
-
-You can easily add new emoji mappings in `scripts/emoji_map.py`.
-
-Example addition:
-
-```python
-EMOJI_MAP = {
-    ...
-"📱": "⌁",  # Smartphone icon → symbol
-"💡": "⚡",  # Lightbulb icon → lightning bolt
-}
-```
-
-Just rerun `poetry run replace-emojis` and the new replacements will apply.
-
-* * *
-
-
-
-🚀 **Now ready for use in any book project!** 🚀  
-
