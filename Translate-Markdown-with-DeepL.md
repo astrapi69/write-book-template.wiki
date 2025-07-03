@@ -107,18 +107,6 @@ poetry run translate-book-deepl \
   --file manuscript/chapters/01-intro.md
 ```
 
-### Optional: Auto-detect source language (remove `--source-lang`)
-
-You can also remove the `--source-lang` flag to let DeepL auto-detect the language. This works well for longer texts:
-
-```bash
-poetry run translate-book-deepl \
-  --target-lang EN \
-  --base-dir manuscript
-```
-
-> 🧠 Tip: For short fragments or single lines, specifying `--source-lang DE` may improve accuracy.
-
 * * *
 
 ⚙️ Options
