@@ -260,6 +260,34 @@ book-export/
 
 ---
 
+### ❌ Error: Cannot find module 'puppeteer'
+
+If you see an error like this:
+```markdown
+Error: Cannot find module 'puppeteer'  
+Require stack:
+* /your/path/export-printable-book-pdf.js
+...
+```
+    
+✅ **Solution**: Run the following command in the same folder where your export scripts are located:
+
+```bash
+npm install puppeteer
+```
+
+💡 If you're using a monorepo or shared root folder, make sure your script is executed from the same level where `puppeteer` is installed.
+
+
+
+> Tip: You can also check if it's installed by running:
+> 
+> ```bash
+> npm ls puppeteer
+> ```
+
+* * *
+
 ✅ Tips for KDP Publishing
 -------------------------
 
