@@ -76,7 +76,7 @@ const puppeteer = require('puppeteer');
 const path = require('path');
 
 (async () => {
-    const filePath = path.resolve(__dirname, '../manuscript/chapters/printable-book.html'); // You can change this input file if needed
+    const filePath = path.resolve(__dirname, '../manuscript/chapters/printable-book.html');
     const browser = await puppeteer.launch();
     const page = await browser.newPage();
 
@@ -90,7 +90,7 @@ const path = require('path');
     await page.goto('file://' + filePath, {waitUntil: 'networkidle0'});
 
     await page.pdf({
-        path: '../output/lachende_hellenische_pferd_kinder_taschenbuch.pdf',
+        path: '../output/lachende_hellenische_pferd_kinder_taschenbuch.pdf', // You can change this input file if needed
         width: '8.875in',
         height: '8.875in',
         margin: {
