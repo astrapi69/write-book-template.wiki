@@ -286,6 +286,36 @@ npm install puppeteer
 > npm ls puppeteer
 > ```
 
+### ❌ Error: ENOENT: no such file or directory, open '../output/…'
+
+If you see this error:
+
+```
+
+Error: ENOENT: no such file or directory, open '../output/lachende_hellenische_pferd_kinder_taschenbuch.pdf'
+
+```
+
+✅ **Cause**: The output directory does not exist. Puppeteer cannot create it automatically.
+
+✅ **Fix**:
+
+Create the directory manually:
+
+```bash
+mkdir -p ../output
+```
+
+Or add this to the top of your script:
+
+```js
+const fs = require('fs');
+const path = require('path');
+fs.mkdirSync(path.resolve(__dirname, '../output'), { recursive: true });
+```
+
+> 💡 Tip: Always ensure your output directory exists before writing a PDF file.
+
 * * *
 
 ✅ Tips for KDP Publishing
