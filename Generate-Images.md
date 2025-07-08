@@ -1,7 +1,7 @@
 🖼 Generate and Inject Chapter Images
--------------------------------------
+=====================================
 
-This guide explains how to **automatically generate AI images** for your book and **inject** them into Markdown chapters. It also shows how to customize and fill in the pre-generated image prompt template included in the repository.
+This guide explains how to **automatically generate AI images** for your book and **inject** them into Markdown chapters. It now supports **custom prompt files**, **custom output directories**, and an optional **API key override** via CLI.
 
 * * *
 
@@ -10,7 +10,7 @@ This guide explains how to **automatically generate AI images** for your book an
 
 | Task | File / Script | Description |
 | --- | --- | --- |
-| 🧠 Generate images | `scripts/generate_images.py` | Uses DeepAI to create chapter illustrations from prompts |
+| 🧠 Generate images | `scripts/generate_images.py` | Uses DeepAI to create chapter illustrations from prompts; now supports `--prompt-file`, `--output-dir`, and `--api-key` |
 | ✍️ Inject into chapters | `scripts/inject_images.py` | Inserts `![image](...)` into chapter files |
 | 🧰 Use image prompt template | `scripts/data/image_prompt_generation_template.json` | Pre-generated JSON template for AI prompt creation |
 
@@ -28,7 +28,6 @@ project-root/
 ├── assets/
 │   ├── figures/
 │   │   ├── chapter_01_spaceship.png
-│   │   └── ...
 │   └── prompts/
 │       └── image_prompts.json
 ├── scripts/
@@ -53,17 +52,15 @@ project-root/
 poetry install
 ```
 
-2. **Set your DeepAI API key in `.env`**
+2. **Set your DeepAI API key in `.env` (fallback)**
     
 
 ```dotenv
 DEEPAI_API_KEY=your_deepai_key_here
 ```
 
-3. **Register CLI commands (optional)**
+3. **Optional: Register CLI commands**
     
-
-In your `pyproject.toml`:
 
 ```toml
 [tool.poetry.scripts]
@@ -73,44 +70,10 @@ inject-images = "scripts.inject_images:main"
 
 * * *
 
-🧰 Image Prompt Generation Template
------------------------------------
-
-The file `scripts/data/image_prompt_generation_template.json` is already created when initializing the repository. You can pass it to an AI (like ChatGPT) to generate meaningful prompts.
-
-### ✏️ Customize It
-
-You’ll find fields like:
-
-```json
-{
-  "project_name": "your_project_name",
-  "structure": {
-    "chapter_path": "manuscript/chapters/",
-    "assets_path": "assets/figures/",
-    "image_prompt_file": "scripts/data/image_prompts.json"
-  },
-  "image_generation": {
-    "style": "cinematic, sci-fi realism, moody lighting"
-  },
-  "tasks": [
-    {
-      "name": "Insert illustrations",
-      "description": "Add images to Markdown files below the chapter title..."
-    }
-  ],
-  ...
-}
-```
-
-🧠 You can use this as a **context file** for AI image prompt generation.
-
-* * *
-
 🧠 Step 1: Create Image Prompts
 -------------------------------
 
-Manually or with an AI, create your `image_prompts.json` file based on the template. Example:
+Manually or with AI, create a `.json` file like:
 
 ```json
 {
@@ -136,18 +99,21 @@ Manually or with an AI, create your `image_prompts.json` file based on the templ
 --------------------------
 
 ```bash
-poetry run generate-images
+python scripts/generate_images.py \
+  --prompt-file assets/prompts/image_prompts.json \
+  --output-dir assets/figures
 ```
 
-### 🧪 Dry-run
+### 🧪 Optional: Use a custom API key
 
 ```bash
-poetry run generate-images --dry-run
+python scripts/generate_images.py \
+  --prompt-file assets/prompts/image_prompts.json \
+  --output-dir assets/figures \
+  --api-key sk-your-deepai-key
 ```
 
-✅ Skips existing images  
-❌ Logs failures  
-🎨 Applies default style (from `settings.style`)
+If `--api-key` is not provided, it falls back to the `.env` variable.
 
 * * *
 
@@ -164,7 +130,7 @@ poetry run inject-images
 poetry run inject-images --dry-run
 ```
 
-📥 It injects lines like this below each `# Chapter` heading:
+It inserts image Markdown blocks like:
 
 ```markdown
 ![image](assets/chapter_01_spaceship_landing.png)
@@ -193,15 +159,15 @@ poetry run inject-images --dry-run
 ✅ Tips
 ------
 
-* Keep chapter files named like `01-chapter.md`, `02-chapter.md`, etc.
+* Use descriptive filenames: `chapter_01_...`, `chapter_02_...`
     
-* Ensure prompt filenames follow the format `chapter_01_...png`
+* Keep chapter files well-organized in `manuscript/chapters/`
     
-* Place generated images in `assets/figures/`
+* You can generate images for one chapter at a time using different `--prompt-file` and `--output-dir` values
     
-* Use dry-run modes when testing your prompt file or integration
+* Use `--api-key` to override or rotate between different accounts
     
-* You can reuse prompt templates for future books or translated versions
+* Reuse prompt templates across books and languages
     
 
 * * *
