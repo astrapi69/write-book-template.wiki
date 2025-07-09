@@ -36,6 +36,10 @@ python scripts/shortcuts.py export_epub
 
 > 📦 All export shortcuts are based on `scripts/full_export_book.py` or `scripts/print_version_build.py` logic.
 
+> ⚠️ **Warning:**  
+> The `export-print-version-epub` shortcut will automatically run `git restore .` at the end to reset all file changes (e.g., link stripping or emoji replacements).  
+> 👉 Be sure to **commit or stash your changes** before running it to avoid losing uncommitted work.
+
 * * *
 
 #### 🌍 Translation Shortcuts
