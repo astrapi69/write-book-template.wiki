@@ -1,63 +1,104 @@
+⚡ Quick Export & Utility Shortcuts (`shortcuts.py`)
+---------------------------------------------------
 
-⚡ Quick Export Shortcuts (`shortcuts.py`)
------------------------------------------
+To streamline your book development process, the project provides a collection of **predefined shortcut commands**. These are implemented in `scripts/shortcuts.py` and other modules, and exposed via the `[tool.poetry.scripts]` section of `pyproject.toml`.
 
-To speed up your workflow, you can use predefined export shortcuts implemented in `scripts/shortcuts.py`. These Python functions wrap common export tasks and are callable via CLI or programmatically.
+You can run these commands using Poetry:
+
+```bash
+poetry run export-epub
+poetry run update-metadata-values
+```
+
+Or directly via Python:
+
+```bash
+python scripts/shortcuts.py export_epub
+```
 
 * * *
 
-### 📋 Available Shortcuts
+### 🚀 Shortcut Commands (Registered in `pyproject.toml`)
 
-Each shortcut is registered in `pyproject.toml` under `[tool.poetry.scripts]`, so you can use them like any CLI tool:
+#### 📚 Book Export Shortcuts
+
+| Shortcut | Aliases | Description |
+| --- | --- | --- |
+| `export-epub` | `export-e` | Export book as EPUB |
+| `export-epub2` | `export-e2` | Export book as EPUB 2 format |
+| `export-epub-with-cover` | `export-ewc` | Export EPUB with cover image |
+| `export-epub2-with-cover` | `export-e2wc` | Export EPUB 2 with cover image |
+| `export-pdf` | `export-p` | Export book as PDF |
+| `export-docx` | `export-d` | Export book as DOCX |
+| `export-markdown` | `export-md` | Export book as plain Markdown |
+| `export-print-version-epub` | `export-pve` | Generate print-optimized EPUB version |
+| `export-all-with-cover` | — | Export all formats (PDF, EPUB with cover, DOCX) |
+
+> 📦 All export shortcuts are based on `scripts/full_export_book.py` or `scripts/print_version_build.py` logic.
+
+* * *
+
+#### 🌍 Translation Shortcuts
 
 | Shortcut | Description |
 | --- | --- |
-| `poetry run export-epub` | Export the book as EPUB only |
-| `poetry run export-epub-with-cover` | Export EPUB with a cover image |
-| `poetry run export-markdown` | Export the book as Markdown only |
-| `poetry run export-pdf` | Export the book as PDF only |
-| `poetry run export-docx` | Export the book as DOCX only |
-| `poetry run export-all-with-cover` | Export PDF, EPUB (with cover), and DOCX |
-| `poetry run export-print-version-epub` | Run the print-version build pipeline (EPUB only) ⚠️ |
-| `poetry run translate-manuscript-to-german` | Translate all Markdown files in `manuscript/` from English to German using DeepL |
-
-> ⚠️ **Warning:**  
-> The `export-print-version-epub` shortcut will automatically run `git restore .` at the end to reset all file changes (e.g., link stripping or emoji replacements).  
-> 👉 Be sure to **commit or stash your changes** before running it to avoid losing uncommitted work.
-
-All shortcuts internally simulate CLI arguments using `sys.argv` and call the corresponding export or translation logic.
+| `translate-book-deepl` | Translate Markdown files using DeepL API |
+| `translate-book-lmstudio` | Translate using a local LM Studio instance |
+| `translate_manuscript_to_german` | Shortcut to translate `manuscript/` to German via DeepL |
 
 * * *
 
-### 🧠 Example: Shortcut Implementations
+#### 🛠 Utility Shortcuts
+
+| Shortcut | Aliases | Description |
+| --- | --- | --- |
+| `init-book-project` | — | Initialize full book folder and metadata |
+| `init-bp` | — | Shortcut for init-book-project |
+| `update-metadata-values` | — | Update values in `metadata.yaml` |
+| `update-mdv` | — | Shortcut for update-metadata-values |
+| `create-chapters` | — | Create empty chapter files with optional start index |
+| `replace-emojis` | — | Replace emojis in Markdown files (print-safe conversion) |
+| `generate-images` | — | Generate chapter images via AI |
+| `inject-images` | — | Inject generated images into the Markdown chapters |
+
+* * *
+
+### 💡 About `shortcuts.py`
+
+The `scripts/shortcuts.py` file provides a CLI dispatcher and programmatic access to common workflows such as:
+
+* Exporting with or without cover
+    
+* Translating the manuscript
+    
+* Initializing projects
+    
+* Updating metadata
+    
+
+Example function:
 
 ```python
-def export_epub():
-    sys.argv = ["full-export", "--format=epub"]
-    export_main()
-
 def export_pdf():
-    sys.argv = ["full-export", "--format=pdf"]
-    export_main()
-
-def translate_manuscript_to_german():
-    sys.argv = ["translate-book-deepl", "--base-dir", "manuscript", "--target-lang", "DE"]
-    export_translate_book_deepl_main()
+    """Export the book as PDF"""
+    export("pdf")
 ```
 
-These functions live in `scripts/shortcuts.py` and make your workflows reproducible and less error-prone.
+It supports direct CLI execution:
+
+```bash
+python scripts/shortcuts.py export_epub
+```
 
 * * *
 
-### 🛠 Add Your Own Shortcuts
+### 🛠 Add Custom Shortcuts
 
-You can add new shortcut functions in the same file.  
-For example, to export to HTML:
+Add your own shortcut to `scripts/shortcuts.py`:
 
 ```python
 def export_html():
-    sys.argv = ["full-export", "--format=html"]
-    export_main()
+    export("html")
 ```
 
 Then register it in `pyproject.toml`:
@@ -66,17 +107,5 @@ Then register it in `pyproject.toml`:
 [tool.poetry.scripts]
 export-html = "scripts.shortcuts:export_html"
 ```
-
-* * *
-
-### ⚙️ Run via CLI Dispatcher
-
-You can also run any shortcut directly from the command line without using Poetry:
-
-```bash
-python scripts/shortcuts.py export_epub
-```
-
-This is possible thanks to the built-in CLI dispatcher in `shortcuts.py`.
 
 * * *
