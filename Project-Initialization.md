@@ -1,32 +1,30 @@
-### 🏗️ Initialize Book Project Structure
+# 🏗️ Initialize Book Project Structure
 
-> ⚠️ **Deprecated:** The shell script `create_project_structure.sh` is now deprecated.  
+> ⚠️ **Deprecated:** The shell script `create_project_structure.sh` is now deprecated.
 > ✅ Please use the new **Python-based initializer** instead: `init_book_project.py`
 
-#### ✅ Why switch to the Python script?
+---
+
+## ✅ Why Switch to the Python Script?
 
 The new `init_book_project.py` script offers:
 
 * **Cross-platform compatibility** (Windows, macOS, Linux)
-    
 * **More readable and maintainable code**
-    
 * **Poetry integration** for smooth CLI usage
-    
 * **Auto-creation of metadata files and a JSON template for image generation**
-    
 
-* * *
+---
 
-### 🚀 How to Use the New Initializer
+## 🚀 How to Use the New Initializer
 
-Make sure dependencies are installed:
+First, make sure dependencies are installed:
 
 ```bash
 poetry install
 ```
 
-Then run:
+Then run the initializer:
 
 ```bash
 poetry run init-book-project
@@ -34,58 +32,114 @@ poetry run init-book-project
 
 This will:
 
+* Prompt you for project name, book title, author name, and description
 * Create the full book folder structure (manuscript, config, assets, output, etc.)
-    
 * Generate default content files (README, LICENSE, chapter stubs, metadata files)
-    
 * Initialize a ready-to-use JSON image prompt configuration in `scripts/data/`
-    
 
-* * *
+---
 
-### ⚙️ What’s Created?
+## 🛠️ Auto-Configuration After Initialization
+
+After running:
+
+```bash
+poetry run init-book-project
+```
+
+you will be prompted to enter:
+
+* 📘 **Project name** (used for folder and export base name)
+* 📝 **Project description** (used in `pyproject.toml`)
+* 📖 **Book title** (used in export metadata)
+* 👤 **Author name** (used in export metadata)
+
+These values will be automatically applied to key files:
+
+---
+
+## 🔄 What Gets Updated Automatically
+
+| File                          | Field(s) Modified                                    | Notes                                                     |
+| ----------------------------- | ---------------------------------------------------- | --------------------------------------------------------- |
+| `pyproject.toml`              | `tool.poetry.name`, `tool.poetry.description`        | Updates project name and description                      |
+| `scripts/full_export_book.py` | `OUTPUT_FILE`, metadata template string              | Changes the export base name and Pandoc metadata defaults |
+| `config/metadata.yaml`        | `title`, `author`, `description`, `date`, `language` | Pre-fills metadata for Pandoc export                      |
+
+---
+
+## 🧩 Example Prompt Flow
+
+```text
+📘 Enter your project name (e.g., 'ai-for-everyone'): my-book
+📝 Enter a short description of your project: A journey into friendly AI.
+📖 Enter your book title: AI for Everyone
+👤 Enter the author's name: Asterios Raptis
+```
+
+This will result in:
+
+* `pyproject.toml`:
+
+  ```toml
+  name = "my-book"
+  description = "A journey into friendly AI."
+  ```
+
+* `full_export_book.py`:
+
+  ```python
+  OUTPUT_FILE = "my-book"
+  ...
+  f.write("title: 'AI for Everyone'\nauthor: 'Asterios Raptis'\ndate: '2025'\nlang: 'en'\n")
+  ```
+
+* `config/metadata.yaml`:
+
+  ```yaml
+  title: "AI for Everyone"
+  author: "Asterios Raptis"
+  description: "A journey into friendly AI."
+  date: "2025"
+  language: "en"
+  ...
+  ```
+
+---
+
+## 💡 Pro Tip
+
+You no longer need to manually edit `pyproject.toml` or `full_export_book.py` after project setup.
+If you want to reapply or change these values later, just re-run the initializer.
+
+---
+
+## ⚙️ What’s Created?
 
 **Directories:**
 
 * `manuscript/chapters`
-    
 * `manuscript/front-matter`
-    
 * `manuscript/back-matter`
-    
 * `assets/covers`
-    
 * `assets/author`
-    
 * `assets/figures/diagrams`
-    
 * `assets/figures/infographics`
-    
 * `config`
-    
 * `output`
-    
 * `scripts/data`
-    
 
 **Files:**
 
 * Chapter placeholders (`01-chapter.md`, `02-chapter.md`)
-    
 * Front and back matter files (`toc.md`, `preface.md`, `glossary.md`, etc.)
-    
 * Config files: `metadata.yaml`, `metadata_values.json`, `styles.css`, `keywords.md`, etc.
-    
 * Image generation config: `scripts/data/image_project_config.json`
-    
 * README and LICENSE templates
-    
 
-* * *
+---
 
-### 🗂️ Example
-
-After running the initializer, your structure will look like this:
+## 🗂️ Example Directory Structure
 
 ```plaintext
 book-project/
@@ -106,9 +160,9 @@ book-project/
 ├── LICENSE
 ```
 
-* * *
+---
 
-### 💡 Tip
+## 🧹 Remove Old Scripts
 
 If you previously used this deprecated script:
 
@@ -116,19 +170,21 @@ If you previously used this deprecated script:
 scripts/create_project_structure.sh
 ```
 
-You should remove it from your workflow and use:
+you should now remove it from your workflow and use:
 
 ```bash
 poetry run init-book-project
 ```
 
-For more control or automation, the Python version can easily be extended to:
+---
 
-* Generate more chapters
-    
-* Accept CLI arguments
-    
-* Apply different project templates (e.g., children’s books, technical manuals)
-    
+## 🧱 Easily Extendable
 
-* * *
+The Python version can easily be extended to:
+
+* Generate additional chapters
+* Accept command-line arguments (e.g. for CI/CD or automation)
+* Apply different templates (e.g., children's books, whitepapers, technical manuals)
+
+---
+
