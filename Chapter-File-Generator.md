@@ -100,7 +100,7 @@ poetry run create-chapters --total 5
 ### 2. Start from a specific chapter number
 
 ```bash
-poetry run create-chapters --total 5 --start 8
+poetry run create-chapters --start 3 --total 7
 ```
 
 🟢 Output:
