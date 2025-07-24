@@ -23,8 +23,16 @@ First, make sure dependencies are installed:
 ```bash
 poetry install
 ```
+or if pyproject.toml changed significantly since poetry.lock was last generated. Run the following command to fix the lock file.
+```bash
+poetry lock
+```
+and then run again:
+```bash
+poetry install
+```
 
-Then run the initializer:
+Then you can run the initializer:
 
 ```bash
 poetry run init-book-project
@@ -45,6 +53,10 @@ After running:
 
 ```bash
 poetry run init-book-project
+```
+or the shortcut:
+```bash
+poetry run init-bp
 ```
 
 you will be prompted to enter:
