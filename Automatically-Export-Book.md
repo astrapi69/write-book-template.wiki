@@ -110,10 +110,6 @@ This will:
 
 Specify formats using `--format` (comma-separated):
 
-```bash
-poetry run full-export --format pdf,epub
-```
-
 **Available formats:**
 
 - `markdown` (GitHub Flavored Markdown)
