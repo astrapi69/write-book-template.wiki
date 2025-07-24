@@ -106,11 +106,13 @@ poetry run create-chapters --start 3 --total 7
 🟢 Output:
 
 ```
-08-chapter.md
-09-chapter.md
-10-chapter.md
-11-chapter.md
-12-chapter.md
+✓ Created: YOUR-ABSOLUTE-PROJECT-PATH/manuscript/chapters/03-chapter.md
+✓ Created: YOUR-ABSOLUTE-PROJECT-PATH/manuscript/chapters/04-chapter.md
+✓ Created: YOUR-ABSOLUTE-PROJECT-PATH/manuscript/chapters/05-chapter.md
+✓ Created: YOUR-ABSOLUTE-PROJECT-PATH/manuscript/chapters/06-chapter.md
+✓ Created: YOUR-ABSOLUTE-PROJECT-PATH/manuscript/chapters/07-chapter.md
+✓ Created: YOUR-ABSOLUTE-PROJECT-PATH/manuscript/chapters/08-chapter.md
+✓ Created: YOUR-ABSOLUTE-PROJECT-PATH/manuscript/chapters/09-chapter.md
 ```
 
 * * *
