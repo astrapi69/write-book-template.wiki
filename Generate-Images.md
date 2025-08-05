@@ -1,29 +1,37 @@
-# 🖼 Generate and Inject Chapter Images
+🖼 Generate and Inject Chapter Images
+=====================================
 
-*Updated for multi-character prompt files with chapter support*
+**Updated for:**
 
-This guide explains how to **automatically generate AI images** for your comic or book based on structured JSON prompt files. It now supports:
-
-* ✅ Character profile injection
+* ✅ Default paths for prompt file and output directory
+    
 * ✅ Chapter-based prompts
-* ✅ Style overrides
-* ✅ Skipping existing images
-* ✅ CLI API key support
+    
+* ✅ Character profile injection
+    
+* ✅ Style override support
+    
+* ✅ CLI overrides (e.g., API key)
+    
+* ✅ Auto-skip existing images
+    
 
----
+* * *
 
-## 📌 Overview
+📌 Overview
+-----------
 
-| Task                      | File / Script                          | Description                                                               |
-| ------------------------- | -------------------------------------- | ------------------------------------------------------------------------- |
-| 🧠 Generate images        | `scripts/generate_images.py`           | Creates images using DeepAI and prompts; supports chapters and characters |
-| ✍️ Inject into chapters   | `scripts/inject_images.py`             | Inserts `![image](...)` tags into Markdown files                          |
-| 🧰 Character descriptions | `scripts/data/character_profiles.json` | Describes each figure for prompt generation                               |
-| 🧰 Prompt template        | `assets/prompts/your_project.json`     | JSON template with chapters, characters, and prompts                      |
+| Task | File / Script | Description |
+| --- | --- | --- |
+| 🧠 Generate images | `scripts/generate_images.py` | Creates images using DeepAI based on structured JSON prompt files |
+| ✍️ Inject into chapters | `scripts/inject_images.py` | Inserts `![image](...)` tags into Markdown files |
+| 🧰 Character descriptions | `scripts/data/character_profiles.json` | Stores reusable character descriptions for image prompts |
+| 🧰 Prompt JSON file | `scripts/data/image_prompts.json` | Default prompt template with chapters, characters, and prompts |
 
----
+* * *
 
-## 📁 Directory Structure (Example)
+📁 Directory Structure (Example)
+--------------------------------
 
 ```
 project-root/
@@ -32,37 +40,41 @@ project-root/
 │       ├── 01-holiday-in-ohio.md
 │       └── ...
 ├── assets/
-│   ├── illustrations/
-│   │   ├── holiday_ch1_01_arrival.png
+│   ├── illustrations/                     ← 🖼 Output images (default)
 │   └── prompts/
-│       └── holiday_ch1_prompts.json
+│       └── holiday_ch1_prompts.json       ← Alternative prompt file (optional)
 ├── scripts/
-│   ├── generate_images.py
-│   └── inject_images.py
+│   ├── generate_images.py                 ← 🧠 Image generation logic
+│   └── inject_images.py                   ← ✍️  Markdown image injection
 │
 ├── scripts/data/
-│   └── character_profiles.json
+│   ├── character_profiles.json            ← Character descriptions
+│   └── image_prompts.json                 ← Default prompt file used by script
 │
-├── .env
+├── .env                                   ← Set your API key here
 ```
 
----
+* * *
 
-## ⚙️ Setup
+⚙️ Setup
+--------
 
 1. **Install dependencies**
+    
 
 ```bash
 poetry install
 ```
 
 2. **Set your DeepAI API key in `.env`**
+    
 
 ```dotenv
 DEEPAI_API_KEY=your_deepai_key_here
 ```
 
 3. **Optional: Register CLI shortcuts**
+    
 
 ```toml
 [tool.poetry.scripts]
@@ -70,11 +82,14 @@ generate-images = "scripts.generate_images:main"
 inject-images = "scripts.inject_images:main"
 ```
 
----
+* * *
 
-## 🧠 Step 1: Create Chapter-Based Prompt File
+🧠 Step 1: Create Prompt JSON File
+----------------------------------
 
-A valid prompt JSON includes:
+The file must define a `style` and a list of `chapters`. Each chapter contains image prompts with optional character references.
+
+Example (`scripts/data/image_prompts.json`):
 
 ```json
 {
@@ -99,43 +114,60 @@ A valid prompt JSON includes:
 }
 ```
 
----
+* * *
 
-## 📘 Step 2: Create Character Profiles
+👥 Step 2: Create Character Profiles
+------------------------------------
 
 Stored in `scripts/data/character_profiles.json`:
 
 ```json
 {
   "Chris": "a cartoon boy around 13 years old, clever, casual travel clothes, comic style",
+  "Das Auto": "a shiny red convertible with a white racing stripe",
   "Hotelbesitzer": "a creepy cartoon hotel owner with glowing eyes and wild hair, comic horror"
 }
 ```
 
----
+* * *
 
-## 🎨 Step 3: Generate Images
+🎨 Step 3: Generate Images
+--------------------------
+
+### 🧾 Using Defaults (no arguments)
 
 ```bash
-python scripts/generate_images.py \
+poetry run generate-images
+```
+
+This uses:
+
+* Prompt file: `scripts/data/image_prompts.json`
+    
+* Output directory: `assets/illustrations`
+    
+
+### 🧾 With Custom Prompt File or Output Directory
+
+```bash
+poetry run generate-images \
   --prompt-file assets/prompts/holiday_ch1_prompts.json \
   --output-dir assets/illustrations
 ```
 
-### Optional: Use a custom API key
+### 🔐 Use a different API key
 
 ```bash
-python scripts/generate_images.py \
-  --prompt-file assets/prompts/holiday_ch1_prompts.json \
-  --output-dir assets/illustrations \
+poetry run generate-images \
   --api-key sk-your-deepai-key
 ```
 
-If not provided, the script falls back to `.env`.
+If `--api-key` is omitted, the script uses the value from `.env`.
 
----
+* * *
 
-## ✍️ Step 4: Inject Images into Markdown Chapters
+✍️ Step 4: Inject Images into Markdown Chapters
+-----------------------------------------------
 
 ```bash
 poetry run inject-images
@@ -147,32 +179,39 @@ poetry run inject-images
 poetry run inject-images --dry-run
 ```
 
-This inserts image markdown blocks like:
+Adds image markdown like:
 
 ```markdown
 ![image](../assets/illustrations/holiday_ch1_01_arrival.png)
 ```
 
----
+* * *
 
-## 📊 Example Summary Output
+🧾 Example Summary Output
+-------------------------
 
 ```
 📄 Chapters processed:    1
-🧠 Prompts in total:     7
-✅ Images generated:     6
+🧠 Prompts in total:     5
+✅ Images generated:     4
 ⏭️  Skipped (exists):    1
 ❌ Errors:               0
 ```
 
----
+* * *
 
-## ✅ Tips
+✅ Tips
+------
 
-* Use short, consistent filenames like `holiday_ch1_01_arrival.png`
-* Structure prompt JSONs by chapter for clarity
-* Keep character descriptions in one central file
-* Use `--api-key` to rotate keys or test alternate accounts
-* Combine with your AI export pipeline or HTML renderer if needed
+* Use consistent filenames like `holiday_ch1_01_arrival.png`
+    
+* Define default prompt styles to unify your visual output
+    
+* Separate characters from prompts for modularity
+    
+* Use `--api-key` to override or rotate credentials
+    
+* Works great with `inject-images` and Pandoc/HTML exporters
+    
 
----
+* * *
