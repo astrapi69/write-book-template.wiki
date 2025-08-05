@@ -1,39 +1,35 @@
-⚡ Quick Export & Utility Shortcuts (`shortcuts_export.py`)
-===================================================
+⚡ Quick Export Shortcuts (`shortcuts_export.py`)
+================================================
 
-To streamline your book development process, this project provides a collection of **predefined shortcut commands** for tasks like exporting, translating, and initializing book structures.
+To streamline your **book export process**, this project includes a collection of predefined **shortcut commands** that generate various output formats such as EPUB, PDF, and DOCX.
 
-Shortcuts are implemented in:
+These shortcuts are implemented in:
 
-* ✅ `scripts/shortcuts_export.py` (with a central CLI dispatcher)
-    
-* 🧩 Individual script files like `translate_book_deepl.py`, `init_book_project.py`, etc.
+* ✅ `scripts/shortcuts_export.py` (central export dispatcher)
     
 
-These commands can be run either with **Poetry** or directly via **Python**.
+You can run these export commands via **Poetry** or directly via **Python**.
 
 * * *
 
-🚀 How to Use Shortcuts
------------------------
+🚀 How to Use Export Shortcuts
+------------------------------
 
 ### ✅ Option 1: Via Poetry
 
 ```bash
 poetry run export-epub
-poetry run update-metadata-values
+poetry run export-print-version-hardcover
 ```
 
 ### ✅ Option 2: Via Shortcut Dispatcher
 
-You can run **any shortcut defined in `scripts/shortcuts_export.py`** like this:
-
 ```bash
-poetry run shortcuts export_pdf
-poetry run shortcuts translate_manuscript_to_german
+poetry run shortcuts-export export_pdf
+poetry run shortcuts-export export_print_version_epub
 ```
 
-> 💡 Tip: Run `poetry run shortcuts --help` to see available options.
+> 💡 Tip: Run `poetry run shortcuts-export --help` to see all available export shortcuts.
 
 ### ✅ Option 3: Direct Python Execution
 
@@ -43,10 +39,8 @@ python scripts/shortcuts_export.py export_epub
 
 * * *
 
-📋 Shortcut Overview
---------------------
-
-### 📚 Book Export Shortcuts
+📋 Export Shortcut Overview
+---------------------------
 
 | Shortcut | Aliases | From Dispatcher | Description |
 | --- | --- | --- | --- |
@@ -61,43 +55,18 @@ python scripts/shortcuts_export.py export_epub
 | `export-print-version-hardcover` | `export-pvh` | ✅ | Print-optimized EPUB export for hardcover |
 | `export-all-with-cover` | — | ✅ | Export PDF, EPUB (with cover), and DOCX |
 
-> 📦 All exports rely on `scripts/full_export_book.py` or `scripts/print_version_build.py`.
+> 📦 All shortcuts internally use `scripts/full_export_book.py` or `scripts/print_version_build.py`.
 
 > ⚠️ **Warning**  
-> The `export-print-version-epub` and `export-print-version-hardcover` shortcuts will automatically run `git restore .` at the end to reset all file changes (e.g. link stripping or emoji replacement).  
-> 👉 Be sure to **commit or stash** your changes first to avoid losing uncommitted work.
-
-* * *
-
-### 🌍 Translation Shortcuts
-
-| Shortcut | From Dispatcher | Description |
-| --- | --- | --- |
-| `translate-book-deepl` | — | Translate Markdown using DeepL API |
-| `translate-book-lmstudio` | — | Translate using a local LM Studio instance |
-| `translate_manuscript_to_german` | ✅ | Translate `manuscript/` to German via DeepL |
-
-* * *
-
-### 🛠 Utility Shortcuts
-
-| Shortcut | Aliases | From Dispatcher | Description |
-| --- | --- | --- | --- |
-| `init-book-project` | — | — | Initialize book folder + metadata |
-| `init-bp` | — | ✅ | Shortcut for init-book-project |
-| `update-metadata-values` | — | — | Update `metadata.yaml` |
-| `update-mdv` | — | ✅ | Shortcut for update-metadata-values |
-| `create-chapters` | — | — | Create empty chapter files |
-| `replace-emojis` | — | — | Replace emojis (print-safe) |
-| `generate-images` | — | — | Generate AI-based chapter images |
-| `inject-images` | — | — | Inject images into Markdown |
+> The `export-print-version-epub` and `export-print-version-hardcover` shortcuts automatically run `git restore .` after export to reset all file modifications (e.g. link stripping or emoji replacements).  
+> 👉 Make sure to **commit or stash** your changes before running them.
 
 * * *
 
 💡 About `shortcuts_export.py`
------------------------
+------------------------------
 
-The `scripts/shortcuts_export.py` file acts as a **central dispatcher** that makes your most common tasks accessible with simple commands.
+The `scripts/shortcuts_export.py` file acts as a **central dispatcher** for export shortcuts, making complex commands easier to run.
 
 Example function:
 
@@ -107,13 +76,13 @@ def export_pdf():
     export("pdf")
 ```
 
-These shortcuts can be run with:
+Run the shortcut via:
 
 ```bash
-poetry run shortcuts export_pdf
+poetry run shortcuts-export export_pdf
 ```
 
-or directly:
+Or directly:
 
 ```bash
 python scripts/shortcuts_export.py export_pdf
@@ -121,39 +90,11 @@ python scripts/shortcuts_export.py export_pdf
 
 * * *
 
-🧰 Add Your Own Shortcuts
--------------------------
-
-1. Add the function to `scripts/shortcuts_export.py`:
-    
-
-```python
-def export_html():
-    export("html")
-```
-
-2. Register in `pyproject.toml`:
-    
-
-```toml
-[tool.poetry.scripts]
-export-html = "scripts.shortcuts:export_html"
-```
-
-3. Or call it via the dispatcher:
-    
+🧭 Export CLI Dispatcher Help
+-----------------------------
 
 ```bash
-poetry run shortcuts export_html
-```
-
-* * *
-
-🧭 Shortcut CLI Dispatcher Help
--------------------------------
-
-```bash
-poetry run shortcuts --help
+poetry run shortcuts-export --help
 ```
 
 Example output:
@@ -161,7 +102,7 @@ Example output:
 ```
 usage: shortcuts_export.py [-h] {export_pdf,export_epub,...}
 
-Run book project export/utility shortcuts
+Run book export shortcuts
 
 positional arguments:
   task        Shortcut name to run
@@ -172,6 +113,6 @@ optional arguments:
 
 * * *
 
-> ✍️ **Note:** Dispatcher shortcut names use `snake_case` (e.g. `export_epub`), while direct `pyproject.toml` entries use `kebab-case` (e.g. `export-epub`).
+> ✍️ **Note:** Dispatcher shortcut names use `snake_case` (e.g. `export_epub`), while Poetry CLI entries use `kebab-case` (e.g. `export-epub`).
 
 * * *
