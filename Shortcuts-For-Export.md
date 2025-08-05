@@ -1,17 +1,21 @@
-# ⚡ Quick Export & Utility Shortcuts (`shortcuts.py`)
+⚡ Quick Export & Utility Shortcuts (`shortcuts_export.py`)
+===================================================
 
 To streamline your book development process, this project provides a collection of **predefined shortcut commands** for tasks like exporting, translating, and initializing book structures.
 
 Shortcuts are implemented in:
 
-- ✅ `scripts/shortcuts.py` (with a central CLI dispatcher)
-- 🧩 Individual script files like `translate_book_deepl.py`, `init_book_project.py`, etc.
+* ✅ `scripts/shortcuts_export.py` (with a central CLI dispatcher)
+    
+* 🧩 Individual script files like `translate_book_deepl.py`, `init_book_project.py`, etc.
+    
 
 These commands can be run either with **Poetry** or directly via **Python**.
 
----
+* * *
 
-## 🚀 How to Use Shortcuts
+🚀 How to Use Shortcuts
+-----------------------
 
 ### ✅ Option 1: Via Poetry
 
@@ -22,7 +26,7 @@ poetry run update-metadata-values
 
 ### ✅ Option 2: Via Shortcut Dispatcher
 
-You can run **any shortcut defined in `scripts/shortcuts.py`** like this:
+You can run **any shortcut defined in `scripts/shortcuts_export.py`** like this:
 
 ```bash
 poetry run shortcuts export_pdf
@@ -34,7 +38,7 @@ poetry run shortcuts translate_manuscript_to_german
 ### ✅ Option 3: Direct Python Execution
 
 ```bash
-python scripts/shortcuts.py export_epub
+python scripts/shortcuts_export.py export_epub
 ```
 
 * * *
@@ -53,13 +57,14 @@ python scripts/shortcuts.py export_epub
 | `export-pdf` | `export-p` | ✅ | Export book as PDF |
 | `export-docx` | `export-d` | ✅ | Export book as DOCX |
 | `export-markdown` | `export-md` | ✅ | Export book as Markdown |
-| `export-print-version-epub` | `export-pve` | ✅ | Print-optimized EPUB export |
+| `export-print-version-epub` | `export-pve` | ✅ | Print-optimized EPUB export for paperback |
+| `export-print-version-hardcover` | `export-pvh` | ✅ | Print-optimized EPUB export for hardcover |
 | `export-all-with-cover` | — | ✅ | Export PDF, EPUB (with cover), and DOCX |
 
 > 📦 All exports rely on `scripts/full_export_book.py` or `scripts/print_version_build.py`.
 
 > ⚠️ **Warning**  
-> The `export-print-version-epub` shortcut will automatically run `git restore .` at the end to reset all file changes (e.g. link stripping or emoji replacement).  
+> The `export-print-version-epub` and `export-print-version-hardcover` shortcuts will automatically run `git restore .` at the end to reset all file changes (e.g. link stripping or emoji replacement).  
 > 👉 Be sure to **commit or stash** your changes first to avoid losing uncommitted work.
 
 * * *
@@ -89,10 +94,10 @@ python scripts/shortcuts.py export_epub
 
 * * *
 
-💡 About `shortcuts.py`
+💡 About `shortcuts_export.py`
 -----------------------
 
-The `scripts/shortcuts.py` file acts as a **central dispatcher** that makes your most common tasks accessible with simple commands.
+The `scripts/shortcuts_export.py` file acts as a **central dispatcher** that makes your most common tasks accessible with simple commands.
 
 Example function:
 
@@ -111,7 +116,7 @@ poetry run shortcuts export_pdf
 or directly:
 
 ```bash
-python scripts/shortcuts.py export_pdf
+python scripts/shortcuts_export.py export_pdf
 ```
 
 * * *
@@ -119,7 +124,7 @@ python scripts/shortcuts.py export_pdf
 🧰 Add Your Own Shortcuts
 -------------------------
 
-1. Add the function to `scripts/shortcuts.py`:
+1. Add the function to `scripts/shortcuts_export.py`:
     
 
 ```python
@@ -154,7 +159,7 @@ poetry run shortcuts --help
 Example output:
 
 ```
-usage: shortcuts.py [-h] {export_pdf,export_epub,...}
+usage: shortcuts_export.py [-h] {export_pdf,export_epub,...}
 
 Run book project export/utility shortcuts
 
@@ -170,4 +175,3 @@ optional arguments:
 > ✍️ **Note:** Dispatcher shortcut names use `snake_case` (e.g. `export_epub`), while direct `pyproject.toml` entries use `kebab-case` (e.g. `export-epub`).
 
 * * *
-
