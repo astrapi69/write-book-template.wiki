@@ -1,14 +1,16 @@
-⚡ Quick Export Shortcuts (`shortcuts_export.py`)
-================================================
+⚡ Book Export Shortcuts (`shortcuts_export.py`)
+===============================================
 
-To streamline your **book export process**, this project includes a collection of predefined **shortcut commands** that generate various output formats such as EPUB, PDF, and DOCX.
+This project offers a suite of **ready-to-use export commands** to generate your book in various formats like EPUB, PDF, DOCX, or Markdown.
 
-These shortcuts are implemented in:
+All export-related shortcuts are defined in:
 
-* ✅ `scripts/shortcuts_export.py` (central export dispatcher)
+* ✅ `scripts/shortcuts_export.py` (dispatcher + logic)
+    
+* 🧩 Registered under `[tool.poetry.scripts]` in `pyproject.toml`
     
 
-You can run these export commands via **Poetry** or directly via **Python**.
+You can run them via **Poetry** or directly via **Python**.
 
 * * *
 
@@ -17,72 +19,27 @@ You can run these export commands via **Poetry** or directly via **Python**.
 
 ### ✅ Option 1: Via Poetry
 
+Use any of the following:
+
 ```bash
 poetry run export-epub
-poetry run export-print-version-hardcover
+poetry run export-pdf
+poetry run export-pvh
+poetry run export-all-with-cover
 ```
 
-### ✅ Option 2: Via Shortcut Dispatcher
+### ✅ Option 2: Via Dispatcher
+
+Use the dispatcher CLI with `shortcuts-export`:
 
 ```bash
 poetry run shortcuts-export export_pdf
-poetry run shortcuts-export export_print_version_epub
+poetry run shortcuts-export export_print_version_hardcover
 ```
 
-> 💡 Tip: Run `poetry run shortcuts-export --help` to see all available export shortcuts.
+> 💡 Tip: `poetry run shortcuts-export --help` shows all available export options.
 
 ### ✅ Option 3: Direct Python Execution
-
-```bash
-python scripts/shortcuts_export.py export_epub
-```
-
-* * *
-
-📋 Export Shortcut Overview
----------------------------
-
-| Shortcut | Aliases | From Dispatcher | Description |
-| --- | --- | --- | --- |
-| `export-epub` | `export-e` | ✅ | Export book as EPUB |
-| `export-epub2` | `export-e2` | — | Export book as EPUB 2 format |
-| `export-epub-with-cover` | `export-ewc` | ✅ | Export EPUB with cover image |
-| `export-epub2-with-cover` | `export-e2wc` | — | Export EPUB 2 with cover image |
-| `export-pdf` | `export-p` | ✅ | Export book as PDF |
-| `export-docx` | `export-d` | ✅ | Export book as DOCX |
-| `export-markdown` | `export-md` | ✅ | Export book as Markdown |
-| `export-print-version-epub` | `export-pve` | ✅ | Print-optimized EPUB export for paperback |
-| `export-print-version-hardcover` | `export-pvh` | ✅ | Print-optimized EPUB export for hardcover |
-| `export-all-with-cover` | — | ✅ | Export PDF, EPUB (with cover), and DOCX |
-
-> 📦 All shortcuts internally use `scripts/full_export_book.py` or `scripts/print_version_build.py`.
-
-> ⚠️ **Warning**  
-> The `export-print-version-epub` and `export-print-version-hardcover` shortcuts automatically run `git restore .` after export to reset all file modifications (e.g. link stripping or emoji replacements).  
-> 👉 Make sure to **commit or stash** your changes before running them.
-
-* * *
-
-💡 About `shortcuts_export.py`
-------------------------------
-
-The `scripts/shortcuts_export.py` file acts as a **central dispatcher** for export shortcuts, making complex commands easier to run.
-
-Example function:
-
-```python
-def export_pdf():
-    """Export the book as PDF"""
-    export("pdf")
-```
-
-Run the shortcut via:
-
-```bash
-poetry run shortcuts-export export_pdf
-```
-
-Or directly:
 
 ```bash
 python scripts/shortcuts_export.py export_pdf
@@ -90,8 +47,34 @@ python scripts/shortcuts_export.py export_pdf
 
 * * *
 
-🧭 Export CLI Dispatcher Help
------------------------------
+📋 Export Shortcut Overview
+---------------------------
+
+| Poetry Shortcut | Dispatcher Name | Aliases | Description |
+| --- | --- | --- | --- |
+| `export-epub` | `export_epub` | `export-e` | Export book as EPUB |
+| `export-epub2` | `export_epub2` | `export-e2` | Export book as EPUB 2 |
+| `export-epub-with-cover` | `export_epub_with_cover` | `export-ewc` | EPUB with cover |
+| `export-epub2-with-cover` | `export_epub2_with_cover` | `export-e2wc` | EPUB 2 with cover |
+| `export-pdf` | `export_pdf` | `export-p` | Export as PDF |
+| `export-docx` | `export_docx` | `export-d` | Export as DOCX |
+| `export-markdown` | `export_markdown` | `export-md` | Export as Markdown |
+| `export-print-version-epub` | `export_print_version_epub` | `export-pve` | Print EPUB (generic) |
+| `export-print-version-paperback` | `export_print_version_paperback` | `export-pvp` | Print EPUB (paperback) |
+| `export-print-version-hardcover` | `export_print_version_hardcover` | `export-pvh` | Print EPUB (hardcover) |
+| `export-all-with-cover` | `all_formats_with_cover` | — | PDF, EPUB (with cover), and DOCX |
+
+> 📦 Internally powered by `full_export_book.py` and `print_version_build.py`.
+
+> ⚠️ **Warning:**  
+> `export-print-version-*` commands will reset modified files using `git restore .`  
+> 👉 **Commit or stash changes** before using them to avoid data loss.
+
+* * *
+
+🧭 Shortcut CLI Dispatcher Help
+
+To list available export commands:
 
 ```bash
 poetry run shortcuts-export --help
@@ -113,6 +96,8 @@ optional arguments:
 
 * * *
 
-> ✍️ **Note:** Dispatcher shortcut names use `snake_case` (e.g. `export_epub`), while Poetry CLI entries use `kebab-case` (e.g. `export-epub`).
+> ✍️ **Note:**  
+> Poetry shortcut names use **kebab-case** (e.g. `export-pdf`),  
+> Dispatcher names use **snake_case** (e.g. `export_pdf`).
 
 * * *
