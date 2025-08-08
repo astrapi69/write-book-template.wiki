@@ -7,24 +7,24 @@
 - [Generate Project Structure](https://github.com/astrapi69/write-book-template/wiki/Generate-Project-Structure)
 
 ## ✏️ Writing Tools
-- [Chapter File Generator](Chapter-File-Generator.md)
-- [Generate Images](Generate-Images.md)
+- [Chapter File Generator](https://github.com/astrapi69/write-book-template/wiki/Chapter-File-Generator)
+- [Generate Images](https://github.com/astrapi69/write-book-template/wiki/Generate-Images)
 
 ## 🌐 Translation
-- [Translate Markdown with DeepL](Translate-Markdown-with-DeepL.md)
-- [Translate with LM Studio](Translate-with-LM‐Studio.md)
-- [Translation CLI Commands & Shortcuts](Translation-CLI-Commands-Shortcuts.md)
-- [Shortcuts for Translation](Shortcuts-For-Translation.md)
+- [Translate Markdown with DeepL](https://github.com/astrapi69/write-book-template/wiki/Translate-Markdown-with-DeepL)
+- [Translate with LM Studio](https://github.com/astrapi69/write-book-template/wiki/Translate-with-LM‐Studio)
+- [Translation CLI Commands & Shortcuts](https://github.com/astrapi69/write-book-template/wiki/Translation-CLI-Commands-Shortcuts)
+- [Shortcuts for Translation](https://github.com/astrapi69/write-book-template/wiki/Shortcuts-For-Translation)
 
 ## 📤 Exporting Your Book
-- [Automatically Export Book](Automatically-Export-Book.md)
-- [Shortcuts for Export](Shortcuts-For-Export.md)
-- [Export HTML Chapters from Your Comic](Export-HTML-Chapters-from-your-comic.md)
-- [Export to EPUB 2](Export-to-EPUB-2.md)
-- [Exporting HTML Books to PDF with Puppeteer (KDP Ready)](Exporting-HTML-Books-to-PDF-with-Puppeteer-(KDP-Ready).md)
+- [Automatically Export Book](https://github.com/astrapi69/write-book-template/wiki/Automatically-Export-Book)
+- [Shortcuts for Export](https://github.com/astrapi69/write-book-template/wiki/Shortcuts-For-Export)
+- [Export HTML Chapters from Your Comic](https://github.com/astrapi69/write-book-template/wiki/Export-HTML-Chapters-from-your-comic)
+- [Export to EPUB 2](https://github.com/astrapi69/write-book-template/wiki/Export-to-EPUB-2)
+- [Exporting HTML Books to PDF with Puppeteer (KDP Ready)](https://github.com/astrapi69/write-book-template/wiki/Exporting-HTML-Books-to-PDF-with-Puppeteer-(KDP-Ready))
 
 ## ⚡ Project Shortcuts
-- [Shortcuts for Initialization](Shortcuts-For-Initialization.md)
+- [Shortcuts for Initialization](https://github.com/astrapi69/write-book-template/wiki/Shortcuts-For-Initialization)
 
 ---
 _Use this sidebar to navigate between key workflows, from setup to final export._
