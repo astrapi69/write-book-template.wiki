@@ -2,7 +2,7 @@
 
 ## 🏁 Getting Started
 - [Home](https://github.com/astrapi69/write-book-template/wiki)
-- [Project Initialization](Project-Initialization.md)
+- [Project Initialization](https://github.com/astrapi69/write-book-template/wiki/Project-Initialization)
 - [How to Write a Book](How-to-Write-a-Book.md)
 - [Generate Project Structure](Generate-Project-Structure.md)
 
