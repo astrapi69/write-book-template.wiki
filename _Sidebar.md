@@ -3,8 +3,8 @@
 ## 🏁 Getting Started
 - [Home](https://github.com/astrapi69/write-book-template/wiki)
 - [Project Initialization](https://github.com/astrapi69/write-book-template/wiki/Project-Initialization)
-- [How to Write a Book](How-to-Write-a-Book.md)
-- [Generate Project Structure](Generate-Project-Structure.md)
+- [How to Write a Book](https://github.com/astrapi69/write-book-template/wiki/How-to-Write-a-Book)
+- [Generate Project Structure](https://github.com/astrapi69/write-book-template/wikiGenerate-Project-Structure)
 
 ## ✏️ Writing Tools
 - [Chapter File Generator](Chapter-File-Generator.md)
