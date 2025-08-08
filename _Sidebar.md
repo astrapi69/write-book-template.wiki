@@ -1,0 +1,30 @@
+# 📚 write-book-template Wiki
+
+## 🏁 Getting Started
+- [Home](Home.md)
+- [Project Initialization](Project-Initialization.md)
+- [How to Write a Book](How-to-Write-a-Book.md)
+- [Generate Project Structure](Generate-Project-Structure.md)
+
+## ✏️ Writing Tools
+- [Chapter File Generator](Chapter-File-Generator.md)
+- [Generate Images](Generate-Images.md)
+
+## 🌐 Translation
+- [Translate Markdown with DeepL](Translate-Markdown-with-DeepL.md)
+- [Translate with LM Studio](Translate-with-LM‐Studio.md)
+- [Translation CLI Commands & Shortcuts](Translation-CLI-Commands-Shortcuts.md)
+- [Shortcuts for Translation](Shortcuts-For-Translation.md)
+
+## 📤 Exporting Your Book
+- [Automatically Export Book](Automatically-Export-Book.md)
+- [Shortcuts for Export](Shortcuts-For-Export.md)
+- [Export HTML Chapters from Your Comic](Export-HTML-Chapters-from-your-comic.md)
+- [Export to EPUB 2](Export-to-EPUB-2.md)
+- [Exporting HTML Books to PDF with Puppeteer (KDP Ready)](Exporting-HTML-Books-to-PDF-with-Puppeteer-(KDP-Ready).md)
+
+## ⚡ Project Shortcuts
+- [Shortcuts for Initialization](Shortcuts-For-Initialization.md)
+
+---
+_Use this sidebar to navigate between key workflows, from setup to final export._
