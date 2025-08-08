@@ -1,7 +1,7 @@
 # 📚 write-book-template Wiki
 
 ## 🏁 Getting Started
-- [Home](Home.md)
+- [Home](https://github.com/astrapi69/write-book-template/wiki)
 - [Project Initialization](Project-Initialization.md)
 - [How to Write a Book](How-to-Write-a-Book.md)
 - [Generate Project Structure](Generate-Project-Structure.md)
