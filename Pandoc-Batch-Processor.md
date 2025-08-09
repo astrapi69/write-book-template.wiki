@@ -99,6 +99,28 @@ By default (`patch_md = true`), the script will:
 
 * * *
 
+Before/After Examples
+---------------------
+
+The following examples show what the auto-patching system corrects automatically.
+
+| **Before (will cause issues)** | **After (auto-patched)** |
+| --- | --- |
+| `markdown<br>---<br>*Dieses Buch ist keine Schlussfolgerung.*<br>` | `markdown<br>---<br><br>*Dieses Buch ist keine Schlussfolgerung.*<br>` |
+| `markdown<br>***<br>**Chapter End**<br>` | `markdown<br>***<br><br>**Chapter End**<br>` |
+| `markdown<br>___<br>Text starts immediately<br>` | `markdown<br>___<br><br>Text starts immediately<br>` |
+
+**Key effects:**
+
+* Adds a **blank line** between horizontal rule and next paragraph/list/heading.
+    
+* Prevents Pandoc from merging the following text into the horizontal rule block.
+    
+* Works for `---`, `***`, and `___` regardless of surrounding whitespace.
+    
+
+* * *
+
 Usage
 -----
 
