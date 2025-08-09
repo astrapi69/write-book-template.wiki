@@ -142,17 +142,6 @@ Workflow Diagram
  └──────────────────┘
 ```
 
-This shows the **exact path** your files take:
-
-1. **Source Markdown** →
-    
-2. **Patched in-memory or in-place** →
-    
-3. **Pandoc conversion** with metadata/resources →
-    
-4. **Written to mirrored output folder**.
-    
-
 * * *
 
 Usage
@@ -164,11 +153,15 @@ Usage
 poetry run pandoc-batch
 ```
 
+Uses settings from `pyproject.toml`.
+
 ### Test Mode (No Output)
 
 ```bash
 poetry run pandoc-batch --test-only
 ```
+
+Checks all `.md` files for Pandoc parsing errors without writing output.
 
 ### Change Output Format
 
@@ -188,6 +181,96 @@ poetry run pandoc-batch --no-patch-md
 poetry run pandoc-batch --fix-inplace
 ```
 
+When used with `--fix-inplace`, the script **writes patched Markdown back to the original files** instead of only using a temporary patched copy for Pandoc.
+
+**What gets fixed:**
+
+* Adds a blank line after horizontal rules (`---`, `***`, `___`) if the next line is not blank.
+    
+* Removes any UTF-8 BOM at the start of the file.
+    
+* Normalizes all line endings to `\n` (Unix style).
+    
+
+**Important notes:**
+
+* Only files where a change is actually detected will be modified.
+    
+* If your file has `---` but it’s **not on a line by itself** (e.g., `--- text`), it will not be changed — that’s intentional.
+    
+* If you want to verify which files will be changed before running `--fix-inplace`, you can run:
+    
+    ```bash
+    poetry run pandoc-batch --test-only
+    ```
+    
+    This will use the in-memory patched version to test the build without altering your sources.
+    
+
+**Troubleshooting:**  
+If `--fix-inplace` makes no changes when you expect it to, check that your horizontal rule is **exactly** on its own line with no extra text.
+
+* * *
+
+How It Works Internally
+-----------------------
+
+1. **File Collection**  
+    Finds all `.md` files under `--root` using `Path.rglob()`.
+    
+2. **Output Path Mapping**  
+    Builds a mirrored path under `--outdir` with the correct file extension.
+    
+3. **Auto-Patching (Optional)**
+    
+    * Reads the file in memory
+        
+    * Runs the patching regex and BOM remover
+        
+    * Writes the result to a temporary file (or in-place if `--fix-inplace` is set)
+        
+    * Passes the patched file to Pandoc
+        
+4. **Pandoc Invocation**
+    
+    * Uses flags from CLI or `pyproject.toml`
+        
+    * Supports extra arguments via `--extra`
+        
+5. **Parallel Execution**
+    
+    * Uses `ThreadPoolExecutor` to run multiple Pandoc processes simultaneously
+        
+    * Job count is configurable with `--jobs`
+        
+
+* * *
+
+Example Workflow
+----------------
+
+1. **Prepare Manuscript**  
+    Place all `.md` files in `manuscript/`, with subfolders for `front-matter/`, `chapters/`, `back-matter/`.
+    
+2. **Check for Pandoc Errors Without Output**
+    
+    ```bash
+    poetry run pandoc-batch --test-only
+    ```
+    
+3. **Convert to EPUB** (using defaults in `pyproject.toml`)
+    
+    ```bash
+    poetry run pandoc-batch
+    ```
+    
+4. **Convert to PDF** (override defaults)
+    
+    ```bash
+    poetry run pandoc-batch --to pdf --extra --pdf-engine xelatex
+    ```
+    
+
 * * *
 
 Troubleshooting
@@ -201,6 +284,9 @@ Troubleshooting
     
 * **Encoding errors**  
     → Auto-patching removes BOMs and ensures UTF-8 compliance.
+    
+* **Want to disable patching for performance?**  
+    → Run with `--no-patch-md` or set `patch_md = false` in `pyproject.toml`.
     
 
 * * *
