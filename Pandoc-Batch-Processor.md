@@ -102,21 +102,55 @@ By default (`patch_md = true`), the script will:
 Before/After Examples
 ---------------------
 
-The following examples show what the auto-patching system corrects automatically.
-
 | **Before (will cause issues)** | **After (auto-patched)** |
 | --- | --- |
 | `markdown<br>---<br>*Dieses Buch ist keine Schlussfolgerung.*<br>` | `markdown<br>---<br><br>*Dieses Buch ist keine Schlussfolgerung.*<br>` |
 | `markdown<br>***<br>**Chapter End**<br>` | `markdown<br>***<br><br>**Chapter End**<br>` |
 | `markdown<br>___<br>Text starts immediately<br>` | `markdown<br>___<br><br>Text starts immediately<br>` |
 
-**Key effects:**
+* * *
 
-* Adds a **blank line** between horizontal rule and next paragraph/list/heading.
+Workflow Diagram
+----------------
+
+```plaintext
+ ┌──────────────────┐
+ │  Markdown Files   │
+ │  (manuscript/)    │
+ └────────┬─────────┘
+          │
+          ▼
+ ┌──────────────────┐
+ │  Auto-Patch Step  │
+ │  - Strip BOM      │
+ │  - Normalize \n   │
+ │  - Fix HR blocks  │
+ └────────┬─────────┘
+          │
+          ▼
+ ┌──────────────────┐
+ │   Pandoc Convert  │
+ │   - Format: EPUB  │
+ │   - Resources     │
+ │   - Metadata      │
+ └────────┬─────────┘
+          │
+          ▼
+ ┌──────────────────┐
+ │   Output Files    │
+ │  (output/...)     │
+ └──────────────────┘
+```
+
+This shows the **exact path** your files take:
+
+1. **Source Markdown** →
     
-* Prevents Pandoc from merging the following text into the horizontal rule block.
+2. **Patched in-memory or in-place** →
     
-* Works for `---`, `***`, and `___` regardless of surrounding whitespace.
+3. **Pandoc conversion** with metadata/resources →
+    
+4. **Written to mirrored output folder**.
     
 
 * * *
@@ -130,15 +164,11 @@ Usage
 poetry run pandoc-batch
 ```
 
-Uses settings from `pyproject.toml`.
-
 ### Test Mode (No Output)
 
 ```bash
 poetry run pandoc-batch --test-only
 ```
-
-Checks all `.md` files for Pandoc parsing errors without writing output.
 
 ### Change Output Format
 
@@ -158,69 +188,6 @@ poetry run pandoc-batch --no-patch-md
 poetry run pandoc-batch --fix-inplace
 ```
 
-Edits your `.md` files directly to insert blank lines after `---` and normalize encoding.
-
-* * *
-
-How It Works Internally
------------------------
-
-1. **File Collection**  
-    Finds all `.md` files under `--root` using `Path.rglob()`.
-    
-2. **Output Path Mapping**  
-    Builds a mirrored path under `--outdir` with the correct file extension.
-    
-3. **Auto-Patching (Optional)**
-    
-    * Reads the file in memory
-        
-    * Runs the patching regex and BOM remover
-        
-    * Writes the result to a temporary file (or in-place if `--fix-inplace` is set)
-        
-    * Passes the patched file to Pandoc
-        
-4. **Pandoc Invocation**
-    
-    * Uses flags from CLI or `pyproject.toml`
-        
-    * Supports extra arguments via `--extra`
-        
-5. **Parallel Execution**
-    
-    * Uses `ThreadPoolExecutor` to run multiple Pandoc processes simultaneously
-        
-    * Job count is configurable with `--jobs`
-        
-
-* * *
-
-Example Workflow
-----------------
-
-1. **Prepare Manuscript**  
-    Place all `.md` files in `manuscript/`, with subfolders for `front-matter/`, `chapters/`, `back-matter/`.
-    
-2. **Check for Pandoc Errors Without Output**
-    
-    ```bash
-    poetry run pandoc-batch --test-only
-    ```
-    
-3. **Convert to EPUB** (using defaults in `pyproject.toml`)
-    
-    ```bash
-    poetry run pandoc-batch
-    ```
-    
-4. **Convert to PDF** (override defaults)
-    
-    ```bash
-    poetry run pandoc-batch --to pdf --extra --pdf-engine xelatex
-    ```
-    
-
 * * *
 
 Troubleshooting
@@ -235,9 +202,6 @@ Troubleshooting
 * **Encoding errors**  
     → Auto-patching removes BOMs and ensures UTF-8 compliance.
     
-* **Want to disable patching for performance?**  
-    → Run with `--no-patch-md` or set `patch_md = false` in `pyproject.toml`.
-    
 
 * * *
 
@@ -248,5 +212,3 @@ The enhanced `pandoc_batch.py` is designed for **robust, automated, and error-re
 Its auto-patching ensures consistent formatting and eliminates one of the most common causes of EPUB/PDF generation failures.
 
 > **Tip:** Keep `patch_md` enabled for all production builds — it’s a safety net that costs almost no performance.
-
-* * *
