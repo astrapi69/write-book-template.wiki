@@ -27,5 +27,8 @@
 ## ⚡ Project Shortcuts
 - [Shortcuts for Initialization](https://github.com/astrapi69/write-book-template/wiki/Shortcuts-For-Initialization)
 
+## 🧪 Quality & Testing
+- [Test Coverage](https://github.com/astrapi69/write-book-template/wiki/Test-Coverage)
+
 ---
 _Use this sidebar to navigate between key workflows, from setup to final export._
