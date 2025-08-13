@@ -37,7 +37,7 @@ Below you’ll find a quick index of what we test and exactly **which test funct
 | Skip URLs, anchors, non-assets | `tests/test_convert_to_relative.py` | `test_skip_urls_anchors_and_non_assets` |
 | Idempotency (re-run safe) | `tests/test_convert_to_relative.py` | `test_idempotency` |
 
-### 1.3 Round‑trip consistency (Abs → Rel)
+### 1.3 Round-trip consistency (Abs → Rel)
 
 | Use case | Test file | Test(s) |
 | --- | --- | --- |
@@ -50,7 +50,7 @@ Below you’ll find a quick index of what we test and exactly **which test funct
 
 | Use case | Test file | Test(s) |
 | --- | --- | --- |
-| Calls conversion scripts in correct order (abs → img‑abs → compile → rel → img‑rel) | `tests/test_full_export_pipeline.py` | `test_pipeline_runs_convert_scripts_in_correct_order` |
+| Calls conversion scripts in correct order (abs → img-abs → compile → rel → img-rel) | `tests/test_full_export_pipeline.py` | `test_pipeline_runs_convert_scripts_in_correct_order` |
 | `--skip-images` disables both conversions | `tests/test_full_export_pipeline.py` | `test_skip_images_flag_skips_pre_and_post` |
 | CLI `--lang` overrides `metadata.yaml` | `tests/test_full_export_pipeline.py` | `test_language_resolution_cli_overrides_metadata` |
 | Fallback to metadata language if CLI not provided | `tests/test_full_export_pipeline.py` | `test_language_resolution_uses_metadata_when_cli_missing` |
@@ -84,15 +84,15 @@ Below you’ll find a quick index of what we test and exactly **which test funct
 | File-level + batch conversion | `tests/test_convert_links_to_plain_text.py` | `test_file_and_many_conversion` |
 | Multiple links same line | `tests/test_convert_links_to_plain_text_extra.py` | `test_multiple_links_same_line` |
 | Drop title, preserve label | `tests/test_convert_links_to_plain_text_extra.py` | `test_title_is_dropped_and_label_preserved` |
-| Angle‑brackets + parentheses in URL | `tests/test_convert_links_to_plain_text_extra.py` | `test_angle_brackets_with_parentheses_in_url` |
+| Angle-brackets + parentheses in URL | `tests/test_convert_links_to_plain_text_extra.py` | `test_angle_brackets_with_parentheses_in_url` |
 | Query & fragment handling | `tests/test_convert_links_to_plain_text_extra.py` | `test_query_and_fragment` |
-| Protocol‑relative URL (`//cdn`) | `tests/test_convert_links_to_plain_text_extra.py` | `test_protocol_relative_url` |
+| Protocol-relative URL (`//cdn`) | `tests/test_convert_links_to_plain_text_extra.py` | `test_protocol_relative_url` |
 | `mailto:` and `tel:` | `tests/test_convert_links_to_plain_text_extra.py` | `test_mailto_and_tel` |
 | Relative link verbatim | `tests/test_convert_links_to_plain_text_extra.py` | `test_relative_link_is_converted_verbatim` |
 | Anchor-only skip | `tests/test_convert_links_to_plain_text_extra.py` | `test_anchor_only_is_skipped` |
 | Code blocks untouched (multi) | `tests/test_convert_links_to_plain_text_extra.py` | `test_inline_code_and_fenced_code_with_multiple_links_untouched` |
-| File round‑trip (write/read) | `tests/test_convert_links_to_plain_text_extra.py` | `test_file_roundtrip` |
-| Note: URL with parentheses, no angle‑brackets | `tests/test_convert_links_to_plain_text_extra.py` | `test_url_with_parentheses_without_angle_brackets_note` |
+| File round-trip (write/read) | `tests/test_convert_links_to_plain_text_extra.py` | `test_file_roundtrip` |
+| Note: URL with parentheses, no angle-brackets | `tests/test_convert_links_to_plain_text_extra.py` | `test_url_with_parentheses_without_angle_brackets_note` |
 
 * * *
 
@@ -105,7 +105,7 @@ Below you’ll find a quick index of what we test and exactly **which test funct
 | --- | --- | --- |
 | Calls git commands in correct order | `tests/test_clean_git_cache.py` | `test_clean_git_cache_calls_commands_in_order` |
 | Propagates git command errors | `tests/test_clean_git_cache.py` | `test_clean_git_cache_propagates_errors` |
-| Non‑aggressive mode flags | `tests/test_clean_git_cache.py` | `test_clean_git_cache_non_aggressive` |
+| Non-aggressive mode flags | `tests/test_clean_git_cache.py` | `test_clean_git_cache_non_aggressive` |
 
 ### 5.2 Sanitize script
 
@@ -116,7 +116,7 @@ Below you’ll find a quick index of what we test and exactly **which test funct
 | Newline normalization & trailing newline | `tests/test_sanitize.py` | `test_newline_normalization_and_trailing_newline` |
 | Process file writes + backup | `tests/test_sanitize.py` | `test_process_file_writes_and_backup` |
 | No change → no backup | `tests/test_sanitize.py` | `test_process_file_no_change_no_backup` |
-| Main dry‑run & excludes | `tests/test_sanitize.py` | `test_main_dry_run_and_excludes` |
+| Main dry-run & excludes | `tests/test_sanitize.py` | `test_main_dry_run_and_excludes` |
 | Main actual write | `tests/test_sanitize.py` | `test_main_actual_write` |
 
 ### 5.3 Init script
@@ -133,7 +133,23 @@ Below you’ll find a quick index of what we test and exactly **which test funct
 
 * * *
 
-6) End‑to‑End Scenarios (What this all guarantees)
+6) Chapter File Generator (`create_chapters.py`)
+------------------------------------------------
+
+| Use case | Test file | Test(s) |
+| --- | --- | --- |
+| Default dir, explicit start, default pattern | `tests/test_create_chapters.py` | `test_creates_files_in_default_dir` |
+| Custom project dir + custom pattern | `tests/test_create_chapters.py` | `test_respects_project_dir_and_custom_pattern` |
+| Autodetect next number with custom pattern | `tests/test_create_chapters.py` | `test_autostart_after_existing_with_custom_pattern` |
+| Ignores nonmatching files during autodetect | `tests/test_create_chapters.py` | `test_autostart_ignores_nonmatching_files` |
+| Dry-run mode | `tests/test_create_chapters.py` | `test_dry_run_with_pattern_creates_nothing` |
+| Validation: total must be >= 1 | `tests/test_create_chapters.py` | `test_invalid_total_raises` |
+| Validation: start must be >= 1 | `tests/test_create_chapters.py` | `test_invalid_start_raises` |
+| Validation: name-pattern must contain `{num}` | `tests/test_create_chapters.py` | `test_missing_num_placeholder_raises` |
+
+* * *
+
+7) End-to-End Scenarios (What this all guarantees)
 --------------------------------------------------
 
 * **Pre-export normalization**: All image paths become absolute so Pandoc can resolve assets.
@@ -147,6 +163,8 @@ Below you’ll find a quick index of what we test and exactly **which test funct
 * **Config fidelity**: Language setting respects CLI > metadata > default.
     
 * **CI safety**: Subprocess failures bubble up; no silent skips.
+    
+* **Chapter creation**: Works for any `{num}`-based pattern, auto-detects last number, supports dry-run previews.
     
 
 * * *
