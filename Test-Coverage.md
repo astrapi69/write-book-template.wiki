@@ -1,3 +1,104 @@
+🧪 Test Coverage – `pandoc_batch.py`
+====================================
+
+This page maps each **feature/use case** of the `pandoc_batch.py` script to the corresponding **unit tests**.  
+Use it to verify coverage and quickly locate tests when a change is made.
+
+* * *
+
+1️⃣ Markdown Patching Logic
+---------------------------
+
+**Function:** `patch_markdown_text()`  
+**Purpose:**
+
+* Strip UTF-8 BOM if present.
+    
+* Normalize line endings to `\n`.
+    
+* Ensure a blank line follows any horizontal rule (`---`, `***`, `___`).
+    
+
+| Use Case | Test File | Test Function(s) |
+| --- | --- | --- |
+| BOM removal + newline normalization | `tests/test_patch_markdown_text.py` | `test_patch_strips_bom_and_normalizes_newlines` |
+| No change when already correct | `tests/test_patch_markdown_text.py` | `test_patch_no_change_on_clean_text` |
+
+* * *
+
+2️⃣ Path and Command Building
+-----------------------------
+
+**Functions:** `rel_output_path()`, `build_cmd()`  
+**Purpose:**
+
+* Derive output file path while preserving folder structure.
+    
+* Assemble Pandoc command arguments with various options.
+    
+
+| Use Case | Test File | Test Function(s) |
+| --- | --- | --- |
+| Preserve directory structure in output | `tests/test_cmd_and_paths.py` | `test_rel_output_path_maps_structure` |
+| Minimal build command generation | `tests/test_cmd_and_paths.py` | `test_build_cmd_basic` |
+| Resource paths & extra Pandoc args | `tests/test_cmd_and_paths.py` | `test_build_cmd_resource_paths_and_extra` |
+
+* * *
+
+3️⃣ Single-File Processing
+--------------------------
+
+**Function:** `run_one()`  
+**Purpose:**
+
+* Patch file (in-place or via temp copy) and call Pandoc.
+    
+* Remove temp file after use.
+    
+* Return exit code and logs.
+    
+
+| Use Case | Test File | Test Function(s) |
+| --- | --- | --- |
+| Temp-file path when not in-place | `tests/test_run_and_main.py` | `test_run_one_uses_temp_when_not_inplace` |
+| In-place patch modifies file | `tests/test_run_and_main.py` | `test_run_one_inplace_writes_back` |
+
+* * *
+
+4️⃣ End-to-End Runs (Main Function)
+-----------------------------------
+
+**Function:** `main()`  
+**Purpose:**
+
+* Discover `.md` files recursively.
+    
+* Apply Pandoc in parallel.
+    
+* Handle success/failure exit codes.
+    
+
+| Use Case | Test File | Test Function(s) |
+| --- | --- | --- |
+| Full run with pyproject defaults, test-only mode | `tests/test_run_and_main.py` | `test_main_end_to_end_test_only` |
+| Failure handling with non-zero Pandoc return code | `tests/test_run_and_main.py` | `test_main_reports_failures` |
+
+* * *
+
+📊 Coverage Status
+------------------
+
+* **Core functions:** ✅ Fully covered by unit tests.
+    
+* **CLI parsing:** ✅ Covered indirectly through `main()` E2E tests.
+    
+* **Parallel execution:** ✅ Tested in E2E with multiple jobs.
+    
+* **Error handling:** ✅ Tested for missing files, Pandoc failures, and patch reporting.
+    
+
+* * *
+
 🧪 Test Coverage — Image Generation → Injection Pipeline
 ========================================================
 
