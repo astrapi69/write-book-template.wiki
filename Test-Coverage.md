@@ -45,19 +45,25 @@ Below you’ll find a quick index of what we test and exactly **which test funct
 
 * * *
 
-2) Full Export Pipeline (`full_export_book.py`)
------------------------------------------------
+2) Book Export (`full_export_book.py`)
+--------------------------------------
+
+### 2.1 `full_export_book.py`
 
 | Use case | Test file | Test(s) |
 | --- | --- | --- |
-| Calls conversion scripts in correct order (abs → img-abs → compile → rel → img-rel) | `tests/test_full_export_pipeline.py` | `test_pipeline_runs_convert_scripts_in_correct_order` |
-| `--skip-images` disables both conversions | `tests/test_full_export_pipeline.py` | `test_skip_images_flag_skips_pre_and_post` |
-| CLI `--lang` overrides `metadata.yaml` | `tests/test_full_export_pipeline.py` | `test_language_resolution_cli_overrides_metadata` |
-| Fallback to metadata language if CLI not provided | `tests/test_full_export_pipeline.py` | `test_language_resolution_uses_metadata_when_cli_missing` |
-| Subprocess failures bubble up | `tests/test_full_export_pipeline.py` | `test_run_script_bubbles_up_subprocess_errors` |
-| `run_script` success/failure basics | `tests/test_full_export.py` | `test_run_script_success`, `test_run_script_failure` |
-| Output folder prep (backup/clean) | `tests/test_full_export.py` | `test_prepare_output_folder_moves_and_recreates_output` |
-| Compile call plumbing (no Pandoc exec needed) | `tests/test_full_export.py` | `test_compile_book` |
+| Pre/compile/post execution order | `tests/test_full_export_pipeline.py` | `test_pipeline_runs_in_order`, `test_skip_images_skips_pre_and_post` |
+| Language resolution (CLI vs metadata) | `tests/test_full_export_pipeline.py` | `test_language_from_cli_overrides_metadata`, `test_language_from_metadata_used_when_cli_missing` |
+| Running external scripts (success + error) | `tests/test_full_export.py` | `test_run_script_success`, `test_run_script_failure` |
+| Output folder cleanup & backup | `tests/test_full_export.py` | `test_prepare_output_folder_moves_existing_to_backup_and_creates_new` |
+| Compile book basic pandoc call | `tests/test_full_export.py` | `test_compile_book_calls_pandoc` |
+
+✅ **Notes:**
+
+* Current tests cover **happy paths** and **basic error propagation** for subprocess calls.
+    
+* Format-specific flags, fallback paths (e.g., missing metadata, missing `pyproject.toml`), and multi-format handling are **not yet covered** — see **Test Coverage Gaps** section for improvement ideas.
+    
 
 * * *
 
@@ -143,8 +149,8 @@ Below you’ll find a quick index of what we test and exactly **which test funct
 | Autodetect next number with custom pattern | `tests/test_create_chapters.py` | `test_autostart_after_existing_with_custom_pattern` |
 | Ignores nonmatching files during autodetect | `tests/test_create_chapters.py` | `test_autostart_ignores_nonmatching_files` |
 | Dry-run mode | `tests/test_create_chapters.py` | `test_dry_run_with_pattern_creates_nothing` |
-| Validation: total must be >= 1 | `tests/test_create_chapters.py` | `test_invalid_total_raises` |
-| Validation: start must be >= 1 | `tests/test_create_chapters.py` | `test_invalid_start_raises` |
+| Validation: total must be ≥ 1 | `tests/test_create_chapters.py` | `test_invalid_total_raises` |
+| Validation: start must be ≥ 1 | `tests/test_create_chapters.py` | `test_invalid_start_raises` |
 | Validation: name-pattern must contain `{num}` | `tests/test_create_chapters.py` | `test_missing_num_placeholder_raises` |
 
 * * *
