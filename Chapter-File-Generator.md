@@ -1,7 +1,7 @@
 📘 Chapter File Generator
 =========================
 
-This tool helps you **automatically create empty Markdown files** for chapters in your book project. It is designed to work with a typical structure like:
+This tool helps you **automatically create empty Markdown files** for chapters (or scenes, parts, lessons—your choice) in your book project. It is designed to work with a typical structure like:
 
 ```
 your-project/
@@ -19,25 +19,30 @@ The script is written in **Python**, designed for use with **Poetry**, and inclu
 ✨ Features
 ----------
 
-* ✅ Automatically finds the next available chapter number
+* ✅ **Flexible filenames via `--name-pattern`** (e.g. `{num:02d}-scene.md`, `{num}-part.md`)
     
-* ✅ Supports manually defining the starting chapter number
+* ✅ **Autodetects the next number** based on your chosen pattern
     
-* ✅ Creates correctly formatted filenames like `03-chapter.md`, `04-chapter.md`, etc.
+* ✅ Optional **manual start** via `--start`
+    
+* ✅ **Dry-run mode** to preview without writing files
     
 * ✅ Ensures the `manuscript/chapters/` directory exists
     
-* ✅ Integrates cleanly with **Poetry CLI**
+* ✅ Clean **Poetry CLI** integration
     
-* ✅ Supports both default and custom project directory locations
+* ✅ Works with default or custom **project root**
     
+
+> ℹ️ The `--name-pattern` **must include** a `{num}` placeholder (with optional formatting like `:02d`).  
+> Examples: `{num:02d}-chapter.md`, `{num:03d}_scene.md`, `{num}-part.md`
 
 * * *
 
 📁 Folder Structure & Script Location
 -------------------------------------
 
-By default, the script operates on the following folder structure:
+By default, the script operates on this structure:
 
 ```
 <project-root>/
@@ -47,10 +52,8 @@ By default, the script operates on the following folder structure:
     └── create_chapters.py
 ```
 
-📌 **The script file is located at**:  
-`./scripts/create_chapters.py`
-
-If no `--project-dir` is provided, it defaults to:
+📌 **Script path:** `./scripts/create_chapters.py`  
+If no `--project-dir` is provided, files are created under:
 
 ```
 ./manuscript/chapters/
@@ -61,9 +64,9 @@ If no `--project-dir` is provided, it defaults to:
 ⚙️ Installation & Setup
 -----------------------
 
-1. Make sure `create_chapters.py` is located in `scripts/`.
+1. Place `create_chapters.py` in `scripts/`.
     
-2. In your `pyproject.toml`, register the script like so:
+2. Register the CLI entry in `pyproject.toml`:
     
 
 ```toml
@@ -73,51 +76,47 @@ create-chapters = "scripts.create_chapters:main"
 
 3. Run `poetry install` if needed.
     
-This allows you to run the script from anywhere inside your project using:
+
+You can now invoke it from anywhere inside your project:
 
 ```bash
 poetry run create-chapters
 ```
-
-No need to call the script file directly — Poetry will automatically resolve the entry point and execute `main()` inside `scripts/create_chapters.py`.
 
 * * *
 
 🚀 Usage Examples
 -----------------
 
-### 1. Automatically create the next 5 chapters
+### 1) Create the next 5 items (default chapter filenames)
 
 ```bash
 poetry run create-chapters --total 5
 ```
 
-🟢 Output: Files like `03-chapter.md` to `07-chapter.md`  
+🟢 Output: Files like `03-chapter.md` … `07-chapter.md` (starting after the highest existing)  
 📁 Location: `./manuscript/chapters/`
 
 * * *
 
-### 2. Start from a specific chapter number
+### 2) Start from a specific number
 
 ```bash
 poetry run create-chapters --start 3 --total 7
 ```
 
-🟢 Output:
+🟢 Sample output:
 
 ```
-✓ Created: YOUR-ABSOLUTE-PROJECT-PATH/manuscript/chapters/03-chapter.md
-✓ Created: YOUR-ABSOLUTE-PROJECT-PATH/manuscript/chapters/04-chapter.md
-✓ Created: YOUR-ABSOLUTE-PROJECT-PATH/manuscript/chapters/05-chapter.md
-✓ Created: YOUR-ABSOLUTE-PROJECT-PATH/manuscript/chapters/06-chapter.md
-✓ Created: YOUR-ABSOLUTE-PROJECT-PATH/manuscript/chapters/07-chapter.md
-✓ Created: YOUR-ABSOLUTE-PROJECT-PATH/manuscript/chapters/08-chapter.md
-✓ Created: YOUR-ABSOLUTE-PROJECT-PATH/manuscript/chapters/09-chapter.md
+✓ Created: .../manuscript/chapters/03-chapter.md
+✓ Created: .../manuscript/chapters/04-chapter.md
+...
+✓ Created: .../manuscript/chapters/09-chapter.md
 ```
 
 * * *
 
-### 3. Use a custom project folder
+### 3) Use a custom project folder
 
 ```bash
 poetry run create-chapters --project-dir my-book --total 3
@@ -127,17 +126,60 @@ poetry run create-chapters --project-dir my-book --total 3
 
 * * *
 
+### 4) Use a custom filename pattern (scenes)
+
+```bash
+poetry run create-chapters --total 3 --name-pattern "{num:02d}-scene.md"
+```
+
+Creates:
+
+```
+01-scene.md
+02-scene.md
+03-scene.md
+```
+
+* * *
+
+### 5) Three‑digit padding with underscore (parts)
+
+```bash
+poetry run create-chapters --total 2 --start 10 --name-pattern "{num:03d}_part.md"
+```
+
+Creates:
+
+```
+010_part.md
+011_part.md
+```
+
+* * *
+
+### 6) Preview only (no files written)
+
+```bash
+poetry run create-chapters --total 5 --dry-run --name-pattern "{num}-lesson.md"
+```
+
+Shows what would be created without touching the filesystem.
+
+* * *
+
 🧠 How It Works
 ---------------
 
-1. It scans the target folder for existing chapter files.
+1. Builds the target directory: `<project-root>/manuscript/chapters/` (or under `--project-dir`).
     
-2. If no `--start` is provided, it calculates the next available chapter number.
+2. **Parses your `--name-pattern`** and converts it to a regex so it can detect existing files that match the pattern.
     
-3. If `--start` is specified, it begins from that number.
+3. If `--start` is omitted, it **finds the highest existing number** that matches the pattern and continues from there; otherwise it uses your `--start`.
     
-4. It creates empty Markdown files like `08-chapter.md`, `09-chapter.md`, etc.
+4. Creates empty Markdown files using your pattern (e.g., `{num:02d}-chapter.md` → `03-chapter.md`).
     
+
+> 🔐 Safety: Existing files are not overwritten—`touch(exist_ok=True)` is used.
 
 * * *
 
@@ -153,26 +195,26 @@ poetry run create-chapters --total 10
 Creates:
 
 ```
-01-chapter.md to 10-chapter.md
+01-chapter.md … 10-chapter.md
 ```
 
 * * *
 
-### ✅ Extend existing list
+### ✅ Extend an existing list
 
 ```bash
 poetry run create-chapters --total 3
 ```
 
-If last file is `07-chapter.md`, it adds:
+If the last file is `07-chapter.md`, it adds:
 
 ```
-08-chapter.md to 10-chapter.md
+08-chapter.md … 10-chapter.md
 ```
 
 * * *
 
-### ✅ Manual override for a gap
+### ✅ Fill a gap manually
 
 ```bash
 poetry run create-chapters --total 2 --start 20
@@ -187,18 +229,34 @@ Creates:
 
 * * *
 
-🛠 Optional Extensions
-----------------------
+❗ Notes & Tips
+--------------
 
-Future enhancements you might consider:
+* The pattern **must** contain `{num}` (optionally formatted like `{num:02d}`).
+    
+* To include a literal brace in your pattern, **double it** (e.g., `{{` or `}}`) due to `str.format` rules.
+    
+* Non-matching files in the folder are **ignored** during autodetection.
+    
+* Use `--dry-run` to validate your pattern and the planned filenames before creation.
+    
 
-* Add headings like `# Chapter 03` in each file
+* * *
+
+🧪 Tests (optional)
+-------------------
+
+A pytest suite covers:
+
+* default vs. custom project dirs
     
-* Add support for part-based structure (e.g., `part-1/01-chapter.md`)
+* autodetection of the next number based on your pattern
     
-* Add `--dry-run` to preview changes
+* explicit `--start` behavior
     
-* Log file creation events to a `.log` file
+* dry-run behavior
+    
+* pattern validation (missing `{num}` raises an error)
     
 
 * * *
