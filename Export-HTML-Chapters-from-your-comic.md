@@ -227,3 +227,181 @@ sudo apt install pandoc texlive-luatex
 ```
 
 ---
+
+🧪 Test Coverage Map (Use Cases → Tests)
+========================================
+
+**Last updated:** 2025‑08‑13
+
+This page documents what our tests cover, how to run them, and how to keep coverage high as the project evolves.
+
+At a glance
+-----------
+
+* Test runner: **pytest**
+    
+* Coverage: **pytest‑cov**
+    
+* Primary target: `scripts/full_export_comic.py`
+    
+* CI quality gates (recommended):
+    
+    * **Lines** ≥ 90%
+        
+    * **Branches** ≥ 80%
+        
+    * **No** uncovered critical paths (error handling, sorting, extraction)
+        
+
+* * *
+
+1) Use‑case coverage matrix
+---------------------------
+
+### 1.1 `combine_html_chapters()`
+
+| Use case | Test file | Test(s) |
+| --- | --- | --- |
+| Numeric sorting by prefix (then filename) | `tests/test_full_export_comic_combine.py` | `test_sorting_by_numeric_prefix_then_name` |
+| Extract only `<body>` content from chapters | `tests/test_full_export_comic_combine.py` | `test_combines_html_extracts_bodies` |
+| Fallback: include whole file if no `<body>` | `tests/test_full_export_comic_combine.py` | `test_includes_whole_file_when_no_body` |
+| Error: missing chapter directory | `tests/test_full_export_comic_combine.py` | `test_raises_when_no_html_or_missing_dir` |
+| Error: directory exists but no `.html` files | `tests/test_full_export_comic_combine.py` | `test_raises_when_no_html_or_missing_dir` |
+| Writes HTML shell (doctype, lang, meta, stylesheet, title) | `tests/test_full_export_comic_combine.py` | `test_combines_html_extracts_bodies` |
+| Appends chapter markers for debug | `tests/test_full_export_comic_combine.py` | `test_combines_html_extracts_bodies` |
+
+### 1.2 `export_pdf_from_html()`
+
+| Use case | Test file | Test(s) |
+| --- | --- | --- |
+| Pandoc invocation success path (mocked) | `tests/test_full_export_comic_pdf.py` | `test_export_pdf_success_invokes_pandoc` |
+| Failure path returns `False` on `CalledProcessError` | `tests/test_full_export_comic_pdf.py` | `test_export_pdf_failure_returns_false` |
+| Custom engine/fonts/extra args passthrough | _(implicit via args inspected in success test)_ | `test_export_pdf_success_invokes_pandoc` |
+
+### 1.3 CLI (`main()`)
+
+| Use case | Test file | Test(s) |
+| --- | --- | --- |
+| HTML‑only run completes and writes output | `tests/test_full_export_comic_cli.py` | `test_cli_main_success_html_only` |
+| Exit codes: 1 on combine error, 2 on PDF error | _(add when CLI error paths are needed)_ | — |
+
+> Tip: If you add a CLI flag later (e.g., `--extra-pandoc "-V geometry=margin=2cm"`), add a focused test to confirm argv parsing and propagation to `export_pdf_from_html()`.
+
+* * *
+
+2) How to run tests & coverage
+------------------------------
+
+### With Poetry
+
+```bash
+# Run all tests quietly
+poetry run pytest -q
+
+# Run with coverage (all scripts)
+poetry run pytest --cov=scripts --cov-report=term-missing
+
+# Focus on full_export_comic only
+poetry run pytest --cov=scripts/full_export_comic.py --cov-report=term-missing -q
+```
+
+### HTML coverage report (nice for local review)
+
+```bash
+poetry run pytest --cov=scripts --cov-report=html
+# Open: htmlcov/index.html
+```
+
+* * *
+
+3) Quality gates (recommended)
+------------------------------
+
+Add to CI (e.g., GitHub Actions):
+
+```bash
+poetry run pytest \
+  --cov=scripts \
+  --cov-report=term-missing \
+  --cov-fail-under=90
+```
+
+* **Lines ≥ 90%** overall.
+    
+* Keep **branch coverage ≥ 80%** (add `--cov-branch` if you want to enforce it).
+    
+* Ensure error paths and edge cases are covered (see checklist below).
+    
+
+* * *
+
+4) Common pitfalls & how we test them
+-------------------------------------
+
+* **External tools (Pandoc):** We **mock** `subprocess.run` to avoid slow/flaky PDF exports.
+    
+* **HTML variability:** `_extract_body()` tolerates attributes/whitespace. Tests include:
+    
+    * Proper `<body>` extraction
+        
+    * **Fallback** to entire file if no `<body>` is found
+        
+* **Sorting stability:** Numeric prefix first, then filename. Covered by `test_sorting_by_numeric_prefix_then_name`.
+    
+
+* * *
+
+5) Adding new tests (checklist)
+-------------------------------
+
+*  Identify the **user-visible behavior** (new flag, new error, new output).
+    
+*  Unit‑test the **pure function** if possible (no I/O).
+    
+*  If I/O or external tool is involved, **mock** it (`unittest.mock.patch`).
+    
+*  Include **at least one** negative/error path test.
+    
+*  Update this page’s **Use‑case coverage matrix**.
+    
+*  Keep coverage thresholds **green** in CI.
+    
+
+* * *
+
+6) FAQ
+------
+
+**Q: Do I need Pandoc installed to run tests?**  
+A: No. PDF tests **mock** Pandoc calls.
+
+**Q: Where do I import from in tests?**  
+A: Use `import scripts.full_export_comic as fec`.
+
+**Q: How do I test CLI without touching real argv?**  
+A: Call `fec.main([...])` with an explicit list (see `test_cli_main_success_html_only`).
+
+* * *
+
+7) Badge (optional)
+-------------------
+
+If you push coverage to a service (Codecov/Coveralls), add a badge here. Example (Codecov):
+
+```markdown
+[![codecov](https://codecov.io/gh/USER/REPO/branch/main/graph/badge.svg)](https://codecov.io/gh/USER/REPO)
+```
+
+* * *
+
+8) Related pages
+----------------
+
+* **Build & Export** (how to run HTML/PDF exports)
+    
+* **Contribution Guide** (coding style, commit messages, PR checklist)
+    
+* **Troubleshooting** (Pandoc, LaTeX, fonts)
+    
+
+* * *
