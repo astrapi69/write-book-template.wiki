@@ -1,3 +1,150 @@
+🧪 Test Coverage — Image Generation → Injection Pipeline
+========================================================
+
+This page shows what’s covered by our test suite for the image pipeline:
+
+* **Generator:** `scripts/generate_images_deepai.py`
+    
+* **Injector:** `scripts/inject_images.py`
+    
+* **Integration:** end-to-end flow from prompt → image file → Markdown injection
+    
+
+* * *
+
+✅ How to run
+------------
+
+```bash
+# from repo root
+pytest -q
+```
+
+With coverage:
+
+```bash
+pytest -q \
+  --cov=scripts/generate_images_deepai.py \
+  --cov=scripts/inject_images.py \
+  --cov-report=term-missing
+```
+
+Suggested `pytest.ini` (optional):
+
+```ini
+[pytest]
+addopts = -q --cov=scripts/generate_images_deepai.py --cov=scripts/inject_images.py --cov-report=term-missing
+```
+
+Target: aim for **≥90% line coverage** on both modules, including edge/error paths.
+
+* * *
+
+1) `generate_images_deepai.py` — Use cases → Tests
+--------------------------------------------------
+
+| Use case | Test(s) |
+| --- | --- |
+| Loads character profiles (missing file returns `{}`) | `tests/test_generate_images_deepai.py::test_load_character_profiles_missing_returns_empty` |
+| Prompt composition (single character + style) | `test_build_prompt_single_character_and_style` |
+| Prompt composition (multiple characters, skip unknown) | `test_build_prompt_multiple_characters_and_missing` |
+| Skip existing image unless `--overwrite` | `test_generate_image_skips_if_exists`, `test_overwrite_true_will_not_skip` |
+| Handle DeepAI POST error (non-200) | `test_generate_image_handles_api_error` |
+| Happy path: POST→`output_url`→GET→save | `test_generate_image_success_writes_file` |
+| Missing `output_url` in response | `test_generate_image_missing_output_url` |
+| CLI config guard: missing API key | `test_make_config_requires_api_key` |
+| CLI “happy path”: full flow with monkeypatched network | `test_main_happy_path` |
+
+**Extra/Edge coverage (recommended):**
+
+| Edge case | Test(s) |
+| --- | --- |
+| Download GET fails / raises | `test_download_raises_http_error` |
+| Invalid JSON files (prompts/characters) | `test_invalid_json_logged` |
+| Missing prompt file | `test_make_config_missing_prompt_file` |
+| `--api-key` flag overrides env var | `test_api_key_flag_overrides_env` |
+| Prompt building trims commas / tuple keys | `test_prompt_building_edge_cases` |
+| `main()` returns failure if any image fails | `test_main_returns_failure_if_any_generation_fails` |
+
+* * *
+
+2) `inject_images.py` — Use cases → Tests
+-----------------------------------------
+
+| Use case | Test(s) |
+| --- | --- |
+| Load prompts: **flat** (`{"prompts":[...]}`) | `tests/test_inject_images.py::test_load_prompts_flat_ok` |
+| Load prompts: **nested** (`{"chapters":[{"prompts":[...]}]}`) | `test_load_prompts_nested_ok` |
+| Invalid JSON / missing file | `test_load_prompts_invalid_json`, `test_load_prompts_missing_file` |
+| Extract chapter key from filenames (`01-…`, `chapter_2-…`, etc.) | `test_chapter_key_from_filename` (parametrized) |
+| Build mapping key→filename | `test_build_filename_map_collects_two_digit_keys` |
+| Detect existing image by **basename** (avoid double insert) | `test_link_already_present_detects_by_basename` |
+| Insert after first `# H1` and don’t duplicate | `test_inject_image_after_h1_and_not_duplicate` |
+| Insert at top when no H1 (no blank line first) | `test_inject_image_at_top_when_no_h1` |
+| Compute correct **relative path** from chapter → image | `test_compute_relative_path` |
+| End-to-end injection (2 chapters, 2 images) | `test_process_injects_when_available` |
+| Skip when link already present | `test_process_skips_if_already_present` |
+| Count **missing prompt** and **missing image** correctly | `test_process_counts_missing_prompt_and_image` |
+| `--dry-run` doesn’t write files | `test_dry_run_does_not_write` |
+
+* * *
+
+3) 🔗 Integration: Generator ↔ Injector
+---------------------------------------
+
+These tests simulate the full pipeline without network:
+
+| Scenario | What it checks | Test(s) |
+| --- | --- | --- |
+| Happy path | Generator writes image files; injector inserts correct relative links; composed prompts include profiles + global style | `tests/test_images_integration.py::test_integration_generate_then_inject_happy_path` |
+| Skips | Generator skips existing images; injector skips if link already present | `test_integration_skip_existing_and_skip_injection_if_present` |
+| Partial failure | One image fails generation → injector counts `missing_image` | `test_integration_partial_failure_in_generation_reflected_in_inject` |
+| Overwrite stability | `--overwrite` rewrites image without duplicating injected link | `test_integration_overwrite_true_regenerates_file_but_injection_stable` |
+
+* * *
+
+4) Troubleshooting
+------------------
+
+* **`No API key provided`** during generator tests  
+    Set `DEEPAI_API_KEY` in env or pass `--api-key`. Our tests usually monkeypatch this.
+    
+* **`FileExistsError`** in integration test helpers  
+    Use `exist_ok=True` when creating shared `scripts/data/` dir (fixed in `mk_project_tree`).
+    
+* **Top insert added blank line**  
+    Fixed: when inserting at top, we don’t prepend an empty line (see `inject_image()`).
+    
+
+* * *
+
+5) Quality Gates (suggested)
+----------------------------
+
+* **Line coverage:** ≥90% for both modules
+    
+* **Branches (critical paths):** POST/GET errors, missing `output_url`, duplicate detection, YAML front matter & H1 insertion
+    
+
+* * *
+
+6) Related Files
+----------------
+
+* `scripts/generate_images_deepai.py`
+    
+* `scripts/inject_images.py`
+    
+* `tests/test_generate_images_deepai.py`
+    
+* `tests/test_inject_images.py`
+    
+* `tests/test_images_integration.py`
+    
+
+* * *
+
+
 🧪 Test Coverage Map (Use Cases → Tests)
 ========================================
 
