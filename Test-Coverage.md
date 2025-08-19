@@ -434,3 +434,14 @@ Skip *.md.bak; walk sections                    | tests/test_replace_emojis_walk
 CLI dry-run + report (no writes)                | tests/test_replace_emojis_walk_and_cli.py | test_cli_dry_run_reports_and_writes_only_when_not_dry
 CLI overwrite with external map module          | tests/test_replace_emojis_walk_and_cli.py | test_cli_overwrite
 
+8) Link Stripping (strip_links.py)
+
+Use case                                       | Test file                      | Tests
+---------------------------------------------- | ------------------------------ | ---------------------------------------------
+Inline links -> plain text                     | tests/test_strip_links_text.py | test_basic_link_to_text, test_multiple_links
+Do not touch images ![alt](url)                | tests/test_strip_links_text.py | test_does_not_touch_images
+Skip inline code `...`                         | tests/test_strip_links_text.py | test_skips_inline_code
+Skip fenced code blocks ``` / ~~~              | tests/test_strip_links_text.py | test_skips_fenced_code_blocks_triple_backticks, test_skips_fenced_code_blocks_tildes
+Overwrite only when changed                    | tests/test_strip_links_io.py   | test_process_overwrite
+Copy mode creates -nolinks.md only if changed  | tests/test_strip_links_io.py   | test_process_copy_only_when_changed, test_process_copy_when_changed
+CLI: missing file, dry-run, copy, overwrite    | tests/test_strip_links_cli.py  | test_cli_missing_file_returns_1, test_cli_dry_run_reports_and_writes_nothing, test_cli_copy_mode_writes_suffix, test_cli_overwrite
