@@ -445,3 +445,30 @@ Skip fenced code blocks ``` / ~~~              | tests/test_strip_links_text.py 
 Overwrite only when changed                    | tests/test_strip_links_io.py   | test_process_overwrite
 Copy mode creates -nolinks.md only if changed  | tests/test_strip_links_io.py   | test_process_copy_only_when_changed, test_process_copy_when_changed
 CLI: missing file, dry-run, copy, overwrite    | tests/test_strip_links_cli.py  | test_cli_missing_file_returns_1, test_cli_dry_run_reports_and_writes_nothing, test_cli_copy_mode_writes_suffix, test_cli_overwrite
+
+
+9) Export Validators (validate_format.py)
+
+Use case                                | Test file                         | Tests
+--------------------------------------- | --------------------------------- | ----------------------------------------------
+EPUB valid via epubcheck                | tests/test_validate_epub.py       | test_epub_success
+EPUB has issues (nonzero rc)            | tests/test_validate_epub.py       | test_epub_issues
+EPUB: epubcheck missing                 | tests/test_validate_epub.py       | test_epub_missing_binary
+EPUB: timeout                           | tests/test_validate_epub.py       | test_epub_timeout
+EPUB: missing file                      | tests/test_validate_epub.py       | test_epub_missing_input
+PDF valid via pdfinfo                   | tests/test_validate_pdf.py        | test_pdf_success
+PDF failure (stderr reported)           | tests/test_validate_pdf.py        | test_pdf_failure
+PDF: pdfinfo missing                    | tests/test_validate_pdf.py        | test_pdf_no_pdfinfo
+PDF: timeout                            | tests/test_validate_pdf.py        | test_pdf_timeout
+PDF: missing file                       | tests/test_validate_pdf.py        | test_pdf_missing
+DOCX ZIP structure valid                | tests/test_validate_docx_and_md.py| test_docx_valid
+DOCX invalid structure                  | tests/test_validate_docx_and_md.py| test_docx_invalid_structure
+DOCX corrupted                          | tests/test_validate_docx_and_md.py| test_docx_corrupted
+DOCX missing                            | tests/test_validate_docx_and_md.py| test_docx_missing
+Markdown: non-empty                     | tests/test_validate_docx_and_md.py| test_md_nonempty
+Markdown: empty                         | tests/test_validate_docx_and_md.py| test_md_empty
+Markdown: missing                       | tests/test_validate_docx_and_md.py| test_md_missing
+CLI: autodetect by extension (md)       | tests/test_validate_cli.py        | test_cli_autodetect_md
+CLI: forced type overrides extension    | tests/test_validate_cli.py        | test_cli_forced_type_overrides_extension
+
+
