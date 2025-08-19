@@ -422,3 +422,15 @@ Below you’ll find a quick index of what we test and exactly **which test funct
     
 
 * * *
+
+7) Emoji Replacement (replace_emojis.py)
+
+Use case                                        | Test file                          | Test(s)
+----------------------------------------------- | ---------------------------------- | ---------------------------------------------
+Replace emojis in plain text (count & order)    | tests/test_replace_emojis_text.py  | test_replace_basic, test_replace_handles_overlap_order, test_replace_no_change_on_empty
+Overwrite file in place only when changed       | tests/test_replace_emojis_io.py    | test_process_file_overwrite
+Copy mode creates -final.md only when changed   | tests/test_replace_emojis_io.py    | test_process_file_copy_only_if_changed
+Skip *.md.bak; walk sections                    | tests/test_replace_emojis_walk_and_cli.py | test_iter_md_files_skips_bak
+CLI dry-run + report (no writes)                | tests/test_replace_emojis_walk_and_cli.py | test_cli_dry_run_reports_and_writes_only_when_not_dry
+CLI overwrite with external map module          | tests/test_replace_emojis_walk_and_cli.py | test_cli_overwrite
+
