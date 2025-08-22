@@ -1,8 +1,8 @@
-#📄 Wiki Page: _Convert Markdown Images to `<figure>` Blocks_
+# 📄 _Convert Markdown Images to `<figure>` Blocks_
 
 ### Overview
 
-The `convert_images.py` script transforms all Markdown image references (`![alt](src "title")`) into semantic HTML `<figure>` blocks with captions.  
+The `convert_images` tool transforms all Markdown image references (`![alt](src "title")`) into semantic HTML `<figure>` blocks with captions.  
 It works both on **single files** and **entire directories** (recursive, e.g. `manuscript/`).
 
 ### Why?
@@ -22,28 +22,30 @@ It works both on **single files** and **entire directories** (recursive, e.g. `m
 
 ### Usage
 
+With Poetry installed and the script registered in `pyproject.toml`:
+
 #### Convert a single file
 
 ```bash
-python scripts/convert_images.py manuscript/chapter01.md
+poetry run convert-images manuscript/chapter01.md
 ```
 
 #### Convert an entire folder (recursive)
 
 ```bash
-python scripts/convert_images.py manuscript
+poetry run convert-images manuscript
 ```
 
 #### Dry-run (only count changes, do not write)
 
 ```bash
-python scripts/convert_images.py manuscript --dry-run
+poetry run convert-images manuscript --dry-run
 ```
 
 #### Add a CSS class to `<figure>`
 
 ```bash
-python scripts/convert_images.py manuscript --figure-class "book-figure"
+poetry run convert-images manuscript --figure-class "book-figure"
 ```
 
 #### Enable backups (optional)
@@ -52,7 +54,7 @@ By default, **no backups** are created (we rely on Git for version control).
 If you still want `.bak` files before overwriting:
 
 ```bash
-python scripts/convert_images.py manuscript --backup
+poetry run convert-images manuscript --backup
 ```
 
 * * *
@@ -95,10 +97,8 @@ Unit tests ensure:
 * Backup handling (`--backup`) works correctly.
     
 
-Run all tests:
+Run all tests with Poetry:
 
 ```bash
-pytest -q
+poetry run pytest -q
 ```
-
-* * *
