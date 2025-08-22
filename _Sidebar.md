@@ -10,6 +10,7 @@
 - [Chapter File Generator](https://github.com/astrapi69/write-book-template/wiki/Chapter-File-Generator)
 - [Generate Images](https://github.com/astrapi69/write-book-template/wiki/Generate-Images)
 - [Convert Markdown Images](https://github.com/astrapi69/write-book-template/wiki/Convert-Markdown-Images)
+- [Bulk Change File Extensions](https://github.com/astrapi69/write-book-template/wiki/Bulk-Change-File-Extensions)
 
 ## 🌐 Translation
 - [Translate Markdown with DeepL](https://github.com/astrapi69/write-book-template/wiki/Translate-Markdown-with-DeepL)
