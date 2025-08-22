@@ -28,6 +28,7 @@
 
 ## ⚡ Project Shortcuts
 - [Shortcuts for Initialization](https://github.com/astrapi69/write-book-template/wiki/Shortcuts-For-Initialization)
+- [Generate AI-ready Tag Messages](https://github.com/astrapi69/write-book-template/wiki/Generate-AI-ready-tag-messages)
 
 ## 🧪 Quality & Testing
 - [Test Coverage](https://github.com/astrapi69/write-book-template/wiki/Test-Coverage)
