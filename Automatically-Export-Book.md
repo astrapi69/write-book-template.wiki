@@ -1,24 +1,19 @@
 # Full Export Book Script Documentation
 
-
-
-
-
-
 ## 📚 Overview
 
 The `full_export_book.py` script automates the export of a book into multiple formats (**Markdown, PDF, EPUB, DOCX**) using **Pandoc**.
 
 ### ✨ Features
 
-👉 Converts **relative image paths** to **absolute paths** before export (optional)
-👉 Handles **both Markdown images (`![alt](path)`) and HTML `<img>` / `<figure>` tags**
-👉 Exports book content into multiple formats using **Pandoc**
-👉 Converts **absolute paths back to relative paths** after export (optional)
-👉 Supports **custom arguments** for flexible execution
-👉 **Optional EPUB cover image support via `--cover` parameter**
-👉 **Auto-detects language from `metadata.yaml` (or override with `--lang`)**
-👉 **Poetry integration**: Run via `poetry run full-export`
+- 👉 Converts **relative image paths** to **absolute paths** before export (optional)
+- 👉 Handles **both Markdown images (`![alt](path)`) and HTML `<img>` / `<figure>` tags**
+- 👉 Exports book content into multiple formats using **Pandoc**
+- 👉 Converts **absolute paths back to relative paths** after export (optional)
+- 👉 Supports **custom arguments** for flexible execution
+- 👉 **Optional EPUB cover image support via `--cover` parameter**
+- 👉 **Auto-detects language from `metadata.yaml` (or override with `--lang`)**
+- 👉 **Poetry integration**: Run via `poetry run full-export`
 
 ---
 
