@@ -107,3 +107,24 @@ Add this under **3️⃣ Images Missing**:
 * `--keep-relative-paths` → skip only path rewriting (but still allows image tags to be handled naturally with `<figure>`)
 
 ---
+
+### ⚙️ Image Handling Options
+
+The script now supports **three different ways** of handling images.
+Use the one that fits your workflow:
+
+| Mode                        | Steps Executed                                                                       | Paths After Export           | When to Use                                                                         |
+| --------------------------- | ------------------------------------------------------------------------------------ | ---------------------------- | ----------------------------------------------------------------------------------- |
+| **Default** *(no flags)*    | ✅ Step 1 (convert to absolute)<br>✅ Step 4 (restore to relative)<br>✅ Tag conversion | Restored to **relative**     | Best for Pandoc (ensures images work in PDF/EPUB/DOCX while keeping Markdown clean) |
+| **`--skip-images`**         | ❌ Step 1<br>❌ Step 4<br>❌ Tag conversion                                             | Whatever is in your Markdown | Fastest option, skips all image handling (use if your Markdown is already clean)    |
+| **`--keep-relative-paths`** | ❌ Step 1<br>❌ Step 4<br>✅ Tag handling (if relevant)                                 | Preserves **relative paths** | Best when using `<figure>` or when your toolchain already supports relative paths   |
+
+---
+
+### 🔑 Quick Reference
+
+* Use **Default** if you want **maximum compatibility** with Pandoc and platforms like PDF/EPUB/DOCX.
+* Use **`--skip-images`** if you want **speed** and have no broken links.
+* Use **`--keep-relative-paths`** if you rely on `<figure>` tags or know that relative paths will be resolved correctly downstream.
+
+---
