@@ -19,7 +19,73 @@ The `full_export_book.py` script automates the export of a book into multiple fo
 
 ## ❓ Why Convert Paths to Absolute?
 
-*(…unchanged content about why Pandoc needs absolute paths…)*
+### 🔍 **The Problem**
+
+Pandoc **does not always resolve relative paths correctly**, especially when exporting to:
+
+- **PDF (via LaTeX)**
+- **EPUB (due to internal resource handling)**
+- **DOCX (for embedded images)**
+
+Example **problematic image reference**:
+
+```markdown
+![Figure 1](../../assets/figures/diagram.png)
+```
+
+This may result in **broken references or missing images**.
+
+### ✅ **The Solution**
+
+Before export, the script **automatically converts** all image paths to **absolute paths**:
+
+```markdown
+![Figure 1](/absolute/path/to/assets/figures/diagram.png)
+```
+
+This ensures:
+
+- **No missing images** in **PDF, EPUB, and DOCX**
+- **Platform-independent behavior** (Windows, macOS, Linux)
+- **Correct image embedding across formats**
+
+After export, the script **restores relative paths** to keep the Markdown clean.
+
+---
+
+## 🚀 Installation & Requirements
+
+### **1️⃣ Install Pandoc**
+
+Ensure **Pandoc** is installed:  
+🔗 [https://pandoc.org/installing.html](https://pandoc.org/installing.html)
+
+```bash
+pandoc --version
+```
+
+### **2️⃣ Install Python & Poetry**
+
+Ensure **Python 3.13+** and **Poetry** are installed:
+
+```bash
+python3 --version
+poetry --version
+```
+
+If Poetry is missing:
+
+```bash
+pip install poetry
+```
+
+### **3️⃣ Install Dependencies**
+
+Run:
+
+```bash
+poetry install
+```
 
 ---
 
