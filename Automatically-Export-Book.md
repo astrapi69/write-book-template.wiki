@@ -1,5 +1,10 @@
 # Full Export Book Script Documentation
 
+
+
+
+
+
 ## 📚 Overview
 
 The `full_export_book.py` script automates the export of a book into multiple formats (**Markdown, PDF, EPUB, DOCX**) using **Pandoc**.
@@ -118,6 +123,46 @@ Use the one that fits your workflow:
 | **Default** *(no flags)*    | ✅ Step 1 (convert to absolute)<br>✅ Step 4 (restore to relative)<br>✅ Tag conversion | Restored to **relative**     | Best for Pandoc (ensures images work in PDF/EPUB/DOCX while keeping Markdown clean) |
 | **`--skip-images`**         | ❌ Step 1<br>❌ Step 4<br>❌ Tag conversion                                             | Whatever is in your Markdown | Fastest option, skips all image handling (use if your Markdown is already clean)    |
 | **`--keep-relative-paths`** | ❌ Step 1<br>❌ Step 4<br>✅ Tag handling (if relevant)                                 | Preserves **relative paths** | Best when using `<figure>` or when your toolchain already supports relative paths   |
+
+
+```mermaid
+flowchart TD
+    A([Start]) --> B{Flag?}
+    B -->|--skip-images| C[Skip Step 1\nSkip Step 4\nSkip tag conversion]
+    B -->|--keep-relative-paths| D[Skip Step 1\nRun tag handling\nSkip Step 4]
+    B -->|No flags| E[Run Step 1\nRun tag handling to-absolute]
+
+    C --> F[Step 2: Prepare output folder\nEnsure metadata]
+    D --> F
+    E --> F
+
+    F --> G[Step 3: Compile\nmarkdown, pdf, epub, docx]
+    G --> H{After compile}
+
+    H -->|--skip-images| I[Step 4: Skipped\npaths unchanged]
+    H -->|--keep-relative-paths| J[Step 4: Skipped\npaths remain relative]
+    H -->|Default| K[Step 4: Restore paths to relative\nTag handling to-relative]
+
+    I --> L[Step 5: Validation\nepub, pdf, docx, md]
+    J --> L
+    K --> L
+```
+
+
+**Legend**
+
+* **Run** (green): step is executed
+    
+* **Skipped** (dark gray): step is not executed
+    
+* Branching is decided in this order:
+    
+    1. `--skip-images` → skip all image-related work
+        
+    2. `--keep-relative-paths` → only skip path rewrites (keep relative paths)
+        
+    3. No flags → default behavior (absolute → compile → restore to relative)
+        
 
 ---
 
