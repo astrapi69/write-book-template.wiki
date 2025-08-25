@@ -13,7 +13,7 @@ This script processes your existing markdown chapters and turns them into spoken
 ## 🚀 Features
 
 * ✅ Converts Markdown chapters to `.mp3`
-* ✅ Cleans Markdown (removes images, formatting, code, links)
+* ✅ Cleans Markdown (removes images, formatting, code, links, `<figure>` tags)
 * ✅ Supports multiple TTS engines: `elevenlabs`, `google`, `pyttsx3`
 * ✅ CLI-ready via Poetry (`generate-audiobook`)
 * ✅ Language, voice, and speech rate configurable
@@ -44,6 +44,7 @@ The system automatically cleans your `.md` files before conversion:
 * Strips bold/italic formatting: `**text**`, `*text*`, etc.
 * Removes code blocks and inline code
 * Removes tables and HTML tags
+* Removes entire `<figure>` blocks (including `<img>` and `<figcaption>`, multiline)
 * Collapses multiple empty lines
 
 ---
@@ -111,9 +112,22 @@ poetry run generate-audiobook \
 
 * Export one `.mp3` per chapter
 * Use consistent filenames like `01 - Chapter One.mp3`
-* Normalize volume with tools like `ffmpeg` or [[Auphonic](https://auphonic.com/)](https://auphonic.com)
+* Normalize volume with tools like `ffmpeg` or [Auphonic](https://auphonic.com)
 * Add intro/outro manually if needed (especially for Findaway or Spotify)
 * Use `.zip` bundles where required
+
+---
+
+## 🧪 Unit Testing (Planned)
+
+We recommend adding unit tests for:
+
+* Markdown cleanup logic (especially `<figure>` blocks)
+* File input/output behavior
+* Adapter selection and basic TTS execution (mocked)
+* CLI argument parsing and error handling
+
+> A `tests/` directory will be added with pytest-based tests for maintainability.
 
 ---
 
@@ -124,6 +138,7 @@ poetry run generate-audiobook \
 | Robotic voice          | Use `google` or `elevenlabs` instead of `pyttsx3` |
 | ElevenLabs not working | Set `ELEVENLABS_API_KEY` in your environment      |
 | Markdown sounds weird  | Check for leftover syntax or unsupported tags     |
+| Figures still spoken   | Ensure figure cleanup regex is active             |
 
 ---
 
