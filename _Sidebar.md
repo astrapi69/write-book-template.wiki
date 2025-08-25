@@ -27,6 +27,9 @@
 - [Pandoc Batch Processor](https://github.com/astrapi69/write-book-template/wiki/Pandoc-Batch-Processor)
 - [Exporting HTML Books to PDF with Puppeteer (KDP Ready)](https://github.com/astrapi69/write-book-template/wiki/Exporting-HTML-Books-to-PDF-with-Puppeteer-(KDP-Ready))
 
+## 🎧 Audio Tools
+- [Generate Audiobook](https://github.com/astrapi69/write-book-template/wiki/Generate-Audiobook)
+
 ## ⚡ Project Shortcuts
 - [Shortcuts for Initialization](https://github.com/astrapi69/write-book-template/wiki/Shortcuts-For-Initialization)
 - [Generate AI-ready Tag Messages](https://github.com/astrapi69/write-book-template/wiki/Generate-AI-ready-tag-messages)
