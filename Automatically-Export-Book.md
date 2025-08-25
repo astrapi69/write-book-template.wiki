@@ -107,13 +107,37 @@ This will:
 
 ### **2️⃣ Export Specific Formats**
 
-*(…unchanged)*
+Specify formats using `--format` (comma-separated):
 
+**Available formats:**
+
+- `markdown` (GitHub Flavored Markdown)
+- `pdf`
+- `epub`
+- `docx`
+
+Example: **Export only PDF and EPUB**
+
+```bash
+poetry run full-export --format pdf,epub
+```
 ---
 
 ### **3️⃣ Add a Cover to EPUB**
 
-*(…unchanged)*
+Use the `--cover` option to specify a cover image for the EPUB:
+
+```bash
+poetry run full-export --format=epub --cover=assets/covers/cover.jpg
+```
+
+📌 Notes:
+
+* Only applies to **EPUB** export
+
+* If used without `--format=epub`, it will be ignored
+
+* Supported formats: `.jpg`, `.jpeg`, `.png`
 
 ---
 
