@@ -336,6 +336,7 @@ Use the one that fits your workflow:
 | **`--skip-images`**         | ❌ Step 1<br>❌ Step 4<br>❌ Tag conversion                                             | Whatever is in your Markdown | Fastest option, skips all image handling (use if your Markdown is already clean)    |
 | **`--keep-relative-paths`** | ❌ Step 1<br>❌ Step 4<br>✅ Tag handling (if relevant)                                 | Preserves **relative paths** | Best when using `<figure>` or when your toolchain already supports relative paths   |
 
+> **Note:** `--skip-images` and `--keep-relative-paths` currently produce the same result (both skip Steps 1 & 4). They’re marked as **mutually exclusive** to avoid confusion.
 
 ```mermaid
 flowchart TD
