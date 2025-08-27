@@ -22,13 +22,13 @@ It is generic, safe, and supports dry-run preview, recursive processing, and con
 
 ```bash
 # Simple non-recursive, case-insensitive
-bulk-change-ext ./assets --from .png --to .jpg
+poetry run bulk-change-ext ./assets/illustrations --from .png --to .jpg
 
 # Recursive, dry-run only
-bulk-change-ext ./images --from png --to jpg -r --dry-run
+poetry run bulk-change-ext ./images --from png --to jpg -r --dry-run
 
 # Overwrite conflicts and use case-sensitive match
-bulk-change-ext ./photos --from .PNG --to .jpeg --case-sensitive --overwrite
+poetry run bulk-change-ext ./photos --from .PNG --to .jpeg --case-sensitive --overwrite
 ```
 
 ### CLI Options
