@@ -155,3 +155,55 @@ poetry run shortcuts-export export_docx --skip-images --output-file=ls-doc
 👉 **Rule of thumb:** Start with a shortcut, then append whatever flags you’d normally pass to `full-export`.
 
 * * *
+
+🛡️ Best Practices (Safety Checklist)
+-------------------------------------
+
+Before running exports, follow this checklist:
+
+1. ✅ **Commit or stash changes** → Prevent accidental overwrites.
+    
+2. ✅ **Use `--skip-images --keep-relative-paths`** on first runs → Avoid in-place file modifications.
+    
+3. ✅ **Use Poetry scripts (`poetry run export-…`)** for everyday workflows → More concise and user-friendly.
+    
+4. ✅ **Test with dispatcher (`shortcuts-export`)** if debugging → Shows clearer errors and passthrough handling.
+    
+5. ✅ **Check `output/` folder** instead of editing manuscripts directly → Treat manuscript as source, output as build artifacts.
+    
+
+* * *
+
+🛠️ Troubleshooting & FAQ
+-------------------------
+
+**❓ My chapter files were altered after running an export.**  
+This happens if image paths are rewritten (Step 1) but not restored (Step 4).  
+✔️ Solution: Run with `--skip-images --keep-relative-paths` to prevent in-place modifications.
+
+* * *
+
+**❓ My export command fails but doesn’t clean up temporary files.**  
+Temporary `metadata.yaml` might not be deleted if an error occurs.  
+✔️ Solution: Check and remove `config/metadata.yaml` manually.  
+✔️ Pro tip: Use `git status` to see unintended changes.
+
+* * *
+
+**❓ I passed extra args, but they were ignored.**  
+Shortcut defaults (`--format`, `--cover`, `--epub2`) are only applied if you don’t pass them.  
+✔️ Solution: Double-check spelling and make sure your flags come **after** the shortcut name.
+
+* * *
+
+**❓ Dispatcher vs Poetry shortcuts — which should I use?**
+
+* **Poetry shortcuts (kebab-case):** Easy, fast, and aliased (`export-p`, `export-d`, etc.).
+    
+* **Dispatcher (snake_case):** Useful when testing directly via `shortcuts-export`.
+    
+
+✔️ Rule: Prefer **Poetry shortcuts** for everyday work; use **dispatcher** for debugging.
+
+* * *
+
