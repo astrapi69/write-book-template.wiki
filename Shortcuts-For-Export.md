@@ -129,3 +129,29 @@ optional arguments:
 ```
 
 * * *
+
+💡 Advanced Usage Examples (Cheat-Sheet)
+----------------------------------------
+
+Here are some real-world combos you’ll likely use:
+
+```bash
+# 1. Export EPUB 2 with a custom cover and skip image rewrites
+poetry run export-epub2-with-cover --cover=assets/covers/special.jpg --skip-images
+
+# 2. Export PDF with a custom output filename
+poetry run export-pdf --output-file=last-spark-final
+
+# 3. Export all formats with cover, but disable image injection
+poetry run export-all-with-cover --skip-images --keep-relative-paths
+
+# 4. Export a paperback print version with a reduced TOC depth
+poetry run export-pvp --toc-depth=2
+
+# 5. Run dispatcher with explicit args
+poetry run shortcuts-export export_docx --skip-images --output-file=ls-doc
+```
+
+👉 **Rule of thumb:** Start with a shortcut, then append whatever flags you’d normally pass to `full-export`.
+
+* * *
