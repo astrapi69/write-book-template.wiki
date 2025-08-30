@@ -1,25 +1,23 @@
 ⚡ Book Export Shortcuts (`shortcuts_export.py`)
 ===============================================
 
-This project offers a suite of **ready-to-use export commands** to generate your book in various formats like EPUB, PDF, DOCX, or Markdown.
+This project offers a suite of **ready-to-use export commands** to generate your book in multiple formats — EPUB, PDF, DOCX, and Markdown.
 
-All export-related shortcuts are defined in:
+All export shortcuts are defined in:
 
 * ✅ `scripts/shortcuts_export.py` (dispatcher + logic)
     
-* 🧩 Registered under `[tool.poetry.scripts]` in `pyproject.toml`
+* 🧩 Registered in `[tool.poetry.scripts]` within `pyproject.toml`
     
 
-You can run them via **Poetry** or directly via **Python**.
+They can be run via **Poetry CLI**, the **dispatcher**, or directly with **Python**.
 
 * * *
 
 🚀 How to Use Export Shortcuts
 ------------------------------
 
-### ✅ Option 1: Via Poetry
-
-Use any of the following:
+### ✅ Option 1: Poetry Scripts (recommended)
 
 ```bash
 poetry run export-epub
@@ -28,22 +26,45 @@ poetry run export-pvh
 poetry run export-all-with-cover
 ```
 
-### ✅ Option 2: Via Dispatcher
+### ✅ Option 2: Dispatcher CLI
 
-Use the dispatcher CLI with `shortcuts-export`:
+Use the dispatcher `shortcuts-export` with the internal shortcut name:
 
 ```bash
 poetry run shortcuts-export export_pdf
 poetry run shortcuts-export export_print_version_hardcover
 ```
 
-> 💡 Tip: `poetry run shortcuts-export --help` shows all available export options.
+> 💡 Tip: `poetry run shortcuts-export --help` lists all available commands.
 
 ### ✅ Option 3: Direct Python Execution
 
 ```bash
 python scripts/shortcuts_export.py export_pdf
 ```
+
+* * *
+
+🎛️ Passing Extra Arguments
+---------------------------
+
+All shortcuts now support **argument passthrough**.  
+You can add any valid option from `full_export_book.py` or `print_version_build.py`.
+
+Examples:
+
+```bash
+# Export PDF, skip image processing, keep relative paths
+poetry run export-pdf --skip-images --keep-relative-paths
+
+# Export EPUB with custom cover
+poetry run export-epub-with-cover --cover=./assets/covers/alt.jpg
+
+# EPUB2 with explicit output name
+poetry run export-epub2 --output-file=last-spark-de
+```
+
+🔒 Defaults (like `--format`, `--cover`, `--epub2`) are applied only if you don’t pass them yourself.
 
 * * *
 
@@ -64,15 +85,28 @@ python scripts/shortcuts_export.py export_pdf
 | `export-print-version-hardcover` | `export_print_version_hardcover` | `export-pvh` | Print EPUB (hardcover) |
 | `export-all-with-cover` | `all_formats_with_cover` | — | PDF, EPUB (with cover), and DOCX |
 
-> 📦 Internally powered by `full_export_book.py` and `print_version_build.py`.
-
-> ⚠️ **Warning:**  
-> `export-print-version-*` commands will reset modified files using `git restore .`  
-> 👉 **Commit or stash changes** before using them to avoid data loss.
+> 📦 Backed by `full_export_book.py` and `print_version_build.py`.
 
 * * *
 
-🧭 Shortcut CLI Dispatcher Help
+⚠️ Important Notes
+------------------
+
+* ✍️ **Naming convention:**
+    
+    * Poetry scripts = **kebab-case** (e.g. `export-pdf`)
+        
+    * Dispatcher names = **snake_case** (e.g. `export_pdf`)
+        
+* 🔄 **Print version exports:**  
+    These may reset or modify files.  
+    👉 Commit or stash your changes before running `export-print-version-*`.
+    
+
+* * *
+
+🧭 Dispatcher Help
+------------------
 
 To list available export commands:
 
@@ -85,7 +119,7 @@ Example output:
 ```
 usage: shortcuts_export.py [-h] {export_pdf,export_epub,...}
 
-Run book export shortcuts
+📚 Book Project Shortcut Runner
 
 positional arguments:
   task        Shortcut name to run
@@ -93,11 +127,5 @@ positional arguments:
 optional arguments:
   -h, --help  show this help message and exit
 ```
-
-* * *
-
-> ✍️ **Note:**  
-> Poetry shortcut names use **kebab-case** (e.g. `export-pdf`),  
-> Dispatcher names use **snake_case** (e.g. `export_pdf`).
 
 * * *
