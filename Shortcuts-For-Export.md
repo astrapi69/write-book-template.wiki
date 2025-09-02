@@ -68,59 +68,51 @@ poetry run export-epub2 --output-file=last-spark-de
 
 * * *
 
-📋 Export Shortcut Overview
----------------------------
+## 📋 Export Shortcut Overview
 
-| Poetry Shortcut | Dispatcher Name | Aliases | Description |
-| --- | --- | --- | --- |
-| `export-epub` | `export_epub` | `export-e` | Export book as EPUB |
-| `export-epub2` | `export_epub2` | `export-e2` | Export book as EPUB 2 |
-| `export-epub-with-cover` | `export_epub_with_cover` | `export-ewc` | EPUB with cover |
-| `export-epub2-with-cover` | `export_epub2_with_cover` | `export-e2wc` | EPUB 2 with cover |
-| `export-pdf` | `export_pdf` | `export-p` | Export as PDF |
-| `export-docx` | `export_docx` | `export-d` | Export as DOCX |
-| `export-markdown` | `export_markdown` | `export-md` | Export as Markdown |
-| `export-print-version-epub` | `export_print_version_epub` | `export-pve` | Print EPUB (generic) |
-| `export-print-version-paperback` | `export_print_version_paperback` | `export-pvp` | Print EPUB (paperback) |
-| `export-print-version-hardcover` | `export_print_version_hardcover` | `export-pvh` | Print EPUB (hardcover) |
-| `export-all-with-cover` | `all_formats_with_cover` | — | PDF, EPUB (with cover), and DOCX |
-| **`export-pdf-safe`** | `export_pdf_safe` | — | PDF export in **Safe Mode** |
-| **`export-epub-safe`** | `export_epub_safe` / `export-es` | — | EPUB export in **Safe Mode** |
-| **`export-docx-safe`** | `export_docx_safe` | — | DOCX export in **Safe Mode** |
-| **`export-markdown-safe`** | `export_markdown_safe` | — | Markdown export in **Safe Mode** |
+| Poetry Shortcut                  | Dispatcher Name                       | Aliases       | Description                       |
+| -------------------------------- | ------------------------------------- | ------------- | --------------------------------- |
+| `export-epub`                    | `export_epub`                         | `export-e`    | Export book as EPUB               |
+| `export-epub2`                   | `export_epub2`                        | `export-e2`   | Export book as EPUB 2             |
+| `export-epub-with-cover`         | `export_epub_with_cover`              | `export-ewc`  | EPUB with cover                   |
+| `export-epub2-with-cover`        | `export_epub2_with_cover`             | `export-e2wc` | EPUB 2 with cover                 |
+| `export-pdf`                     | `export_pdf`                          | `export-p`    | Export as PDF                     |
+| `export-docx`                    | `export_docx`                         | `export-d`    | Export as DOCX                    |
+| `export-markdown`                | `export_markdown`                     | `export-md`   | Export as Markdown                |
+| `export-print-version-epub`      | `export_print_version_epub`           | `export-pve`  | Print EPUB (generic)              |
+| `export-print-version-paperback` | `export_print_version_paperback`      | `export-pvp`  | Print EPUB (paperback)            |
+| `export-print-version-hardcover` | `export_print_version_hardcover`      | `export-pvh`  | Print EPUB (hardcover)            |
+| **`export-pvp-safe`**            | `export_print_version_paperback_safe` | `export-pvps` | Print EPUB (paperback, Safe Mode) |
+| **`export-pvh-safe`**            | `export_print_version_hardcover_safe` | `export-pvhs` | Print EPUB (hardcover, Safe Mode) |
+| `export-all-with-cover`          | `all_formats_with_cover`              | —             | PDF, EPUB (with cover), and DOCX  |
+| **`export-pdf-safe`**            | `export_pdf_safe`                     | —             | PDF export in **Safe Mode**       |
+| **`export-epub-safe`**           | `export_epub_safe` / `export-es`      | —             | EPUB export in **Safe Mode**      |
+| **`export-docx-safe`**           | `export_docx_safe`                    | —             | DOCX export in **Safe Mode**      |
+| **`export-markdown-safe`**       | `export_markdown_safe`                | —             | Markdown export in **Safe Mode**  |
 
 📦 All shortcuts are backed by `full_export_book.py` and `print_version_build.py`.
 
 * * *
 
-🛡️ Safe Mode Exports
----------------------
+## 🛡️ Safe Mode Exports
 
 Safe Mode (`*-safe` shortcuts) produces **quick, draft-only builds**:
 
 * ✅ Skips Step 1 (no in-place Markdown rewrites)
-    
 * ✅ Runs Step 2 & 3 (pandoc + postprocess)
-    
 * ✅ Skips Step 4 (no restore needed, repo stays untouched)
-    
 * ✅ Forces protective flags:
-    
-    * `--skip-images` → don’t process inline images
-        
-    * `--keep-relative-paths` → don’t rewrite local asset paths
-        
+
+  * `--skip-images` → don’t process inline images
+  * `--keep-relative-paths` → don’t rewrite local asset paths
 
 ⚠️ **Safe Mode trade-offs:**
 
 * Faster, safer (no repo modifications, great for CI/drafts)
-    
 * Output may be incomplete (missing images, less polish)
-    
 * Not suitable for final publishing
-    
-
-Example:
+        
+### Safe Mode Examples
 
 ```bash
 # Draft PDF build, fast and safe
@@ -128,9 +120,13 @@ poetry run export-pdf-safe --output-file=draft
 
 # Safe EPUB export in Spanish, abort if invalid options
 poetry run export-epub-safe --lang=es --strict-opts
-```
 
-* * *
+# Safe paperback print version
+poetry run export-pvp-safe --lang=de --output-file=print-draft
+
+# Safe hardcover print version
+poetry run export-pvh-safe --output-file=hc-draft
+```
 
 ⚠️ Important Notes
 ------------------
