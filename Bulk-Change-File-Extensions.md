@@ -20,14 +20,22 @@ It is generic, safe, and supports dry-run preview, recursive processing, and con
 
 ### Usage
 
+#### Simple non-recursive, case-insensitive
 ```bash
-# Simple non-recursive, case-insensitive
 poetry run bulk-change-ext ./assets/illustrations --from .png --to .jpg
+```
 
-# Recursive, dry-run only
+#### Recursive, dry-run only
+```bash
 poetry run bulk-change-ext ./images --from png --to jpg -r --dry-run
 
-# Overwrite conflicts and use case-sensitive match
+
+#### Overwrite conflicts and use case-sensitive match
+poetry run bulk-change-ext ./photos --from .PNG --to .jpeg --case-sensitive --overwrite
+```
+
+#### Overwrite conflicts and use case-sensitive match
+```bash
 poetry run bulk-change-ext ./photos --from .PNG --to .jpeg --case-sensitive --overwrite
 ```
 
