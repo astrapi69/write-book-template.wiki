@@ -67,26 +67,29 @@ poetry run python scripts/make_tag_message.py \
 ## 🎯 Key Improvements
 
 ### 🛡️ **Reliability Fixes**
-- **Smart filtering**: Uses improved pretty format by default that enables reliable commit filtering regardless of user configuration
-- **Preflight checks**: Validates tag existence (local/remote), message file content, commit counts before execution
-- **Better error handling**: Clearer messages with actionable guidance
+- **Bulletproof filtering**: Uses improved pretty format by default that enables reliable commit filtering regardless of user configuration
+- **Accurate preflight checks**: Fixed false positives in remote tag detection - now only warns when tags actually exist
+- **Robust subject extraction**: Enhanced fallback logic handles edge cases in git log formats
+- **Filename safety**: Sanitizes special characters in branch names and ranges (e.g., `feature/x..develop-de`)
 
 ### 🎨 **Enhanced User Experience** 
-- **Dry run mode**: `--dry-run` shows exactly what would be executed without making changes
-- **Auto-stub creation**: Creates empty `TAGMSG_<tag>.txt` file to guide next steps
+- **Dry run mode**: `--dry-run` shows exactly what would be executed without making changes (exits with 0 for CI compatibility)
+- **Auto-stub creation**: Creates empty `TAGMSG_<tag>.txt` file to guide next steps (with `--force-stub` to overwrite)
 - **Built-in templates**: German (`de`) and English (`en`) templates with different section structures
-- **Auto-range detection**: `--since-tag auto` automatically finds the last tag on the branch
+- **Auto-range detection**: `--since-tag auto` automatically finds the last tag using predictable sort order
+- **Parameter echoing**: Shows resolved git log parameters before execution for better debugging
 
 ### ⚡ **Performance & Scale**
-- **Reduced patch context**: `--patches=brief` uses `-U1` for smaller diffs
-- **Commit limits**: `--max-commits` prevents runaway operations on large ranges
+- **Proper patch modes**: `--patches=brief` uses `-U1`, `--patches=full` uses `-p`, `--patches=none` (default)
+- **Commit limits**: `--max-commits` prevents runaway operations with truncation notes in prompts
 - **Smart categorization**: JSON output groups commits by likely impact area
+- **UTF-8 enforcement**: Prevents encoding issues with non-ASCII characters
 
 ### 🔧 **Developer Experience**
-- **Isolated git operations**: Clean `GitOperations` class for better testing
+- **Isolated git operations**: Clean `GitOperations` class with proper error handling
 - **Modular log processing**: `LogProcessor` class handles filtering and categorization
-- **Type hints throughout**: Full typing support for better IDE experience
-- **Comprehensive options**: Fine-grained control over every aspect
+- **Full type hints**: Complete typing support for better IDE experience
+- **Comprehensive validation**: Checks tag existence, file content, commit ranges with actionable remediation advice
 
 ---
 
@@ -109,6 +112,7 @@ poetry run python scripts/make_tag_message.py \
 | `--template-file` | str | — | Custom template file path |
 | `--emit-json` | flag | `False` | Generate categorized commit JSON |
 | `--auto-stub` | flag | `False` | Create empty `TAGMSG_<tag>.txt` |
+| `--force-stub` | flag | `False` | Overwrite existing stub files |
 | `--output-dir` | str | `dist/releases` | Output directory |
 | `--message-file` | str | auto-detected | Tag message file for `--create-tag` |
 | `--create-tag` | flag | `False` | Create annotated tag |
@@ -333,17 +337,20 @@ The script respects common environment variables:
 
 ## ❗ Troubleshooting
 
-### **Filtering Issues**
-- **Problem**: Exclude patterns don't work
-- **Solution**: Script now uses reliable default format with `Subject:` headers
+### **Fixed: Remote Tag Detection**
+- **Problem**: Script incorrectly warns "Tag exists on remote" even when it doesn't
+- **Solution**: Now properly checks git ls-remote output for actual matches
+- **Status**: ✅ **FIXED** - No more false positives
 
-### **Large Repository Performance**
-- **Problem**: Script is slow on large ranges
-- **Solution**: Use `--max-commits 200` and `--patches=brief` or `--patches=none`
+### **Fixed: Patch Mode Ignored**
+- **Problem**: `--patches=brief` and `--patches=full` weren't respected
+- **Solution**: Now properly applies `-U1` for brief and `-p` for full modes
+- **Status**: ✅ **FIXED** - All patch modes work correctly
 
-### **Tag Creation Failures**
-- **Problem**: `--create-tag` fails with unclear error
-- **Solution**: Use `--dry-run` first to validate all preconditions
+### **Fixed: Filename Safety**
+- **Problem**: Branch names like `feature/x` break filename generation
+- **Solution**: Sanitizes special characters to prevent filesystem issues  
+- **Status**: ✅ **FIXED** - Handles complex branch names safely
 
 ### **Template Customization**
 - **Problem**: Need different output format
@@ -424,38 +431,21 @@ last_tag = GitOperations.get_last_tag("develop-de", "*-de")
 
 ---
 
-## 💡 Advanced Tips
+## 🔗 Resources & Links
 
-### **Template Customization**
-Create templates for different audiences:
-```bash
-# Technical changelog  
---template-file templates/technical.md.tmpl
+- **📁 Repository**: [astrapi69/write-book-template](https://github.com/astrapi69/write-book-template)
+- **📜 Script Source**: [make_tag_message.py](https://github.com/astrapi69/write-book-template/blob/main/scripts/make_tag_message.py)
+- **📖 Wiki Documentation**: [Generate AI-ready tag messages](https://github.com/astrapi69/write-book-template/wiki/Generate-AI-ready-tag-messages)
+- **🐛 Issues & Feature Requests**: [GitHub Issues](https://github.com/astrapi69/write-book-template/issues)
+- **💡 Discussions**: [GitHub Discussions](https://github.com/astrapi69/write-book-template/discussions)
 
-# Marketing release notes
---template-file templates/marketing.md.tmpl
+## 📝 Contributing
 
-# Security-focused updates
---template-file templates/security.md.tmpl
-```
+Found a bug or have a feature idea? 
+1. Check the [existing issues](https://github.com/astrapi69/write-book-template/issues)
+2. Create a new issue with detailed information
+3. Consider contributing a pull request
 
-### **Commit Categorization**
-Use JSON output to analyze patterns:
-```bash
-poetry run python scripts/make_tag_message.py \
-  --emit-json \
-  --tag analysis-$(date +%Y%m%d)
-  
-# Analyze with jq
-cat dist/releases/COMMITS_*.json | jq '.categories | to_entries | map({key: .key, count: (.value | length)})'
-```
+## 📄 License
 
-### **Multi-Branch Workflows**
-```bash
-# Compare branches
-poetry run python scripts/make_tag_message.py --branch develop-de --tag temp-de --emit-json
-poetry run python scripts/make_tag_message.py --branch develop-en --tag temp-en --emit-json
-
-# Generate unified release notes
-poetry run python scripts/merge_releases.py temp-de temp-en
-```
+Part of the [write-book-template](https://github.com/astrapi69/write-book-template) project. Check the repository for license information.
