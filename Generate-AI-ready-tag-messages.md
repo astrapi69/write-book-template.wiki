@@ -246,7 +246,7 @@ dist/releases/
 
 ### 1. **Generate Prompt & History**
 ```bash
-poetry run python scripts/make_tag_message.py \
+poetry run make-tag-message \
   --branch develop-de \
   --tag v1.6.2-de \
   --since-tag auto \
@@ -257,7 +257,7 @@ poetry run python scripts/make_tag_message.py \
 ### 2. **Review & Execute**
 Remove `--dry-run` and run again:
 ```bash
-poetry run python scripts/make_tag_message.py \
+poetry run make-tag-message \
   --branch develop-de \
   --tag v1.6.2-de \
   --since-tag auto \
@@ -271,7 +271,7 @@ poetry run python scripts/make_tag_message.py \
 
 ### 4. **Create & Push Tag**
 ```bash
-poetry run python scripts/make_tag_message.py \
+poetry run make-tag-message \
   --branch develop-de \
   --tag v1.6.2-de \
   --create-tag \
