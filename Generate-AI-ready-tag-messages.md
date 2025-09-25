@@ -31,6 +31,26 @@ poetry run python scripts/make_tag_message.py --help
 
 ---
 
+## 📦 Options to run the Script
+
+The `make_tag_message.py` script is part of the [write-book-template](https://github.com/astrapi69/write-book-template) repository and offers two convenient ways to run it:
+
+**Option 1: Poetry Command (Recommended)**
+```bash
+# After installation, use the clean command
+poetry run make-tag-message --interactive
+```
+
+**Option 2: Direct Script Execution**  
+```bash
+# Traditional Python script approach
+poetry run python scripts/make_tag_message.py --interactive
+```
+
+**Both methods work identically** - choose whichever fits your preference!
+
+---
+
 ## 🚀 Quick Start
 
 ### Interactive Flow (Recommended)
