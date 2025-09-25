@@ -35,7 +35,7 @@ poetry run python scripts/make_tag_message.py --help
 
 ### Interactive Flow (Recommended)
 ```bash
-poetry run python scripts/make_tag_message.py --interactive
+poetry run make-tag-message --interactive
 ```
 
 The improved interactive mode asks intelligent questions with smart defaults:
@@ -48,7 +48,7 @@ The improved interactive mode asks intelligent questions with smart defaults:
 
 ### Dry Run (Check Everything First)
 ```bash
-poetry run python scripts/make_tag_message.py \
+poetry run make-tag-message \
   --branch develop-de \
   --tag v1.6.2-de \
   --dry-run
@@ -56,7 +56,7 @@ poetry run python scripts/make_tag_message.py \
 
 ### Auto-Detect Last Tag
 ```bash
-poetry run python scripts/make_tag_message.py \
+poetry run make-tag-message \
   --branch develop-de \
   --tag v1.6.2-de \
   --since-tag auto
@@ -124,14 +124,14 @@ poetry run python scripts/make_tag_message.py \
 
 ### Basic History Export
 ```bash
-poetry run python scripts/make_tag_message.py \
+poetry run make-tag-message \
   --branch develop-de \
   --tag v1.6.2-de
 ```
 
 ### Range with Auto-Detection
 ```bash
-poetry run python scripts/make_tag_message.py \
+poetry run make-tag-message \
   --branch develop-de \
   --tag v1.6.2-de \
   --since-tag auto \
@@ -140,7 +140,7 @@ poetry run python scripts/make_tag_message.py \
 
 ### Advanced Filtering & JSON Output
 ```bash
-poetry run python scripts/make_tag_message.py \
+poetry run make-tag-message \
   --branch develop-de \
   --tag v1.6.2-de \
   --since "2025-08-01" \
@@ -153,7 +153,7 @@ poetry run python scripts/make_tag_message.py \
 ### Complete Tag Creation Workflow
 ```bash
 # 1. Generate prompt and stub
-poetry run python scripts/make_tag_message.py \
+poetry run make-tag-message \
   --branch develop-de \
   --tag v1.6.2-de \
   --since-tag auto \
@@ -162,7 +162,7 @@ poetry run python scripts/make_tag_message.py \
 # 2. [Edit TAGMSG_v1.6.2-de.txt with AI output]
 
 # 3. Create and push tag
-poetry run python scripts/make_tag_message.py \
+poetry run make-tag-message \
   --branch develop-de \
   --tag v1.6.2-de \
   --create-tag \
@@ -171,7 +171,7 @@ poetry run python scripts/make_tag_message.py \
 
 ### Custom Template
 ```bash
-poetry run python scripts/make_tag_message.py \
+poetry run make-tag-message \
   --branch develop-de \
   --tag v1.6.2-de \
   --template-file templates/changelog.md.tmpl
