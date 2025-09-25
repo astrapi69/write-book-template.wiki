@@ -291,7 +291,7 @@ git tag -l "*de" | tail -5   # List recent German tags
 ### Non-Interactive Usage
 ```bash
 # Generate prompt and history only
-poetry run python scripts/make_tag_message.py \
+poetry run make-tag-message \
   --branch "$BRANCH" \
   --tag "$TAG_NAME" \
   --range "$PREV_TAG..$BRANCH" \
@@ -300,7 +300,7 @@ poetry run python scripts/make_tag_message.py \
   --auto-stub
 
 # Later: create tag (manual gate)
-poetry run python scripts/make_tag_message.py \
+poetry run make-tag-message \
   --branch "$BRANCH" \
   --tag "$TAG_NAME" \
   --create-tag \
@@ -367,7 +367,7 @@ The script respects common environment variables:
 ### **For Large Repositories**
 ```bash
 # Limit scope and optimize for speed
-poetry run python scripts/make_tag_message.py \
+poetry run make-tag-message \
   --branch develop-de \
   --tag v1.6.2-de \
   --since-tag auto \
@@ -379,7 +379,7 @@ poetry run python scripts/make_tag_message.py \
 ### **For Detailed Analysis**
 ```bash  
 # Full context with categorization
-poetry run python scripts/make_tag_message.py \
+poetry run make-tag-message \
   --branch develop-de \
   --tag v1.6.2-de \
   --since-tag auto \
@@ -391,7 +391,7 @@ poetry run python scripts/make_tag_message.py \
 ### **For CI Pipelines**
 ```bash
 # Fast, reliable, minimal output
-poetry run python scripts/make_tag_message.py \
+poetry run make-tag-message \
   --branch "$CI_BRANCH" \
   --tag "$RELEASE_TAG" \
   --range "$LAST_TAG..$CI_BRANCH" \
@@ -416,6 +416,9 @@ poetry run pytest tests/test_make_tag_message.py
 
 # Format code  
 poetry run ruff format scripts/make_tag_message.py
+
+# Use the Poetry command for testing
+poetry run make-tag-message --help
 ```
 
 ### **Testing Individual Components**
