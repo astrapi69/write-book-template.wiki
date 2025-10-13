@@ -1,66 +1,79 @@
 # 📚 Welcome to the *write-book-template* Wiki
 
-The **write-book-template** is a flexible starter kit for writing, translating, and exporting books in multiple formats.
-It streamlines the entire publishing workflow — from setup, through writing and translation, to final export for platforms like Amazon KDP.
+The **write-book-template** is a complete, automation-ready starter kit for **writing, translating, and publishing books** across multiple formats.
+It unifies your entire author workflow — from project setup to final export for platforms like **Amazon KDP**, **Apple Books**, or **self-hosted releases**.
 
 ---
 
 ## 🚀 1. Setup
 
-* **[Project Initialization](Project-Initialization)** – Create the base project with recommended structure.
-* **[How to Write a Book](How-to-Write-a-Book)** – Workflow, chapter conventions, and best practices.
-* **[Generate Project Structure](Generate-Project-Structure)** – Automatically scaffold folders, templates, and configs.
+Get started by creating your base project structure and development environment.
+
+* **[Project Initialization](Project-Initialization)** – Create a ready-to-use book project with the recommended layout.
+* **[Generate Project Structure](Generate-Project-Structure)** – Scaffold all folders, templates, and configs automatically.
+* **[How to Write a Book](How-to-Write-a-Book)** – Learn the conventions for chapters, metadata, and project flow.
+* **[Developer Workflow & Makefile](Makefile-Overview)** – Standardized commands for building, testing, and exporting.
 
 ---
 
 ## ✏️ 2. Create (Writing & Assets)
 
-* **[Chapter File Generator](Chapter-File-Generator)** – Start new chapters quickly.
-* **[Generate Images](Generate-Images)** – AI-driven illustrations & covers.
-* **[Convert Markdown Images](Convert-Markdown-Images)** – Optimize image embedding.
-* **[Bulk Change File Extensions](Bulk-Change-File-Extensions)** – Batch-rename files.
-* **[Restructure Chapters](Restructure-Chapters)** – Reorder or rename chapters with automation.
+Write, organize, and enrich your book content with automated tools.
+
+* **[Chapter File Generator](Chapter-File-Generator)** – Instantly generate new chapter templates.
+* **[Generate Images](Generate-Images)** – Use AI to create illustrations and cover art.
+* **[Convert Markdown Images](Convert-Markdown-Images)** – Clean up or reformat embedded images.
+* **[Bulk Change File Extensions](Bulk-Change-File-Extensions)** – Rename or re-structure files in batches.
+* **[Restructure Chapters](Restructure-Chapters)** – Reorder, rename, or unify chapters automatically.
 
 ---
 
 ## 🌐 3. Translate
 
-* **[Translate Markdown with DeepL](Translate-Markdown-with-DeepL)** – High-quality translations.
-* **[Translate with LM Studio](Translate-with-LM‐Studio)** – Local/offline workflows.
-* **[Translation CLI Commands & Shortcuts](Translation-CLI-Commands-Shortcuts)** – Speed up translation tasks.
-* **[Shortcuts for Translation](Shortcuts-For-Translation)** – Ready-to-use command sequences.
+Translate your entire manuscript with automated or local AI tools.
+
+* **[Translate Markdown with DeepL](Translate-Markdown-with-DeepL)** – Cloud-based high-quality translations.
+* **[Translate with LM Studio](Translate-with-LM‐Studio)** – Offline/local translation workflows.
+* **[Translation CLI Commands](Translation-CLI-Commands-Shortcuts)** – Fast command-line translation shortcuts.
+* **[Shortcuts for Translation](Shortcuts-For-Translation)** – Reusable automation scripts for translators.
 
 ---
 
 ## 📤 4. Export & Publish
 
-* **[Automatically Export Book](Automatically-Export-Book)** – Build all formats at once.
-* **[Export HTML Chapters from Your Comic](Export-HTML-Chapters-from-your-comic)** – Comic-specific export pipeline.
-* **[Export to EPUB 2](Export-to-EPUB-2)** – Generate EPUB for most e-readers.
-* **[Pandoc Batch Processor](Pandoc-Batch-Processor)** – Convert Markdown into multiple targets.
-* **[Exporting HTML Books to PDF with Puppeteer (KDP Ready)](Exporting-HTML-Books-to-PDF-with-Puppeteer-%28KDP-Ready%29)** – Print-ready PDFs for KDP.
-* **[Shortcuts for Export](Shortcuts-For-Export)** – Save time with batch commands.
+Turn your manuscript into publish-ready formats.
+
+* **[Automatic Book Export](Automatically-Export-Book)** – Build all formats (PDF, EPUB, DOCX) at once.
+* **[Export HTML Chapters (Comics)](Export-HTML-Chapters-from-your-comic)** – Special export flow for illustrated projects.
+* **[Export to EPUB 2](Export-to-EPUB-2)** – Generate EPUB files for all major e-readers.
+* **[Pandoc Batch Processor](Pandoc-Batch-Processor)** – Multi-target Markdown conversion via Pandoc.
+* **[Export HTML Books to PDF (KDP Ready)](Exporting-HTML-Books-to-PDF-with-Puppeteer-%28KDP-Ready%29)** – Print-ready PDFs optimized for KDP.
+* **[Shortcuts for Export](Shortcuts-For-Export)** – Streamlined commands for batch exports.
 
 ---
 
-## 🎧 5. Enhance (Audio, Automation, Quality)
+## 🎧 5. Enhance (Audio, Automation & Quality)
 
-* **[Generate Audiobook](Generate-Audiobook)** – Create spoken versions of your book.
-* **[Shortcuts for Initialization](Shortcuts-For-Initialization)** – Faster project bootstrap.
-* **[Generate AI-ready Tag Messages](Generate-AI-ready-tag-messages)** – Prepare structured release notes.
-* **[Test Coverage](Test-Coverage)** – Ensure code quality and reliability.
+Add advanced features and maintain professional-grade code quality.
 
----
-
-## 📎 How to Use This Wiki
-
-* Use the **sidebar** for detailed navigation.
-* Start with **Setup** if you’re new to the template.
-* Use **Export & Publish** before uploading to KDP or other platforms.
-* For advanced automation, check **Enhance** tools.
+* **[Generate Audiobook](Generate-Audiobook)** – Convert your chapters into audio automatically.
+* **[Shortcuts for Initialization](Shortcuts-For-Initialization)** – Rapid project bootstrap for new books.
+* **[Generate AI-ready Tag Messages](Generate-AI-ready-tag-messages)** – Structured release notes for automated tagging.
+* **[Test Coverage](Test-Coverage)** – Measure and maintain code reliability.
 
 ---
 
-💡 *Pro tip*: For multiple books, keep your own private wiki with tailored workflows to maximize repeatability.
+## 🧭 How to Use This Wiki
+
+* Use the **sidebar** to navigate between major workflows.
+* Start with **Setup** to initialize your project and environment.
+* Move through **Create → Translate → Export** for the full publishing pipeline.
+* Check **Enhance** tools to add automation, audio, and testing.
+
+---
+
+💡 *Pro Tip:*
+For multi-book authors, clone this wiki as a base and customize it per project.
+This keeps workflows reproducible and documentation aligned across all your titles.
 
 ---
