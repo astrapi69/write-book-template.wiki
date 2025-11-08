@@ -1,6 +1,6 @@
 # 📚 Welcome to the *write-book-template* Wiki
 
-The **write-book-template** is a complete, automation-ready starter kit for **writing, translating, and publishing books** across multiple formats.
+The **write-book-template** is a complete, automation-ready starter kit for **writing, translating, and publishing books** across multiple formats.  
 It unifies your entire author workflow — from project setup to final export for platforms like **Amazon KDP**, **Apple Books**, or **self-hosted releases**.
 
 ---
@@ -25,6 +25,7 @@ Write, organize, and enrich your book content with automated tools.
 * **[Convert Markdown Images](Convert-Markdown-Images)** – Clean up or reformat embedded images.
 * **[Bulk Change File Extensions](Bulk-Change-File-Extensions)** – Rename or re-structure files in batches.
 * **[Restructure Chapters](Restructure-Chapters)** – Reorder, rename, or unify chapters automatically.
+* **[Remove Bold from Markdown Headers](Removing-Bold-Markers-from-Markdown-Headers)** – Clean Markdown headers by removing unwanted `**bold**` markers from titles.
 
 ---
 
@@ -65,15 +66,15 @@ Add advanced features and maintain professional-grade code quality.
 
 ## 🧭 How to Use This Wiki
 
-* Use the **sidebar** to navigate between major workflows.
-* Start with **Setup** to initialize your project and environment.
-* Move through **Create → Translate → Export** for the full publishing pipeline.
+* Use the **sidebar** to navigate between major workflows.  
+* Start with **Setup** to initialize your project and environment.  
+* Move through **Create → Translate → Export** for the full publishing pipeline.  
 * Check **Enhance** tools to add automation, audio, and testing.
 
 ---
 
-💡 *Pro Tip:*
-For multi-book authors, clone this wiki as a base and customize it per project.
+💡 *Pro Tip:*  
+For multi-book authors, clone this wiki as a base and customize it per project.  
 This keeps workflows reproducible and documentation aligned across all your titles.
 
 ---
