@@ -44,6 +44,7 @@
 
 ## 🧪 Quality & Testing
 
+* [Code Quality & Pre-Commit Hooks (Ruff, Black, mypy)](https://github.com/astrapi69/write-book-template/wiki/Code-Quality-&-Pre%E2%80%90Commit-Hooks-(Ruff,-Black,-mypy))
 * [Test Coverage](https://github.com/astrapi69/write-book-template/wiki/Test-Coverage)
 
 ---
