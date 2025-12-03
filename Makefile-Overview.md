@@ -47,9 +47,6 @@ make setup
 | `make fix-all`   | Full cleanup (Ruff, Black, Codespell, Markdownlint)          |
 | `make precommit` | Run the entire pre-commit pipeline                           |
 
-💡 **Tip:**
-Running `make fix-all` before committing ensures your code passes all CI and pre-commit validations.
-
 ---
 
 # 🧪 Testing
@@ -60,41 +57,32 @@ Running `make fix-all` before committing ensures your code passes all CI and pre
 | `make test-fast` | Run tests without coverage (faster)                    |
 | `make check`     | Run the full local pipeline (lint + typecheck + tests) |
 
-Coverage output is generated as `coverage.xml` for CI integration.
-
 ---
 
 # 📦 Book Export System
 
-The Makefile provides convenient shortcuts for exporting books using your `export_*` Poetry scripts.
-
-## **All Formats**
+## All Formats
 
 | Command              | Description                               |
 | -------------------- | ----------------------------------------- |
 | `make export-all`    | Export all formats **with default cover** |
 | `make export-all-nc` | Export all formats **without cover**      |
 
-These call:
-
-* `poetry run export-all-with-cover`
-* `poetry run export-all`
-
-Formats included: **PDF, EPUB, DOCX, Markdown, HTML**.
+Formats included: PDF, EPUB, DOCX, Markdown, HTML.
 
 ---
 
-## **Single Format Exports**
+## Single Format Exports
 
-| Command         | Description                 |
-| --------------- | --------------------------- |
-| `make ebook`    | Export EPUB (standard EPUB) |
-| `make pdf`      | Export PDF                  |
-| `make docx`     | Export DOCX                 |
-| `make markdown` | Export Markdown             |
-| `make html`     | Export HTML                 |
+| Command         | Description     |
+| --------------- | --------------- |
+| `make ebook`    | Export EPUB     |
+| `make pdf`      | Export PDF      |
+| `make docx`     | Export DOCX     |
+| `make markdown` | Export Markdown |
+| `make html`     | Export HTML     |
 
-Example with parameters:
+Arguments can be passed:
 
 ```bash
 make ebook ARGS="--output-file=mybook --lang=en"
@@ -102,35 +90,27 @@ make ebook ARGS="--output-file=mybook --lang=en"
 
 ---
 
-## **Print Versions**
+## Print Versions
 
-| Command          | Description                  |
-| ---------------- | ---------------------------- |
-| `make paperback` | Export print-ready paperback |
-| `make hardcover` | Export print-ready hardcover |
-
-Example:
-
-```bash
-make paperback ARGS="--output-file=mybook-pb"
-```
+| Command          | Description              |
+| ---------------- | ------------------------ |
+| `make paperback` | Export paperback version |
+| `make hardcover` | Export hardcover version |
 
 ---
 
-## **Comic Export**
+## Comic Exports
 
-If you use the comic pipeline:
-
-| Command           | Description          |
-| ----------------- | -------------------- |
-| `make comic-html` | Export comic as HTML |
-| `make comic-pdf`  | Export comic as PDF  |
+```bash
+make comic-html
+make comic-pdf
+```
 
 ---
 
 # 🏗️ Project Initialization
 
-Initialize a new book project structure:
+Initialize a new book project:
 
 ```bash
 make init-bp
@@ -142,19 +122,7 @@ Alias:
 make init-project
 ```
 
-This invokes:
-
-```
-poetry run init-bp
-```
-
-and generates:
-
-* manuscript structure
-* metadata
-* config files
-* assets folders
-* scripts & tests scaffolding
+Creates the full directory and metadata structure.
 
 ---
 
@@ -165,15 +133,164 @@ and generates:
 | `make clean`      | Remove caches and build artifacts     |
 | `make clean-venv` | Remove the Poetry virtual environment |
 
-Useful when resetting your development environment.
+---
+
+# 🛠️ Troubleshooting
+
+Below are common issues you may encounter and how to fix them.
 
 ---
 
-# 🧩 Notes
+## **1. Pre-commit fails: “Black reformatted files”**
 
-* All commands run inside Poetry’s virtualenv.
-* Pre-commit hooks enforce code style and type safety automatically on commit.
-* Markdownlint uses `npx`, so Node.js must be installed.
-* The Makefile ensures consistent developer workflow across Linux, macOS, and CI.
+Example output:
+
+```
+black..............................................................Failed
+- hook id: black
+- files were modified by this hook
+reformatted tests/test_shortcuts_export_passthrough.py
+```
+
+### ✅ **Cause**
+
+Black automatically reformatted code during a pre-commit check.
+When this happens, the commit is **intentionally blocked** so you don’t commit unformatted code.
+
+### ✅ **Fix**
+
+1. Stage the changes Black made:
+
+```bash
+git add .
+```
+
+2. Commit again:
+
+```bash
+git commit
+```
+
+### 💡 Tip
+
+Run this before committing to avoid the interruption:
+
+```bash
+make fix
+# or even stronger:
+make fix-all
+```
+
+---
+
+## **2. “markdownlint: npx not found”**
+
+This happens when you do not have Node.js installed.
+
+### Fix:
+
+Install Node:
+
+**Ubuntu/Debian**
+
+```bash
+sudo apt install nodejs npm
+```
+
+**Arch**
+
+```bash
+sudo pacman -S nodejs npm
+```
+
+**macOS**
+
+```bash
+brew install node
+```
+
+---
+
+## **3. “poetry: command not found”**
+
+Install Poetry:
+
+```bash
+curl -sSL https://install.python-poetry.org | python3 -
+```
+
+Ensure `$HOME/.local/bin` is in your PATH:
+
+```bash
+export PATH="$HOME/.local/bin:$PATH"
+```
+
+---
+
+## **4. Virtual environment corrupted or inconsistent**
+
+Symptoms:
+
+* Poetry fails to install packages
+* pre-commit hooks behave inconsistently
+* tests fail without reason
+
+### Fix:
+
+```bash
+make clean-venv
+make setup
+```
+
+A full reset usually resolves everything.
+
+---
+
+## **5. Export commands fail with ‘Invalid options for full_export_book.py’**
+
+Your new export system validates all incoming CLI flags.
+
+### Fix:
+
+* Remove unsupported flags
+* Or use:
+
+```bash
+ARGS="--strict-opts"
+```
+
+to fail hard and see exactly which flags are incorrect.
+
+You can inspect all allowed options via:
+
+```bash
+poetry run list-allowed-opts
+```
+
+---
+
+## **6. Make does not pick up new targets**
+
+This can happen if your shell caches completion or an old Makefile.
+
+### Fix:
+
+```bash
+make help
+```
+
+If the new target appears here, everything is fine.
+If not:
+
+```bash
+rm -f .make*
+exec $SHELL
+```
+
+---
+
+## **7. File watchers or IDE tools complain about Markdownlint**
+
+If your system auto-formats Markdown but doesn’t support all Markdownlint rules, disable auto-formatting for `.md` in your IDE or configure `.markdownlint.json`.
 
 ---
