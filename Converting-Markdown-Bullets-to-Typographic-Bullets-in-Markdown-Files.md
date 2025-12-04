@@ -1,6 +1,6 @@
-# Converting Markdown Bullets to Typographic Bullets
+# Overview & Usage
 
-This script replaces Markdown list markers (`-` or `*`) with the typographic bullet `•`, preserving structure and optionally adding Markdown hard-breaks (two trailing spaces).
+The script replace_md_bullet_points.py replaces Markdown list markers (`-` or `*`) with the typographic bullet `•`, preserving structure and optionally adding Markdown hard-breaks (two trailing spaces).
 It is designed to normalize Markdown formatting without touching fenced code blocks.
 
 ---
