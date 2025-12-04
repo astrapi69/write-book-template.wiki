@@ -1,48 +1,43 @@
-# replace_md_bullet_points.py — Overview & Usage
+# Converting Markdown Bullets to Typographic Bullets
 
-This script converts Markdown list markers (`-` or `*`) into the typographic bullet `•` and optionally adds Markdown hard-breaks (two trailing spaces).
-It is designed to clean up and normalize Markdown formatting across files without affecting fenced code blocks.
+This script replaces Markdown list markers (`-` or `*`) with the typographic bullet `•`, preserving structure and optionally adding Markdown hard-breaks (two trailing spaces).
+It is designed to normalize Markdown formatting without touching fenced code blocks.
 
 ---
 
-## Core Purpose
+## Purpose
 
 ### What the script does
 
-* Replaces:
+* Converts:
 
   * `- Item` → `• Item␠␠`
   * `* Item` → `• Item␠␠`
-* Handles **multi-line list items**, preserving indentation and structure.
-* Automatically appends **two spaces** at the end of each list-related line (hard-breaks).
-* Detects fenced code blocks (` ``` `) and **ignores all content inside them**.
+* Preserves **multi-line list items**
+* Adds **hard-breaks** to all list lines (default)
+* Ignores fenced code blocks (` ``` `)
 
-### What the script does not do
+### What it does not do
 
-* It does not modify numbered lists (`1.`, `2.` …).
-* It does not reformat nested lists beyond simple `-` / `*` markers.
-* It does not apply semantic analysis — the logic is line-based.
+* Modify numbered lists (`1.` / `2.` …)
+* Reformat nested lists beyond simple dash/star markers
+* Perform semantic or structural Markdown interpretation
 
 ---
 
-## How It Works
+## Internal Logic
 
 ### Main function: `convert_bullets_in_text()`
 
 ```python
 def convert_bullets_in_text(text: str, add_hard_break: bool = True) -> str:
-    """
-    Replace Markdown list markers (- or *) with •,
-    preserve multi-line items and ignore fenced code blocks.
-    By default, append two spaces (hard breaks) at the end of each list line.
-    """
 ```
 
-Key elements:
+Key mechanisms:
 
-* Splits input text into lines and processes them sequentially.
+* Splits input into lines and processes them sequentially
 
-* Uses a regex to detect bullet lines:
+* Detects bullet lines via regex:
 
   ```python
   r"^(\s*)([-*])\s+(.*)$"
@@ -50,54 +45,51 @@ Key elements:
 
 * Tracks:
 
-  * `in_list`: whether we are currently inside a list
-  * `last_list_indent`: indentation of the last bullet
-  * `in_code_block`: toggled when encountering ` ``` `
+  * `in_list` – whether a list is active
+  * `last_list_indent` – indentation of the current bullet
+  * `in_code_block` – toggled by encountering ` ``` `
 
-### Bullet state logic
+### List-processing rules
 
 1. **New bullet line**
-   Replaces the bullet symbol and attaches optional hard-breaks.
+   Replace marker and optionally append hard-breaks.
 
 2. **Continuation line**
-   A line is treated as a continuation of a bullet item when:
+   Treated as part of the bullet item if:
 
-   * It is indented more than the bullet line.
-   * It is not empty.
+   * indentation increases
+   * line is not empty
 
 3. **List termination**
-   Any non-indented or empty line resets the list state.
+   Any unindented or empty line resets state.
 
 4. **Code blocks**
-   All content between ` ``` ` markers is copied unchanged.
+   Everything inside ` ``` ` fences remains unchanged.
 
 ---
 
 ## Command-Line Usage
 
-### Basic usage
+### Basic invocation
 
 ```bash
 python3 scripts/replace_md_bullet_points.py <file-or-dir>
 ```
 
-### Arguments
+### Input types
 
-* **File path**
-  → The file is modified in place.
-
-* **Directory path**
-  → All `*.md` files inside the directory (recursively) are processed.
+* **Single file** → processed in place
+* **Directory** → recursively processes all `*.md` files
 
 ### Examples
 
-#### Process a single file
+Process a single file:
 
 ```bash
 python3 scripts/replace_md_bullet_points.py README.md
 ```
 
-#### Process all Markdown files in a project
+Process an entire directory tree:
 
 ```bash
 python3 scripts/replace_md_bullet_points.py .
@@ -105,9 +97,9 @@ python3 scripts/replace_md_bullet_points.py .
 
 ---
 
-## Integration with Pre-Commit Hooks (optional)
+## Pre-Commit Integration (optional)
 
-Example `.pre-commit-config.yaml`:
+`.pre-commit-config.yaml` example:
 
 ```yaml
 - repo: local
@@ -119,13 +111,13 @@ Example `.pre-commit-config.yaml`:
       types: [markdown]
 ```
 
-This enforces automatic formatting of Markdown bullet lists before each commit.
+Applies bullet normalization automatically before each commit.
 
 ---
 
 ## Test Suite
 
-All tests are located under:
+Tests are located in:
 
 ```
 tests/test_replace_md_bullet_points.py
@@ -133,22 +125,13 @@ tests/test_replace_md_bullet_points.py
 
 ### Covered scenarios
 
-1. **Simple dash and star bullets**
-   Ensures that both `-` and `*` are replaced correctly and that hard-breaks are added.
+1. **Simple dash/star bullets**
+2. **Multi-line items**
+3. **Correct list termination**
+4. **Ignored code blocks**
+5. **Indented lines without predecessor bullets**
 
-2. **Multi-line list items**
-   Ensures indentation-based continuation lines are preserved and formatted.
-
-3. **List state reset**
-   Detects when list processing should stop, preventing false continuation.
-
-4. **Fenced code blocks being ignored**
-   Ensures no replacements occur inside ` ``` `.
-
-5. **Indented non-list lines**
-   Ensures indented lines without a preceding list item are not treated as list content.
-
-Run tests with:
+Run tests:
 
 ```bash
 pytest -q
@@ -156,33 +139,16 @@ pytest -q
 
 ---
 
-## Limitations & Future Extensions
+## Installation as a Poetry CLI Tool
 
-Potential improvements:
-
-* CLI flag for disabling hard-breaks (`--no-hard-breaks`)
-* Support for nested or numbered lists
-* Diff-only "dry run" mode
-* Output to stdout instead of modifying files in place
-* Integration with formatting pipelines (e.g., Pandoc-based workflows)
-
-The current version intentionally keeps logic simple and safe to avoid breaking Markdown structure.
-
----
-
-## ⚙️ Installing the CLI via Poetry
-
-To make the script available as a command-line tool inside your project, add the following entry to your `pyproject.toml`:
+Add this to `pyproject.toml`:
 
 ```toml
 [tool.poetry.scripts]
 replace-md-bullet-points = "scripts.replace_md_bullet_points:main"
 ```
 
-### Requirements
-
-Poetry requires the `scripts/` directory to be a valid Python package.
-Ensure the structure looks like this:
+### Required directory layout
 
 ```
 scripts/
@@ -190,50 +156,41 @@ scripts/
     replace_md_bullet_points.py
 ```
 
-The file `__init__.py` may be empty — it only signals that this directory is importable.
+(`__init__.py` may be empty.)
 
 ---
 
-## 🚀 Usage (after installation)
+## Running via Poetry
 
-Install or update your environment:
+Install or update:
 
 ```bash
 poetry install
 ```
 
-Now you can run the tool from anywhere inside the project:
+Execute the command:
 
 ```bash
-poetry run replace-md-bullet-points <file-or-directory>
+poetry run replace-md-bullet-points <file-or-dir>
 ```
 
-### Examples
-
-Process a single Markdown file:
+Examples:
 
 ```bash
 poetry run replace-md-bullet-points README.md
-```
-
-Process all Markdown files recursively:
-
-```bash
 poetry run replace-md-bullet-points .
 ```
 
 ---
 
-## (Optional) Shorter Command Name
-
-If you prefer a shorter CLI name, you can rewrite your entry:
+## Optional Shorter CLI Name
 
 ```toml
 [tool.poetry.scripts]
 bullets = "scripts.replace_md_bullet_points:main"
 ```
 
-Then use:
+Use:
 
 ```bash
 poetry run bullets .
