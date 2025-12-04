@@ -169,3 +169,74 @@ Potential improvements:
 The current version intentionally keeps logic simple and safe to avoid breaking Markdown structure.
 
 ---
+
+## ⚙️ Installing the CLI via Poetry
+
+To make the script available as a command-line tool inside your project, add the following entry to your `pyproject.toml`:
+
+```toml
+[tool.poetry.scripts]
+replace-md-bullet-points = "scripts.replace_md_bullet_points:main"
+```
+
+### Requirements
+
+Poetry requires the `scripts/` directory to be a valid Python package.
+Ensure the structure looks like this:
+
+```
+scripts/
+    __init__.py
+    replace_md_bullet_points.py
+```
+
+The file `__init__.py` may be empty — it only signals that this directory is importable.
+
+---
+
+## 🚀 Usage (after installation)
+
+Install or update your environment:
+
+```bash
+poetry install
+```
+
+Now you can run the tool from anywhere inside the project:
+
+```bash
+poetry run replace-md-bullet-points <file-or-directory>
+```
+
+### Examples
+
+Process a single Markdown file:
+
+```bash
+poetry run replace-md-bullet-points README.md
+```
+
+Process all Markdown files recursively:
+
+```bash
+poetry run replace-md-bullet-points .
+```
+
+---
+
+## (Optional) Shorter Command Name
+
+If you prefer a shorter CLI name, you can rewrite your entry:
+
+```toml
+[tool.poetry.scripts]
+bullets = "scripts.replace_md_bullet_points:main"
+```
+
+Then use:
+
+```bash
+poetry run bullets .
+```
+
+---
