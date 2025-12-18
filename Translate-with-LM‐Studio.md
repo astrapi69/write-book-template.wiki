@@ -1,22 +1,50 @@
 # 📘 Script: `translate_book_lmstudio.py`
 
-This script automates the translation of Markdown files using a **local instance of LM Studio** via its REST API, or any compatible OpenAI-style LLM service.
+This script automates the translation of Markdown files using a **local or intranet-hosted instance of LM Studio** (or any **OpenAI-compatible REST API**).
+
+The script works **in place**: translated files overwrite the originals.
+
+---
 
 ## ✅ Features
 
-* **Translates entire directories or individual files** (Markdown `.md` files).
-* **Paragraph-based chunking** to prevent context limit errors during translation.
-* **Preserves Markdown formatting** (headings, lists, code blocks, links, etc.).
-* Compatible with **any LM Studio-compatible model** (e.g., LLaMA, Mistral, Qwen, Deepseek).
+* **Translate entire directories or individual files** (`.md`)
+* **Paragraph-based chunking** (splits on blank lines to avoid context overflows)
+* **Preserves Markdown formatting** (headings, lists, links, code blocks, emphasis)
+* **Strips reasoning output** (e.g. `<think>...</think>`, “Final:”, etc.)
+* **Optional skipping of HTML table rows** starting with `<tr>` (default enabled)
+* **Remember / Skiplist feature**
+
+  * Already processed files are stored in `.skiplist`
+  * Files in `.skiplist` are skipped on subsequent runs
+* **Dry-run mode**
+
+  * No file writes
+  * No skiplist updates
+  * Full traversal and logging only
+* **Compatible with any OpenAI-style LLM**
+
+  * LM Studio
+  * vLLM
+  * OpenWebUI backends
+  * Custom intranet deployments
 
 ---
 
 ## 🔧 Requirements
 
-* **[LM Studio](https://lmstudio.ai/)** or any **OpenAI-compatible REST API** running locally or remotely.
-* **Python 3.10+** with `requests` installed.
-* **Poetry** (optional, for running with `poetry run`).
-* **Model** (like LLaMA 2, Mistral, Qwen, etc.) running via LM Studio or a compatible LLM provider.
+* **Python 3.10+**
+* `requests` Python package
+* **LM Studio** ([https://lmstudio.ai](https://lmstudio.ai))
+  or any **OpenAI-compatible REST API**
+* A loaded / available **chat model**
+  (e.g. LLaMA, Mistral, Qwen, DeepSeek)
+
+Install dependency:
+
+```bash
+pip install requests
+```
 
 ---
 
@@ -28,98 +56,183 @@ From the project root:
 poetry run translate-book --target-lang fr
 ```
 
-### Optional arguments:
-
-* `--source-lang` (default: `en`): The language of the original content.
-* `--target-lang` (required): The language you want to translate the files into.
-* `--base-dir` (default: `manuscript`): The folder containing your `.md` files.
-* `--output-dir` (optional): Directory to write translated files (by default, the original files are overwritten).
-* `--model` (optional): The model ID to use for translation (default is auto-detected from `/v1/models`).
-* `--force` (optional): Force translation even if the target file is newer than the source.
-* `--api-url` (optional): Custom API endpoint URL for LLM chat completions (default: `http://localhost:1234/v1/chat/completions`).
-* `--models-url` (optional): Custom URL for fetching available model IDs (default: `http://localhost:1234/v1/models`).
-
----
-
-## 🧪 Example
-
-To translate all English `.md` files to Spanish:
+Translate recursively in the default directory (`manuscript/`):
 
 ```bash
 poetry run translate-book --target-lang es
 ```
 
-To translate only one file:
+Translate a single file:
 
-```python
-from scripts.translate_book_lmstudio import translate_markdown_file
+```bash
+poetry run translate-book \
+  --target-lang de \
+  --file manuscript/chapters/chapter-01.md
+```
 
-translate_markdown_file(
-    "manuscript/front-matter/toc.md",
-    source_lang="en",
-    target_lang="fr",
-    model="deepseek-r1-distill-qwen-7b"
-)
+Dry-run (no writes, no `.skiplist` updates):
+
+```bash
+poetry run translate-book --target-lang it --dry-run
+```
+
+Disable skipping HTML `<tr>` rows:
+
+```bash
+poetry run translate-book --target-lang es --no-skip-html-tr
+```
+
+Use an intranet LM Studio server:
+
+```bash
+poetry run translate-book \
+  --target-lang fr \
+  --api-url http://lmstudio.intranet:1234/v1/chat/completions \
+  --models-url http://lmstudio.intranet:1234/v1/models
+```
+
+Force a specific model ID:
+
+```bash
+poetry run translate-book \
+  --target-lang es \
+  --model "llama-3.1-8b-instruct"
 ```
 
 ---
 
-## 💡 Tips
+## 🧾 Parameters
 
-* If a file is too long, the script will automatically split it into paragraphs to ensure it stays within context limits.
-* If you want to keep original files intact, specify the `--output-dir` option to direct translations into a separate folder.
-* Ensure the LM Studio server is running **before** you execute the script.
+### Required
+
+* `--target-lang <code>`
+
+  * Target language code (e.g. `de`, `en`, `fr`, `es`)
+
+### Optional
+
+* `--source-lang <code>`
+
+  * Source language
+  * Default: `en`
+
+* `--base-dir <path>`
+
+  * Base directory scanned recursively for `.md` files
+  * Default: `manuscript`
+  * Ignored if `--file` is set
+
+* `--file <path>`
+
+  * Translate exactly one Markdown file (in place)
+  * Overrides `--base-dir`
+
+* `--api-url <url>`
+
+  * Chat completions endpoint
+  * Default: `http://localhost:1234/v1/chat/completions`
+  * Environment override: `LM_STUDIO_API_URL`
+
+* `--models-url <url>`
+
+  * Models endpoint (used to auto-detect a default model)
+  * Default: `http://localhost:1234/v1/models`
+  * Environment override: `LM_STUDIO_MODELS_URL`
+
+* `--model <model-id>`
+
+  * Explicit model ID
+  * If omitted, the first model returned by `/v1/models` is used
+  * Environment override: `LM_STUDIO_MODEL`
+
+* `--no-skip-html-tr`
+
+  * Disable default behavior that skips translating HTML `<tr>` blocks
+
+* `--dry-run`
+
+  * Run without writing files and without updating `.skiplist`
+
+---
+
+## 🧠 Remember / Skiplist (“Merkfeature”)
+
+### `.skiplist` (project root)
+
+* Contains **normalized relative paths** of already processed files
+* Files listed here are skipped on subsequent runs
+
+### `logs/skipped.log`
+
+Records skipped files with a reason:
+
+* `skiplist: <path>` – already processed
+* `empty: <path>` – file is empty
+* `not_found: <path>` – file missing
+
+### Behavior
+
+* Without `--dry-run`:
+
+  * All successfully processed files are appended to `.skiplist`
+* With `--dry-run`:
+
+  * No files are written
+  * `.skiplist` is not modified
 
 ---
 
 ## 📂 File Structure Assumption
-
-The script assumes a project layout like:
 
 ```
 project-root/
 ├── manuscript/
 │   ├── back-matter/
 │   ├── chapters/
-│       └── chapter-01.md
+│   │   └── chapter-01.md
 │   ├── front-matter/
-│       └── toc.md
+│   │   └── toc.md
+├── logs/
+│   └── skipped.log
+├── .skiplist
 └── scripts/
     └── translate_book_lmstudio.py
 ```
 
-The `manuscript/` folder is the default location for Markdown content, and `scripts/` contains the translation tool.
+`manuscript/` is the default content directory.
+`scripts/` contains the translation tool.
+
+---
+
+## ⚠️ Notes / Limitations
+
+* Chunking is based on **blank lines**. Very long paragraphs may still be large.
+* If a block fails to translate, the **original block is preserved** to avoid data loss.
+* The script assumes **OpenAI-style chat completions** (`/v1/chat/completions`).
 
 ---
 
 ## 🧩 Extendability
 
-* This script can be easily extended to support additional features like **glossary-based translations**, **language-specific tweaks**, or even **second-pass refinement** (e.g., using GPT-4 for tone adjustment).
-* The code is designed to be **modular and customizable**, so you can modify it to suit your specific needs (e.g., add support for different file formats, enhance caching, etc.).
+The script is intentionally modular and can be extended with:
 
----
-
-If you need help customizing the script further or want to integrate additional features like a **translation memory system**, feel free to reach out!
+* Glossary / terminology enforcement
+* Language-specific post-processing
+* Second-pass refinement (style, tone, consistency)
+* Translation memory systems
+* Additional file formats
 
 ---
 
 ### 🌍 Compatibility Notes
 
-The script works with any **local or remote LLM** that exposes a **REST API** in the **OpenAI-style chat format**. Models like:
+Works with any local or remote LLM exposing an **OpenAI-compatible chat API**, including:
 
-| Model                     | Description                                     |
-| ------------------------- | ----------------------------------------------- |
-| **Qwen 1.5 / Qwen 2**     | High-quality multilingual models from Alibaba   |
-| **Mistral 7B / Mixtral**  | Balanced translation and reasoning              |
-| **LLaMA 2 / 3**           | General-purpose with solid multilingual support |
-| **Deepseek / MoE Models** | Specialized in multilingual reasoning           |
-
-All models are compatible as long as they use the **chat-completions API format**.
-
----
-
-### 🔄 Optional: Refining Translations
-
-After translation, you can add a second step for **refinement** (e.g., polishing the translation using another model like GPT-4). This can be achieved by chaining a second translation step after the initial pass to fine-tune specific sections or adjust tone and style.
+| Model                 | Notes                               |
+| --------------------- | ----------------------------------- |
+| **Qwen 1.5 / Qwen 2** | Strong multilingual support         |
+| **Mistral / Mixtral** | Balanced quality and speed          |
+| **LLaMA 2 / 3**       | General-purpose multilingual models |
+| **DeepSeek**          | Strong reasoning + translation      |
 
 ---
