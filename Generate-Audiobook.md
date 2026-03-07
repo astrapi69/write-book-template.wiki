@@ -19,6 +19,8 @@ book's section order, and outputs clean MP3 files per chapter.
 - Language, voice, and speech rate configurable
 - Optional `voice-settings.json` for reusable configuration
 - Output per chapter, numbered in book order, ready for publishing
+- Preview EPUB chapters before export (`--list-chapters`)
+- Skip unwanted chapters by keyword (`--skip toc,cover,imprint`)
 
 ## Project Structure
 
@@ -94,6 +96,40 @@ poetry run generate-audiobook \
   --lang de
 ```
 
+### Preview EPUB chapters
+
+```bash
+poetry run generate-audiobook --input my-book.epub --list-chapters
+```
+
+Output:
+
+```
+Chapters in my-book.epub:
+
+  01_Cover
+  02_Inhaltsverzeichnis
+  03_Vorwort
+  04_Kapitel 1 - Einleitung
+  05_Kapitel 2 - Grundlagen
+  ...
+
+Total: 12 chapter(s)
+Use --skip to exclude chapters by keyword, e.g. --skip toc,cover,imprint
+```
+
+### Skip unwanted EPUB chapters
+
+```bash
+poetry run generate-audiobook \
+  --input my-book.epub \
+  --output output/audiobook/de \
+  --settings config/voice-settings.json \
+  --skip toc,cover,imprint
+```
+
+The matching is case-insensitive and checks both the chapter title and the filename inside the EPUB.
+
 ### English with specific voice
 
 ```bash
@@ -127,16 +163,18 @@ poetry run generate-audiobook \
 
 ## Command-Line Options
 
-| Option            | Description                                                     |
-|-------------------|-----------------------------------------------------------------|
-| `--input`         | Input folder with Markdown files OR a single `.epub` file       |
-| `--output`        | Output folder for `.mp3` files                                  |
-| `--engine`        | TTS engine: `edge` (default), `google`, `pyttsx3`, `elevenlabs` |
-| `--lang`          | Language code (e.g. `en`, `de`, `es`, `fr`, `el`)               |
-| `--voice`         | Voice name or ID (depends on engine)                            |
-| `--rate`          | Speech rate (pyttsx3 only)                                      |
-| `--settings`      | Path to a `voice-settings.json` file with reusable settings     |
-| `--section-order` | Path to a JSON file defining section order for Markdown input   |
+| Option            | Description                                                                |
+|-------------------|----------------------------------------------------------------------------|
+| `--input`         | Input folder with Markdown files OR a single `.epub` file                  |
+| `--output`        | Output folder for `.mp3` files (not needed with `--list-chapters`)         |
+| `--engine`        | TTS engine: `edge` (default), `google`, `pyttsx3`, `elevenlabs`            |
+| `--lang`          | Language code (e.g. `en`, `de`, `es`, `fr`, `el`)                          |
+| `--voice`         | Voice name or ID (depends on engine)                                       |
+| `--rate`          | Speech rate (pyttsx3 only)                                                 |
+| `--settings`      | Path to a `voice-settings.json` file with reusable settings                |
+| `--section-order` | Path to a JSON file defining section order for Markdown input              |
+| `--list-chapters` | List all chapters in the EPUB without generating audio, then exit          |
+| `--skip`          | Comma-separated keywords to exclude chapters (EPUB only, case-insensitive) |
 
 ## Voice Settings Configuration
 
@@ -146,6 +184,12 @@ Instead of repeating CLI options, provide a reusable `voice-settings.json`:
 {
   "language": "de",
   "voice": "de-DE-ConradNeural",
+  "skip": [
+    "toc",
+    "cover",
+    "imprint",
+    "impressum"
+  ],
   "section_order": [
     "front-matter/foreword.md",
     "front-matter/preface.md",
@@ -157,6 +201,13 @@ Instead of repeating CLI options, provide a reusable `voice-settings.json`:
   ]
 }
 ```
+
+| Field           | Description                                                   |
+|-----------------|---------------------------------------------------------------|
+| `language`      | ISO language code (e.g. `de`, `en`, `es`)                     |
+| `voice`         | Edge TTS voice name (e.g. `de-DE-ConradNeural`)               |
+| `skip`          | List of keywords to exclude EPUB chapters (case-insensitive)  |
+| `section_order` | Ordered list of Markdown paths/directories for audio sequence |
 
 You can still override any field via CLI:
 
@@ -200,7 +251,8 @@ Output files are numbered for correct playback order:
 08_about-the-author.mp3
 ```
 
-For EPUB input, the reading order comes directly from the EPUB spine, so no section order configuration is needed.
+For EPUB input, the reading order comes directly from the EPUB spine, so no section order configuration is needed. Use
+`--list-chapters` to preview and `--skip` to exclude unwanted chapters.
 
 ## Available Edge TTS Voices
 
@@ -294,14 +346,15 @@ ffmpeg -i input.mp3 -af loudnorm=I=-16:TP=-1.5:LRA=11 -ar 44100 -b:a 192k output
 
 ## Troubleshooting
 
-| Problem                | Solution                                             |
-|------------------------|------------------------------------------------------|
-| No audio generated     | Check internet connection (Edge TTS requires online) |
-| Wrong chapter order    | Configure `section_order` in `voice-settings.json`   |
-| EPUB chapters missing  | Some EPUBs have non-standard structure, check output |
-| Voice sounds unnatural | Try a different voice from `edge-tts --list-voices`  |
-| ElevenLabs not working | Set `ELEVENLABS_API_KEY` in your environment         |
-| Markdown sounds weird  | Check for leftover syntax or unsupported tags        |
+| Problem                   | Solution                                             |
+|---------------------------|------------------------------------------------------|
+| No audio generated        | Check internet connection (Edge TTS requires online) |
+| Wrong chapter order       | Configure `section_order` in `voice-settings.json`   |
+| Unwanted chapters in EPUB | Use `--list-chapters` to preview, then `--skip`      |
+| EPUB chapters missing     | Some EPUBs have non-standard structure, check output |
+| Voice sounds unnatural    | Try a different voice from `edge-tts --list-voices`  |
+| ElevenLabs not working    | Set `ELEVENLABS_API_KEY` in your environment         |
+| Markdown sounds weird     | Check for leftover syntax or unsupported tags        |
 
 ## Related Topics
 
