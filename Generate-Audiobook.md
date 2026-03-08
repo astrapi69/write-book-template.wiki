@@ -21,6 +21,11 @@ book's section order, and outputs clean MP3 files per chapter.
 - Output per chapter, numbered in book order, ready for publishing
 - Preview EPUB chapters before export (`--list-chapters`)
 - Skip unwanted chapters by keyword (`--skip toc,cover,imprint`)
+- Merge all chapters into a single audiobook file (`--merge`, requires ffmpeg)
+- Skip existing files by default, regenerate with `--overwrite`
+- Auto-chunking for long chapters to avoid TTS timeouts
+- Retry logic with backoff on transient TTS failures
+- Verbose progress output with timing and file sizes
 
 ## Project Structure
 
@@ -51,6 +56,9 @@ poetry add edge-tts
 # For EPUB support
 poetry add ebooklib beautifulsoup4
 
+# For merging chapters into single audiobook (system package)
+sudo apt install ffmpeg
+
 # Optional: other TTS engines
 poetry add gTTS           # Google TTS
 poetry add pyttsx3        # Offline TTS
@@ -64,9 +72,22 @@ poetry add elevenlabs     # ElevenLabs API
 ```bash
 poetry run generate-audiobook \
   --input manuscript \
-  --output output/audiobook/de \
+  --output audiobook/output/de \
   --settings config/voice-settings.json
 ```
+
+### Generate and merge into single audiobook file
+
+```bash
+poetry run generate-audiobook \
+  --input manuscript \
+  --output audiobook/output/de \
+  --settings config/voice-settings.json \
+  --merge
+```
+
+This generates all chapter MP3s and then merges them into a single file named `{VoiceName}_{ProjectName}.mp3` (e.g.
+`Conrad_eternity-audiobook.mp3`). Requires `ffmpeg` (`sudo apt install ffmpeg`).
 
 With a `config/voice-settings.json`:
 
@@ -175,6 +196,9 @@ poetry run generate-audiobook \
 | `--section-order` | Path to a JSON file defining section order for Markdown input              |
 | `--list-chapters` | List all chapters in the EPUB without generating audio, then exit          |
 | `--skip`          | Comma-separated keywords to exclude chapters (EPUB only, case-insensitive) |
+| `--merge`         | Merge all chapter MP3s into a single audiobook file (requires ffmpeg)      |
+| `--title`         | Custom book title for the merged filename. Default: project directory name |
+| `--overwrite`     | Regenerate existing MP3 files. Default: skip existing files                |
 
 ## Voice Settings Configuration
 
@@ -190,6 +214,7 @@ Instead of repeating CLI options, provide a reusable `voice-settings.json`:
     "imprint",
     "impressum"
   ],
+  "title": "Ewigkeit",
   "section_order": [
     "front-matter/foreword.md",
     "front-matter/preface.md",
@@ -207,6 +232,7 @@ Instead of repeating CLI options, provide a reusable `voice-settings.json`:
 | `language`      | ISO language code (e.g. `de`, `en`, `es`)                     |
 | `voice`         | Edge TTS voice name (e.g. `de-DE-ConradNeural`)               |
 | `skip`          | List of keywords to exclude EPUB chapters (case-insensitive)  |
+| `title`         | Custom book title for merged audiobook filename (optional)    |
 | `section_order` | Ordered list of Markdown paths/directories for audio sequence |
 
 You can still override any field via CLI:
@@ -253,6 +279,84 @@ Output files are numbered for correct playback order:
 
 For EPUB input, the reading order comes directly from the EPUB spine, so no section order configuration is needed. Use
 `--list-chapters` to preview and `--skip` to exclude unwanted chapters.
+
+## Merging Chapters
+
+Use `--merge` to combine all chapter MP3s into a single audiobook file:
+
+```bash
+poetry run generate-audiobook \
+  --input manuscript \
+  --output audiobook/output/de \
+  --settings config/voice-settings.json \
+  --merge
+```
+
+The merged filename is derived automatically: `{VoiceName}_{ProjectName}.mp3`. The voice name is extracted from the Edge
+TTS identifier (e.g. `de-DE-ConradNeural` becomes `Conrad`), and the project name comes from the current directory. If
+the directory name contains `-ebook`, it is replaced with `-audiobook`.
+
+Examples: `Conrad_eternity-audiobook.mp3`, `Katja_mein-buch.mp3`
+
+You can override the title with `--title` or via `"title"` in `voice-settings.json`.
+
+Merging requires `ffmpeg`:
+
+```bash
+sudo apt install ffmpeg
+```
+
+The merge uses `ffmpeg -c copy` (lossless concatenation, no re-encoding), so it finishes in seconds regardless of
+audiobook length. Individual chapter files are preserved.
+
+## Skipping Existing Files
+
+By default, the script skips chapters that already have a corresponding MP3 file. This allows you to resume interrupted
+runs without regenerating everything:
+
+```
+  [1/24] Exists:     01_foreword.mp3 (48 KB, use --overwrite to regenerate)
+  [2/24] Exists:     02_preface.mp3 (102 KB, use --overwrite to regenerate)
+  [3/24] Generating: 03_chapter-01.mp3 (8,432 chars, ~1,205 words)
+```
+
+To force regeneration of all files, add `--overwrite`.
+
+## Verbose Output
+
+The script shows detailed progress during generation:
+
+```
+============================================================
+  Audiobook Generator
+============================================================
+  Engine:   edge
+  Language: de
+  Voice:    de-DE-ConradNeural
+  Settings: config/voice-settings.json
+============================================================
+
+Source:  manuscript
+Output:  audiobook/output/de
+Files:   24
+
+  [1/24] Generating: 01_foreword.mp3 (4,054 chars, ~580 words)
+    Chunk 1/2 (3963 chars)
+    Chunk 2/2 (91 chars)
+           Done in 8.2s (148 KB)
+  [2/24] Generating: 02_preface.mp3 (2,891 chars, ~412 words)
+           Done in 6.8s (102 KB)
+  ...
+
+Finished: 24 file(s) generated in 765.7s
+
+Merging 24 chapter(s) into Conrad_eternity-audiobook.mp3...
+Merged:  audiobook/output/de/Conrad_eternity-audiobook.mp3
+Size:    42.3 MB (0.8s)
+```
+
+Long chapters are automatically split into chunks of ~4000 characters to avoid Edge TTS timeouts. If a chunk fails, the
+script retries up to 3 times with increasing wait time before moving on to the next chapter.
 
 ## Available Edge TTS Voices
 
@@ -346,15 +450,19 @@ ffmpeg -i input.mp3 -af loudnorm=I=-16:TP=-1.5:LRA=11 -ar 44100 -b:a 192k output
 
 ## Troubleshooting
 
-| Problem                   | Solution                                             |
-|---------------------------|------------------------------------------------------|
-| No audio generated        | Check internet connection (Edge TTS requires online) |
-| Wrong chapter order       | Configure `section_order` in `voice-settings.json`   |
-| Unwanted chapters in EPUB | Use `--list-chapters` to preview, then `--skip`      |
-| EPUB chapters missing     | Some EPUBs have non-standard structure, check output |
-| Voice sounds unnatural    | Try a different voice from `edge-tts --list-voices`  |
-| ElevenLabs not working    | Set `ELEVENLABS_API_KEY` in your environment         |
-| Markdown sounds weird     | Check for leftover syntax or unsupported tags        |
+| Problem                   | Solution                                                            |
+|---------------------------|---------------------------------------------------------------------|
+| No audio generated        | Check internet connection (Edge TTS requires online)                |
+| "No audio was received"   | Verify voice name is correct (`edge-tts --list-voices \| grep de-`) |
+| Script hangs on long text | Already handled by auto-chunking, check internet                    |
+| Wrong chapter order       | Configure `section_order` in `voice-settings.json`                  |
+| Unwanted chapters in EPUB | Use `--list-chapters` to preview, then `--skip`                     |
+| EPUB chapters missing     | Some EPUBs have non-standard structure, check output                |
+| Merge fails               | Install ffmpeg: `sudo apt install ffmpeg`                           |
+| Want to regenerate files  | Use `--overwrite` to force regeneration                             |
+| Voice sounds unnatural    | Try a different voice from `edge-tts --list-voices`                 |
+| ElevenLabs not working    | Set `ELEVENLABS_API_KEY` in your environment                        |
+| Markdown sounds weird     | Check for leftover syntax or unsupported tags                       |
 
 ## Related Topics
 
