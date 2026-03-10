@@ -26,6 +26,8 @@ book's section order, and outputs clean MP3 files per chapter.
 - Auto-chunking for long chapters to avoid TTS timeouts
 - Retry logic with backoff on transient TTS failures
 - Verbose progress output with timing and file sizes
+- File listing preview at startup with `[exists]` markers
+- Dependency checks at startup with clear install instructions
 
 ## Project Structure
 
@@ -63,6 +65,25 @@ sudo apt install ffmpeg
 poetry add gTTS           # Google TTS
 poetry add pyttsx3        # Offline TTS
 poetry add elevenlabs     # ElevenLabs API
+```
+
+The script checks for required dependencies at startup and shows clear error messages if something is missing:
+
+```
+Error: Required package 'edge-tts' is not installed.
+The 'edge' TTS engine needs it to work.
+
+Install it with:
+  poetry add edge-tts
+```
+
+For EPUB input, it also checks for `ebooklib` and `beautifulsoup4` before processing:
+
+```
+Error: EPUB support requires 'ebooklib' and 'beautifulsoup4'.
+
+Install them with:
+  poetry add ebooklib beautifulsoup4
 ```
 
 ## Quick Start
@@ -334,29 +355,51 @@ The script shows detailed progress during generation:
   Language: de
   Voice:    de-DE-ConradNeural
   Settings: config/voice-settings.json
+  Merge to: Conrad_eternity-audiobook.mp3
 ============================================================
+
+Files to process (24):
+  01_foreword.mp3 [exists]
+  02_preface.mp3 [exists]
+  03_01-0-part-1-intro.mp3
+  04_01-chapter.mp3
+  05_02-chapter.mp3
+  ...
 
 Source:  manuscript
 Output:  audiobook/output/de
 Files:   24
 
-  [1/24] Generating: 01_foreword.mp3 (4,054 chars, ~580 words)
-    Chunk 1/2 (3963 chars)
-    Chunk 2/2 (91 chars)
-           Done in 8.2s (148 KB)
-  [2/24] Generating: 02_preface.mp3 (2,891 chars, ~412 words)
-           Done in 6.8s (102 KB)
+  [1/24] Exists:     01_foreword.mp3 (48 KB, use --overwrite to regenerate)
+  [2/24] Exists:     02_preface.mp3 (102 KB, use --overwrite to regenerate)
+  [3/24] Generating: 03_01-0-part-1-intro.mp3 (1,421 chars, ~206 words)
+           Done in 3.1s (52 KB)
+  [4/24] Generating: 04_01-chapter.mp3 (10,051 chars, ~1,478 words)
+    Chunk 1/3 (3940 chars)
+    Chunk 2/3 (3785 chars)
+    Chunk 3/3 (2326 chars)
+           Done in 24.6s (412 KB)
   ...
 
-Finished: 24 file(s) generated in 765.7s
+Finished: 24 file(s) in 765.7s
 
 Merging 24 chapter(s) into Conrad_eternity-audiobook.mp3...
 Merged:  audiobook/output/de/Conrad_eternity-audiobook.mp3
 Size:    42.3 MB (0.8s)
 ```
 
+The `Merge to:` line only appears in the banner when `--merge` is set. The file listing shows `[exists]` for chapters
+that already have an MP3 file and will be skipped (unless `--overwrite` is used).
+
 Long chapters are automatically split into chunks of ~4000 characters to avoid Edge TTS timeouts. If a chunk fails, the
 script retries up to 3 times with increasing wait time before moving on to the next chapter.
+
+If any chapters fail after all retries, a summary is shown at the end:
+
+```
+Finished: 20 file(s) in 765.7s
+Warning:  4 chapter(s) failed to generate
+```
 
 ## Available Edge TTS Voices
 
@@ -452,6 +495,8 @@ ffmpeg -i input.mp3 -af loudnorm=I=-16:TP=-1.5:LRA=11 -ar 44100 -b:a 192k output
 
 | Problem                   | Solution                                                            |
 |---------------------------|---------------------------------------------------------------------|
+| Missing package error     | Script shows exact install command, follow it                       |
+| All chapters FAILED       | Likely a missing dependency, check error messages                   |
 | No audio generated        | Check internet connection (Edge TTS requires online)                |
 | "No audio was received"   | Verify voice name is correct (`edge-tts --list-voices \| grep de-`) |
 | Script hangs on long text | Already handled by auto-chunking, check internet                    |
