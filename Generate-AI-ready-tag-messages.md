@@ -26,7 +26,7 @@ poetry add questionary
 
 **Run with Poetry:**
 ```bash
-poetry run python scripts/make_tag_message.py --help
+poetry run make-tag-message --help
 ```
 
 ---
@@ -44,7 +44,7 @@ poetry run make-tag-message --interactive
 **Option 2: Direct Script Execution**  
 ```bash
 # Traditional Python script approach
-poetry run python scripts/make_tag_message.py --interactive
+poetry run make-tag-message --interactive
 ```
 
 **Both methods work identically** - choose whichever fits your preference!
@@ -429,13 +429,13 @@ poetry run make-tag-message \
 poetry install --with dev
 
 # Run type checking
-poetry run mypy scripts/make_tag_message.py
+poetry run mypy
 
 # Run tests
 poetry run pytest tests/test_make_tag_message.py
 
 # Format code  
-poetry run ruff format scripts/make_tag_message.py
+poetry run ruff format
 
 # Use the Poetry command for testing
 poetry run make-tag-message --help
@@ -457,7 +457,7 @@ last_tag = GitOperations.get_last_tag("develop-de", "*-de")
 ## 🔗 Resources & Links
 
 - **📁 Repository**: [astrapi69/write-book-template](https://github.com/astrapi69/write-book-template)
-- **📜 Script Source**: [make_tag_message.py](https://github.com/astrapi69/write-book-template/blob/main/scripts/make_tag_message.py)
+- **📜 **Source**: Part of the [manuscripta](https://github.com/astrapi69/manuscripta) library
 - **📖 Wiki Documentation**: [Generate AI-ready tag messages](https://github.com/astrapi69/write-book-template/wiki/Generate-AI-ready-tag-messages)
 - **🐛 Issues & Feature Requests**: [GitHub Issues](https://github.com/astrapi69/write-book-template/issues)
 - **💡 Discussions**: [GitHub Discussions](https://github.com/astrapi69/write-book-template/discussions)

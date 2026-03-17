@@ -5,9 +5,9 @@ This project offers a suite of **ready-to-use export commands** to generate your
 
 All export shortcuts are defined in:
 
-* ✅ `scripts/shortcuts_export.py` (dispatcher + logic)
+* ✅ `export shortcuts CLI` (dispatcher + logic)
     
-* 🧩 Registered in `[tool.poetry.scripts]` within `pyproject.toml`
+* 🧩 Provided by the `manuscripta` library
     
 
 They can be run via **Poetry CLI**, the **dispatcher**, or directly with **Python**.
@@ -40,7 +40,7 @@ poetry run shortcuts-export export_print_version_hardcover
 ### ✅ Option 3: Direct Python Execution
 
 ```bash
-python scripts/shortcuts_export.py export_pdf
+poetry run export-pdf
 ```
 
 * * *

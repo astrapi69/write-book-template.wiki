@@ -1,6 +1,7 @@
 # 📘 Script: `translate_book_lmstudio.py`
 
-This script automates the translation of Markdown files using a **local or intranet-hosted instance of LM Studio** (or any **OpenAI-compatible REST API**).
+This script automates the translation of Markdown files using a **local or intranet-hosted instance of LM Studio** (or
+any **OpenAI-compatible REST API**).
 
 The script works **in place**: translated files overwrite the originals.
 
@@ -15,19 +16,19 @@ The script works **in place**: translated files overwrite the originals.
 * **Optional skipping of HTML table rows** starting with `<tr>` (default enabled)
 * **Remember / Skiplist feature**
 
-  * Already processed files are stored in `.skiplist`
-  * Files in `.skiplist` are skipped on subsequent runs
+    * Already processed files are stored in `.skiplist`
+    * Files in `.skiplist` are skipped on subsequent runs
 * **Dry-run mode**
 
-  * No file writes
-  * No skiplist updates
-  * Full traversal and logging only
+    * No file writes
+    * No skiplist updates
+    * Full traversal and logging only
 * **Compatible with any OpenAI-style LLM**
 
-  * LM Studio
-  * vLLM
-  * OpenWebUI backends
-  * Custom intranet deployments
+    * LM Studio
+    * vLLM
+    * OpenWebUI backends
+    * Custom intranet deployments
 
 ---
 
@@ -107,51 +108,51 @@ poetry run translate-book \
 
 * `--target-lang <code>`
 
-  * Target language code (e.g. `de`, `en`, `fr`, `es`)
+    * Target language code (e.g. `de`, `en`, `fr`, `es`)
 
 ### Optional
 
 * `--source-lang <code>`
 
-  * Source language
-  * Default: `en`
+    * Source language
+    * Default: `en`
 
 * `--base-dir <path>`
 
-  * Base directory scanned recursively for `.md` files
-  * Default: `manuscript`
-  * Ignored if `--file` is set
+    * Base directory scanned recursively for `.md` files
+    * Default: `manuscript`
+    * Ignored if `--file` is set
 
 * `--file <path>`
 
-  * Translate exactly one Markdown file (in place)
-  * Overrides `--base-dir`
+    * Translate exactly one Markdown file (in place)
+    * Overrides `--base-dir`
 
 * `--api-url <url>`
 
-  * Chat completions endpoint
-  * Default: `http://localhost:1234/v1/chat/completions`
-  * Environment override: `LM_STUDIO_API_URL`
+    * Chat completions endpoint
+    * Default: `http://localhost:1234/v1/chat/completions`
+    * Environment override: `LM_STUDIO_API_URL`
 
 * `--models-url <url>`
 
-  * Models endpoint (used to auto-detect a default model)
-  * Default: `http://localhost:1234/v1/models`
-  * Environment override: `LM_STUDIO_MODELS_URL`
+    * Models endpoint (used to auto-detect a default model)
+    * Default: `http://localhost:1234/v1/models`
+    * Environment override: `LM_STUDIO_MODELS_URL`
 
 * `--model <model-id>`
 
-  * Explicit model ID
-  * If omitted, the first model returned by `/v1/models` is used
-  * Environment override: `LM_STUDIO_MODEL`
+    * Explicit model ID
+    * If omitted, the first model returned by `/v1/models` is used
+    * Environment override: `LM_STUDIO_MODEL`
 
 * `--no-skip-html-tr`
 
-  * Disable default behavior that skips translating HTML `<tr>` blocks
+    * Disable default behavior that skips translating HTML `<tr>` blocks
 
 * `--dry-run`
 
-  * Run without writing files and without updating `.skiplist`
+    * Run without writing files and without updating `.skiplist`
 
 ---
 
@@ -174,11 +175,11 @@ Records skipped files with a reason:
 
 * Without `--dry-run`:
 
-  * All successfully processed files are appended to `.skiplist`
+    * All successfully processed files are appended to `.skiplist`
 * With `--dry-run`:
 
-  * No files are written
-  * `.skiplist` is not modified
+    * No files are written
+    * `.skiplist` is not modified
 
 ---
 
@@ -195,12 +196,11 @@ project-root/
 ├── logs/
 │   └── skipped.log
 ├── .skiplist
-└── scripts/
     └── translate_book_lmstudio.py
 ```
 
 `manuscript/` is the default content directory.
-`scripts/` contains the translation tool.
+Translation tools are provided by the `manuscripta` library.
 
 ---
 
@@ -229,7 +229,7 @@ The script is intentionally modular and can be extended with:
 Works with any local or remote LLM exposing an **OpenAI-compatible chat API**, including:
 
 | Model                 | Notes                               |
-| --------------------- | ----------------------------------- |
+|-----------------------|-------------------------------------|
 | **Qwen 1.5 / Qwen 2** | Strong multilingual support         |
 | **Mistral / Mixtral** | Balanced quality and speed          |
 | **LLaMA 2 / 3**       | General-purpose multilingual models |

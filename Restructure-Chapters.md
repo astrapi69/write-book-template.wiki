@@ -50,12 +50,12 @@ It is especially useful when chapters have been restructured (e.g. Spanish, Engl
 ⚙️ Installation
 ---------------
 
-Make sure your project is Poetry-based and the script is located under `scripts/`.
+Make sure your project is Poetry-based and `manuscripta` is installed.
 
 In `pyproject.toml` add:
 
 ```toml
-[tool.poetry.scripts]
+the manuscripta library
 reorder-chapters = "scripts.reorder_and_rename_chapters:main"
 ```
 

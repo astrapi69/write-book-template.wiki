@@ -59,7 +59,7 @@ You can use the script directly with Python, or make it a global Poetry CLI comm
 #### Option 1 – Run directly
 
 ```bash
-python scripts/unbold_md_headers.py [options]
+poetry run unbold-md-headers [options]
 ```
 
 #### Option 2 – Poetry integration
@@ -67,7 +67,7 @@ python scripts/unbold_md_headers.py [options]
 Add this to your `pyproject.toml`:
 
 ```toml
-[tool.poetry.scripts]
+the manuscripta library
 unbold-md-headers = "scripts.unbold_md_headers:main"
 ```
 
@@ -174,7 +174,7 @@ All unit tests are stored in `tests/test_unbold_md_headers.py`.
 Run with Poetry:
 
 ```bash
-poetry run pytest --cov=scripts.unbold_md_headers --cov-report=term-missing
+poetry run pytest --cov=manuscripta.unbold_md_headers --cov-report=term-missing
 ```
 
 Or without coverage:

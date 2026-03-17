@@ -23,10 +23,10 @@
 
 | Task | File / Script | Description |
 | --- | --- | --- |
-| 🧠 Generate images | `scripts/generate_images.py` | Creates images using DeepAI based on structured JSON prompt files |
-| ✍️ Inject into chapters | `scripts/inject_images.py` | Inserts `![image](...)` tags into Markdown files |
-| 🧰 Character descriptions | `scripts/data/character_profiles.json` | Stores reusable character descriptions for image prompts |
-| 🧰 Prompt JSON file | `scripts/data/image_prompts.json` | Default prompt template with chapters, characters, and prompts |
+| 🧠 Generate images | the `generate-images` CLI command | Creates images using DeepAI based on structured JSON prompt files |
+| ✍️ Inject into chapters | the `inject-images` CLI command | Inserts `![image](...)` tags into Markdown files |
+| 🧰 Character descriptions | `character_profiles.json` (managed by manuscripta) | Stores reusable character descriptions for image prompts |
+| 🧰 Prompt JSON file | `image_prompts.json` (managed by manuscripta) | Default prompt template with chapters, characters, and prompts |
 
 * * *
 
@@ -43,13 +43,6 @@ project-root/
 │   ├── illustrations/                     ← 🖼 Output images (default)
 │   └── prompts/
 │       └── holiday_ch1_prompts.json       ← Alternative prompt file (optional)
-├── scripts/
-│   ├── generate_images.py                 ← 🧠 Image generation logic
-│   └── inject_images.py                   ← ✍️  Markdown image injection
-│
-├── scripts/data/
-│   ├── character_profiles.json            ← Character descriptions
-│   └── image_prompts.json                 ← Default prompt file used by script
 │
 ├── .env                                   ← Set your API key here
 ```
@@ -77,7 +70,7 @@ DEEPAI_API_KEY=your_deepai_key_here
     
 
 ```toml
-[tool.poetry.scripts]
+the manuscripta library
 generate-images = "scripts.generate_images:main"
 inject-images = "scripts.inject_images:main"
 ```
@@ -89,7 +82,7 @@ inject-images = "scripts.inject_images:main"
 
 The file must define a `style` and a list of `chapters`. Each chapter contains image prompts with optional character references.
 
-Example (`scripts/data/image_prompts.json`):
+Example (`image_prompts.json` (managed by manuscripta)):
 
 ```json
 {
@@ -119,7 +112,7 @@ Example (`scripts/data/image_prompts.json`):
 👥 Step 2: Create Character Profiles
 ------------------------------------
 
-Stored in `scripts/data/character_profiles.json`:
+Stored in `character_profiles.json` (managed by manuscripta):
 
 ```json
 {
@@ -142,7 +135,7 @@ poetry run generate-images
 
 This uses:
 
-* Prompt file: `scripts/data/image_prompts.json`
+* Prompt file: `image_prompts.json` (managed by manuscripta)
     
 * Output directory: `assets/illustrations`
     

@@ -73,7 +73,7 @@ Key mechanisms:
 ### Basic invocation
 
 ```bash
-python3 scripts/replace_md_bullet_points.py <file-or-dir>
+poetry run replace-md-bullet-points <file-or-dir>
 ```
 
 ### Input types
@@ -86,13 +86,13 @@ python3 scripts/replace_md_bullet_points.py <file-or-dir>
 Process a single file:
 
 ```bash
-python3 scripts/replace_md_bullet_points.py README.md
+poetry run replace-md-bullet-points README.md
 ```
 
 Process an entire directory tree:
 
 ```bash
-python3 scripts/replace_md_bullet_points.py .
+poetry run replace-md-bullet-points .
 ```
 
 ---
@@ -106,7 +106,7 @@ python3 scripts/replace_md_bullet_points.py .
   hooks:
     - id: replace-md-bullet-points
       name: Replace Markdown bullet points with •
-      entry: python3 scripts/replace_md_bullet_points.py .
+      entry: poetry run replace-md-bullet-points .
       language: system
       types: [markdown]
 ```
@@ -144,14 +144,13 @@ pytest -q
 Add this to `pyproject.toml`:
 
 ```toml
-[tool.poetry.scripts]
+the manuscripta library
 replace-md-bullet-points = "scripts.replace_md_bullet_points:main"
 ```
 
 ### Required directory layout
 
 ```
-scripts/
     __init__.py
     replace_md_bullet_points.py
 ```
@@ -186,7 +185,7 @@ poetry run replace-md-bullet-points .
 ## Optional Shorter CLI Name
 
 ```toml
-[tool.poetry.scripts]
+the manuscripta library
 bullets = "scripts.replace_md_bullet_points:main"
 ```
 

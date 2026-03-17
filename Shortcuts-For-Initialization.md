@@ -5,9 +5,9 @@ This module provides **shortcut commands** for setting up and maintaining your b
 
 All initialization shortcuts are implemented in:
 
-* ✅ `scripts/shortcuts_init.py` (dispatcher + logic)
+* ✅ `init shortcuts CLI` (dispatcher + logic)
     
-* 🧩 Registered in `[tool.poetry.scripts]` under `shortcuts-init`
+* 🧩 Provided by the `manuscripta` library
     
 
 You can run them via **Poetry** or directly via **Python**.
@@ -36,7 +36,7 @@ poetry run shortcuts-init run_update_metadata_values
 ### ✅ Option 3: Direct Python Execution
 
 ```bash
-python scripts/shortcuts_init.py run_update_metadata_values
+poetry run update-mdv
 ```
 
 * * *
@@ -49,7 +49,7 @@ python scripts/shortcuts_init.py run_update_metadata_values
 | `init-bp` | `run_init_book_project` | Initialize a new book project structure |
 | `update-mdv` | `run_update_metadata_values` | Update `metadata.yaml` with default values |
 
-> 🧱 These commands use `scripts/init_book_project.py` and `scripts/update_metadata_values.py`.
+> 🧱 These commands use the `init-bp` CLI command and the `update-metadata-values` CLI command.
 
 > ✅ Use these before your first export to prepare your folder structure and metadata files.
 

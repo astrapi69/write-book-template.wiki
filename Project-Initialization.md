@@ -43,7 +43,7 @@ This will:
 * Prompt you for project name, book title, author name, and description
 * Create the full book folder structure (manuscript, config, assets, output, etc.)
 * Generate default content files (README, LICENSE, chapter stubs, metadata files)
-* Initialize a ready-to-use JSON image prompt configuration in `scripts/data/`
+* Initialize a ready-to-use JSON image prompt configuration
 
 ---
 
@@ -75,7 +75,7 @@ These values will be automatically applied to key files:
 | File                          | Field(s) Modified                                    | Notes                                                     |
 | ----------------------------- | ---------------------------------------------------- | --------------------------------------------------------- |
 | `pyproject.toml`              | `tool.poetry.name`, `tool.poetry.description`        | Updates project name and description                      |
-| `scripts/full_export_book.py` | `OUTPUT_FILE`, metadata template string              | Changes the export base name and Pandoc metadata defaults |
+| the `manuscripta` export module | `OUTPUT_FILE`, metadata template string              | Changes the export base name and Pandoc metadata defaults |
 | `config/metadata.yaml`        | `title`, `author`, `description`, `date`, `language` | Pre-fills metadata for Pandoc export                      |
 
 ---
@@ -139,14 +139,14 @@ If you want to reapply or change these values later, just re-run the initializer
 * `assets/figures/infographics`
 * `config`
 * `output`
-* `scripts/data`
+* Image generation data (managed by manuscripta)
 
 **Files:**
 
 * Chapter placeholders (`01-chapter.md`, `02-chapter.md`)
 * Front and back matter files (`toc.md`, `preface.md`, `glossary.md`, etc.)
 * Config files: `metadata.yaml`, `metadata_values.json`, `styles.css`, `keywords.md`, etc.
-* Image generation config: `scripts/data/image_project_config.json`
+* Image generation config: `the image project config JSON`
 * README and LICENSE templates
 
 ---
@@ -166,7 +166,7 @@ book-project/
 │   ├── metadata.yaml
 │   └── metadata_values.json
 ├── output/
-├── scripts/
+# CLI tools provided by manuscripta library
 │   └── data/image_project_config.json
 ├── README.md
 ├── LICENSE
@@ -179,7 +179,7 @@ book-project/
 If you previously used this deprecated script:
 
 ```bash
-scripts/create_project_structure.sh
+the init-bp CLI command (replaces the old shell script)
 ```
 
 you should now remove it from your workflow and use:

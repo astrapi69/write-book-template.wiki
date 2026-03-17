@@ -55,7 +55,7 @@ poetry run translate --from EN --to FR
 | FR | French |
 | IT | Italian |
 
-> ℹ️ Add more language codes in `scripts/shortcuts_translate.py` under the `SUPPORTED_LANGS` dictionary.
+> ℹ️ Add more language codes in `translate shortcuts CLI` under the `SUPPORTED_LANGS` dictionary.
 
 * * *
 
@@ -72,7 +72,7 @@ poetry run translate --from EN --to FR
 
 ### 🛠 Registering Shortcuts in `pyproject.toml`
 
-Ensure the following entries are included under `[tool.poetry.scripts]`:
+Ensure the following entries are included under `the manuscripta library`:
 
 ```toml
 translate = "scripts.shortcuts_translate:translate"
@@ -97,7 +97,6 @@ translate-de-es = "scripts.shortcuts_translate:translate_manuscript_from_german_
 All translation logic lives in:
 
 ```
-scripts/
 ├── translate_book_deepl.py
 └── shortcuts_translate.py
 ```

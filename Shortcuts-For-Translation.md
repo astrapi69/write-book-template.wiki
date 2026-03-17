@@ -5,9 +5,9 @@ This module provides shortcut commands to translate your book manuscript using t
 
 Shortcuts are implemented in:
 
-* ✅ `scripts/shortcuts_translate.py` (dispatcher + shortcut functions)
+* ✅ `translate shortcuts CLI` (dispatcher + shortcut functions)
     
-* 🧩 Uses `scripts/translate_book_deepl.py` internally
+* 🧩 Uses the `translate-book-deepl` command from manuscripta internally
     
 
 * * *
@@ -39,7 +39,7 @@ poetry run translate-en-de
 ### ✅ Option 3: Direct Python Execution
 
 ```bash
-python scripts/shortcuts_translate.py --from EN --to DE --dir manuscript
+poetry run translate-en-de
 ```
 
 * * *

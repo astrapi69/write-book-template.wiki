@@ -407,7 +407,7 @@ book-project/
 │   ├── book.epub
 │   ├── book.mobi
 │   ├── book.docx
-│── scripts/ # Scripts and tools (initialize project, convert book, update metadata, and export formats)
+│── pyproject.toml    # Dependencies: manuscripta, manuscript-tools
 │   ├── full_export_book.py            # Exports book to all publishing formats with backup
 │── create-project-documentation.md           # Documentation for generate the project structure
 │── full-export-documentation.md              # Documentation the export
@@ -658,11 +658,11 @@ This script:
 
 * Processes files inside `front-matter`, `chapters`, and `back-matter`
 
-* Uses `scripts/emoji_map.py` as its replacement reference
+* Uses the emoji map from `manuscripta` as its replacement reference
 
 ### 🧩 How to Extend `emoji_map.py`
 
-You can easily add new emoji mappings in `scripts/emoji_map.py`.
+You can easily add new emoji mappings in the emoji map from `manuscripta`.
 
 Example addition:
 

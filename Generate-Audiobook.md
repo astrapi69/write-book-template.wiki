@@ -32,16 +32,6 @@ book's section order, and outputs clean MP3 files per chapter.
 ## Project Structure
 
 ```text
-scripts/
-├── generate_audiobook.py        # Main CLI entry point
-├── tts/
-│   ├── base.py                  # Abstract TTSAdapter
-│   ├── edge_tts_adapter.py      # Edge TTS neural voice adapter (recommended)
-│   ├── pyttsx3_adapter.py       # Offline adapter (robotic)
-│   ├── gtts_adapter.py          # Google TTS adapter
-│   └── elevenlabs_adapter.py    # ElevenLabs neural voice adapter
-```
-
 ## Supported Input Formats
 
 | Format             | Description                                                                       |

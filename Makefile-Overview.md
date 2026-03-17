@@ -1,7 +1,7 @@
-# 🧭 Overview
+# Overview
 
-This repository includes a **Makefile** that standardizes development, testing, formatting, exporting, and project initialization.
-All commands run inside the Poetry-managed virtual environment (`.venv/`) and integrate cleanly with **pre-commit hooks**.
+This repository includes a **Makefile** that standardizes exporting, translation, manuscript checking, and project initialization.
+All commands run inside the Poetry-managed virtual environment and use CLI tools provided by the [manuscripta](https://github.com/astrapi69/manuscripta) and [manuscript-tools](https://pypi.org/project/manuscript-tools/) libraries.
 
 Show all available targets:
 
@@ -11,7 +11,7 @@ make help
 
 ---
 
-# ⚙️ Setup
+# Setup
 
 Initialize a fresh environment:
 
@@ -19,54 +19,37 @@ Initialize a fresh environment:
 make setup
 ```
 
-This installs:
+This will:
 
-* Poetry
-* pre-commit
-* all development dependencies
-* local `.venv/`
-* Git hooks for linting, formatting, and type checking
+* Lock and install all dependencies (manuscripta, manuscript-tools)
+* Run the interactive project initializer (`init-bp`)
 
 To reinstall everything cleanly:
 
 ```bash
 make clean-venv
-make setup
+make lock-install
 ```
 
----
+Other setup commands:
 
-# 🧹 Code Quality & Formatting
-
-| Command          | Description                                                  |
-| ---------------- | ------------------------------------------------------------ |
-| `make format`    | Format code using **Black**                                  |
-| `make lint`      | Run all linters (Ruff, Black check, Codespell, Markdownlint) |
-| `make typecheck` | Run MyPy type analysis                                       |
-| `make fix`       | Auto-fix Python code (Ruff + Black)                          |
-| `make fix-all`   | Full cleanup (Ruff, Black, Codespell, Markdownlint)          |
-| `make precommit` | Run the entire pre-commit pipeline                           |
+| Command            | Description                              |
+| ------------------ | ---------------------------------------- |
+| `make install`     | Install project dependencies             |
+| `make lock-install`| Lock and install project dependencies    |
+| `make update`      | Update all dependencies (incl. manuscripta) |
 
 ---
 
-# 🧪 Testing
-
-| Command          | Description                                            |
-| ---------------- | ------------------------------------------------------ |
-| `make test`      | Run full test suite with coverage                      |
-| `make test-fast` | Run tests without coverage (faster)                    |
-| `make check`     | Run the full local pipeline (lint + typecheck + tests) |
-
----
-
-# 📦 Book Export System
+# Book Export
 
 ## All Formats
 
 | Command              | Description                               |
 | -------------------- | ----------------------------------------- |
-| `make export-all`    | Export all formats **with default cover** |
-| `make export-all-nc` | Export all formats **without cover**      |
+| `make export`        | Export all formats **with default cover**  |
+| `make export-all`    | Export all formats **with default cover** (alias) |
+| `make export-all-nc` | Export all formats **without cover**       |
 
 Formats included: PDF, EPUB, DOCX, Markdown, HTML.
 
@@ -92,10 +75,12 @@ make ebook ARGS="--output-file=mybook --lang=en"
 
 ## Print Versions
 
-| Command          | Description              |
-| ---------------- | ------------------------ |
-| `make paperback` | Export paperback version |
-| `make hardcover` | Export hardcover version |
+| Command              | Description                                      |
+| -------------------- | ------------------------------------------------ |
+| `make paperback`     | Export paperback version                          |
+| `make paperback-copy`| Export paperback and copy EPUB to ~/Downloads     |
+| `make hardcover`     | Export hardcover version                          |
+| `make hardcover-copy`| Export hardcover and copy EPUB to ~/Downloads     |
 
 ---
 
@@ -108,7 +93,63 @@ make comic-pdf
 
 ---
 
-# 🏗️ Project Initialization
+## Audiobook
+
+```bash
+make audiobook
+```
+
+Pass TTS options via ARGS:
+
+```bash
+make audiobook ARGS="--engine edge --voice en-US-JennyNeural"
+```
+
+---
+
+# Translation
+
+| Command              | Description                            |
+| -------------------- | -------------------------------------- |
+| `make translate-de-en` | German -> English (DeepL)            |
+| `make translate-en-de` | English -> German (DeepL)            |
+| `make translate-en-es` | English -> Spanish (DeepL)           |
+| `make translate-de-es` | German -> Spanish (DeepL)            |
+
+---
+
+# Manuscript Tools
+
+Provided by the [manuscript-tools](https://pypi.org/project/manuscript-tools/) library.
+
+| Command                | Description                                    |
+| ---------------------- | ---------------------------------------------- |
+| `make ms-check`        | Core style checks                              |
+| `make ms-check-strict` | All checks (filler, passive, sentence length)  |
+| `make ms-sanitize`     | Sanitize with backup                           |
+| `make ms-sanitize-dry` | Preview sanitization                           |
+| `make ms-quotes`       | Fix German quotation marks                     |
+| `make ms-quotes-dry`   | Preview quotation mark fixes                   |
+| `make ms-format`       | Fix broken bold/italic formatting              |
+| `make ms-format-dry`   | Preview formatting fixes                       |
+| `make ms-metrics`      | Word counts and readability                    |
+| `make ms-validate`     | Full pipeline (sanitize + check + readability) |
+| `make ms-validate-fix` | Full pipeline with auto-fix                    |
+
+---
+
+# Markdown Quality
+
+| Command              | Description                            |
+| -------------------- | -------------------------------------- |
+| `make mdlint`        | Run markdownlint on all Markdown files |
+| `make mdlint-fix`    | Run markdownlint with auto-fix         |
+| `make codespell`     | Check spelling in manuscript           |
+| `make codespell-fix` | Auto-fix spelling errors               |
+
+---
+
+# Project Initialization
 
 Initialize a new book project:
 
@@ -126,92 +167,29 @@ Creates the full directory and metadata structure.
 
 ---
 
-# 🧼 Cleanup
+# Project Releases
 
-| Command           | Description                           |
-| ----------------- | ------------------------------------- |
-| `make clean`      | Remove caches and build artifacts     |
-| `make clean-venv` | Remove the Poetry virtual environment |
+```bash
+make tag-message
+```
+
+Interactive tool to generate tag messages and optionally create Git tags.
 
 ---
 
-# 🛠️ Troubleshooting
+# Cleanup
 
-Below are common issues you may encounter and how to fix them.
-
----
-
-## **1. Pre-commit fails: “Black reformatted files”**
-
-Example output:
-
-```
-black..............................................................Failed
-- hook id: black
-- files were modified by this hook
-reformatted tests/test_shortcuts_export_passthrough.py
-```
-
-### ✅ **Cause**
-
-Black automatically reformatted code during a pre-commit check.
-When this happens, the commit is **intentionally blocked** so you don’t commit unformatted code.
-
-### ✅ **Fix**
-
-1. Stage the changes Black made:
-
-```bash
-git add .
-```
-
-2. Commit again:
-
-```bash
-git commit
-```
-
-### 💡 Tip
-
-Run this before committing to avoid the interruption:
-
-```bash
-make fix
-# or even stronger:
-make fix-all
-```
+| Command              | Description                              |
+| -------------------- | ---------------------------------------- |
+| `make clean`         | Remove output, backups, and cache files  |
+| `make clean-venv`    | Remove the Poetry virtual environment    |
+| `make clean-git-cache`| Remove the git cache                    |
 
 ---
 
-## **2. “markdownlint: npx not found”**
+# Troubleshooting
 
-This happens when you do not have Node.js installed.
-
-### Fix:
-
-Install Node:
-
-**Ubuntu/Debian**
-
-```bash
-sudo apt install nodejs npm
-```
-
-**Arch**
-
-```bash
-sudo pacman -S nodejs npm
-```
-
-**macOS**
-
-```bash
-brew install node
-```
-
----
-
-## **3. “poetry: command not found”**
+## **1. "poetry: command not found"**
 
 Install Poetry:
 
@@ -227,70 +205,73 @@ export PATH="$HOME/.local/bin:$PATH"
 
 ---
 
-## **4. Virtual environment corrupted or inconsistent**
+## **2. "markdownlint: npx not found"**
+
+This happens when you do not have Node.js installed.
+
+**Ubuntu/Debian**
+
+```bash
+sudo apt install nodejs npm
+```
+
+**macOS**
+
+```bash
+brew install node
+```
+
+---
+
+## **3. Virtual environment corrupted or inconsistent**
 
 Symptoms:
 
 * Poetry fails to install packages
-* pre-commit hooks behave inconsistently
-* tests fail without reason
+* Export commands fail unexpectedly
 
-### Fix:
+Fix:
 
 ```bash
 make clean-venv
-make setup
+make lock-install
 ```
-
-A full reset usually resolves everything.
 
 ---
 
-## **5. Export commands fail with ‘Invalid options for full_export_book.py’**
+## **4. Export commands fail with invalid options**
 
-Your new export system validates all incoming CLI flags.
+The export system validates all incoming CLI flags.
 
-### Fix:
+Fix:
 
 * Remove unsupported flags
-* Or use:
-
-```bash
-ARGS="--strict-opts"
-```
-
-to fail hard and see exactly which flags are incorrect.
-
-You can inspect all allowed options via:
-
-```bash
-poetry run list-allowed-opts
-```
+* Or use `ARGS="--strict-opts"` to see exactly which flags are incorrect
 
 ---
 
-## **6. Make does not pick up new targets**
-
-This can happen if your shell caches completion or an old Makefile.
-
-### Fix:
+## **5. Make does not pick up new targets**
 
 ```bash
 make help
 ```
 
-If the new target appears here, everything is fine.
-If not:
+If the new target appears here, everything is fine. If not:
 
 ```bash
-rm -f .make*
 exec $SHELL
 ```
 
 ---
 
-## **7. File watchers or IDE tools complain about Markdownlint**
+## **6. Updating the pipeline**
 
-If your system auto-formats Markdown but doesn’t support all Markdownlint rules, disable auto-formatting for `.md` in your IDE or configure `.markdownlint.json`.
+All export, translation, and audiobook tools come from the `manuscripta` library. To update:
+
+```bash
+make update
+```
+
+This runs `poetry update` and pulls the latest version of manuscripta and manuscript-tools.
 
 ---

@@ -48,11 +48,9 @@ By default, the script operates on this structure:
 <project-root>/
 ├── manuscript/
 │   └── chapters/
-└── scripts/
-    └── create_chapters.py
 ```
 
-📌 **Script path:** `./scripts/create_chapters.py`  
+📌 **Command:** `poetry run create-chapters`  
 If no `--project-dir` is provided, files are created under:
 
 ```
@@ -64,13 +62,13 @@ If no `--project-dir` is provided, files are created under:
 ⚙️ Installation & Setup
 -----------------------
 
-1. Place `create_chapters.py` in `scripts/`.
+1. Ensure `manuscripta` is installed via `poetry install`.
     
 2. Register the CLI entry in `pyproject.toml`:
     
 
 ```toml
-[tool.poetry.scripts]
+the manuscripta library
 create-chapters = "scripts.create_chapters:main"
 ```
 

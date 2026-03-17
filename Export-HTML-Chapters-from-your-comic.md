@@ -1,12 +1,12 @@
 <html><head></head><body>
 <hr>
 <h1>🧩 <code inline="">full_export_comic.py</code> – Combine HTML Chapters &amp; Export to PDF</h1>
-<p>This script is part of the <code inline="">scripts/</code> directory and is used to <strong>merge multiple HTML comic chapters into a single, styled HTML file</strong> – and optionally convert it to a PDF using Pandoc.</p>
+<p>This script is part of the <code inline="">manuscripta</code> library and is used to <strong>merge multiple HTML comic chapters into a single, styled HTML file</strong> – and optionally convert it to a PDF using Pandoc.</p>
 <p>It was developed for the project <strong>“Die Nasenbohrer-Chroniken”</strong> but can be reused for any HTML-based comic chapter structure.</p>
 <hr>
 <h2>📁 Project Structure (Example)</h2>
 <pre><code>project-root/
-├── scripts/
+# All CLI commands provided by manuscripta
 │   └── full_export_comic.py       ← This script
 ├── manuscript/
 │   └── chapters/
@@ -39,7 +39,7 @@
 <hr>
 <h2>🖥️ CLI Usage</h2>
 <p>Once registered in <code inline="">pyproject.toml</code>:</p>
-<pre><code class="language-toml">[tool.poetry.scripts]
+<pre><code class="language-toml">the manuscripta library
 export-comic = "scripts.full_export_comic:main"
 </code></pre>
 <p>You can run:</p>
@@ -111,7 +111,7 @@ Argument | Description | Default
 
 # 🧩 `full_export_comic.py` – Combine HTML Chapters & Export to PDF
 
-This script is part of the `scripts/` directory and is used to **merge multiple HTML comic chapters into a single, styled HTML file** – and optionally convert it to a PDF using Pandoc.
+This script is part of the `manuscripta` library and is used to **merge multiple HTML comic chapters into a single, styled HTML file** – and optionally convert it to a PDF using Pandoc.
 
 It was developed for the project **“Die Nasenbohrer-Chroniken”** but can be reused for any HTML-based comic chapter structure.
 
@@ -121,7 +121,7 @@ It was developed for the project **“Die Nasenbohrer-Chroniken”** but can be 
 
 ```
 project-root/
-├── scripts/
+# All CLI commands provided by manuscripta
 │   └── full_export_comic.py       ← This script
 ├── manuscript/
 │   └── chapters/
@@ -153,7 +153,7 @@ project-root/
 Once registered in `pyproject.toml`:
 
 ```toml
-[tool.poetry.scripts]
+the manuscripta library
 export-comic = "scripts.full_export_comic:main"
 ```
 
@@ -242,7 +242,7 @@ At a glance
     
 * Coverage: **pytest‑cov**
     
-* Primary target: `scripts/full_export_comic.py`
+* Primary target: the `manuscripta` comic export module
     
 * CI quality gates (recommended):
     
@@ -299,16 +299,16 @@ At a glance
 poetry run pytest -q
 
 # Run with coverage (all scripts)
-poetry run pytest --cov=scripts --cov-report=term-missing
+poetry run pytest --cov=manuscripta --cov-report=term-missing
 
 # Focus on full_export_comic only
-poetry run pytest --cov=scripts/full_export_comic.py --cov-report=term-missing -q
+poetry run pytest --cov=manuscripta --cov-report=term-missing -q
 ```
 
 ### HTML coverage report (nice for local review)
 
 ```bash
-poetry run pytest --cov=scripts --cov-report=html
+poetry run pytest --cov=manuscripta --cov-report=html
 # Open: htmlcov/index.html
 ```
 
@@ -321,7 +321,7 @@ Add to CI (e.g., GitHub Actions):
 
 ```bash
 poetry run pytest \
-  --cov=scripts \
+  --cov=manuscripta \
   --cov-report=term-missing \
   --cov-fail-under=90
 ```
