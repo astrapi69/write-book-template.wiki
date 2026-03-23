@@ -31,7 +31,6 @@ book's section order, and outputs clean MP3 files per chapter.
 
 ## Project Structure
 
-
 ## Supported Input Formats
 
 | Format             | Description                                                                       |
@@ -78,13 +77,28 @@ Install them with:
 
 ## Quick Start
 
-### Edge TTS with German voice (recommended)
+### Minimal (all settings from voice-settings.yaml)
+
+If `config/voice-settings.yaml` has `input`, `output`, `engine`, `language`, and `voice` set:
+
+```bash
+poetry run generate-audiobook
+```
+
+Or via Makefile:
+
+```bash
+make audiobook
+```
+
+No CLI flags needed.
+
+### Edge TTS with German voice
 
 ```bash
 poetry run generate-audiobook \
   --input manuscript \
-  --output audiobook/output/de \
-  --settings config/voice-settings.yaml
+  --output audiobook/output/de
 ```
 
 ### Generate and merge into single audiobook file
@@ -93,18 +107,31 @@ poetry run generate-audiobook \
 poetry run generate-audiobook \
   --input manuscript \
   --output audiobook/output/de \
-  --settings config/voice-settings.yaml \
   --merge
 ```
 
 This generates all chapter MP3s and then merges them into a single file named `{VoiceName}_{ProjectName}.mp3` (e.g.
 `Conrad_eternity-audiobook.mp3`). Requires `ffmpeg` (`sudo apt install ffmpeg`).
 
-With a `config/voice-settings.yaml`:
+### Merge with custom filename
+
+```bash
+poetry run generate-audiobook \
+  --input manuscript \
+  --output audiobook/output/de \
+  --merge --merge-filename mein-hoerbuch.mp3
+```
+
+Or in `voice-settings.yaml`:
 
 ```yaml
+engine: edge
 language: de
 voice: de-DE-ConradNeural
+input: manuscript
+output: output/audiobook/de
+merge: true
+merge_filename: mein-hoerbuch.mp3
 skip:
   - toc
   - toc-print
@@ -150,7 +177,7 @@ Use --skip to exclude chapters by keyword, e.g. --skip toc,cover,imprint
 poetry run generate-audiobook \
   --input my-book.epub \
   --output output/audiobook/de \
-  --settings config/voice-settings.yaml \
+
   --skip toc,cover,imprint
 ```
 
@@ -189,53 +216,90 @@ poetry run generate-audiobook \
 
 ## Command-Line Options
 
-| Option            | Description                                                                |
-|-------------------|----------------------------------------------------------------------------|
-| `--input`         | Input folder with Markdown files OR a single `.epub` file                  |
-| `--output`        | Output folder for `.mp3` files (not needed with `--list-chapters`)         |
-| `--engine`        | TTS engine: `edge` (default), `google`, `pyttsx3`, `elevenlabs`            |
-| `--lang`          | Language code (e.g. `en`, `de`, `es`, `fr`, `el`)                          |
-| `--voice`         | Voice name or ID (depends on engine)                                       |
-| `--rate`          | Speech rate (pyttsx3 only)                                                 |
-| `--settings`      | Path to a `voice-settings.yaml` file with reusable settings                |
-| `--section-order` | Path to a YAML file defining section order for Markdown input              |
-| `--list-chapters` | List all chapters in the EPUB without generating audio, then exit          |
-| `--skip`          | Comma-separated keywords to exclude chapters (EPUB only, case-insensitive) |
-| `--merge`         | Merge all chapter MP3s into a single audiobook file (requires ffmpeg)      |
-| `--title`         | Custom book title for the merged filename. Default: project directory name |
-| `--overwrite`     | Regenerate existing MP3 files. Default: skip existing files                |
+| Option             | Description                                                                     |
+|--------------------|---------------------------------------------------------------------------------|
+| `--input`          | Input folder with Markdown files OR a single `.epub` file. Can be set in config |
+| `--output`         | Output folder for `.mp3` files. Can be set in config                            |
+| `--engine`         | TTS engine: `edge` (default), `google`, `pyttsx3`, `elevenlabs`                 |
+| `--lang`           | Language code (e.g. `en`, `de`, `es`, `fr`, `el`)                               |
+| `--voice`          | Voice name or ID (depends on engine)                                            |
+| `--rate`           | Speech rate (pyttsx3 only)                                                      |
+| `--settings`       | Path to voice-settings.yaml (auto-detected at `config/voice-settings.yaml`)     |
+| `--section-order`  | Path to a YAML file defining section order for Markdown input                   |
+| `--list-chapters`  | List all chapters in the EPUB without generating audio, then exit               |
+| `--skip`           | Comma-separated keywords to exclude chapters (case-insensitive)                 |
+| `--merge`          | Merge all chapter MP3s into a single audiobook file (requires ffmpeg)           |
+| `--merge-filename` | Exact filename for the merged file (overrides auto-generated name)              |
+| `--title`          | Custom book title for the auto-generated merge filename                         |
+| `--overwrite`      | Regenerate existing MP3 files. Default: skip existing files                     |
 
 ## Voice Settings Configuration
 
-Instead of repeating CLI options, provide a reusable `voice-settings.yaml`:
+All CLI options can be defined in `config/voice-settings.yaml`. The file is auto-detected when present, no `--settings`
+flag needed. CLI flags always override config values.
 
 ```yaml
 # TTS configuration for audiobook generation
+# All settings can be overridden via CLI flags (CLI takes priority).
 # Section order is defined centrally in export-settings.yaml (section_order.audiobook)
 
+# TTS engine: edge (recommended), google, pyttsx3, elevenlabs
+engine: edge
+
+# Language code for TTS engine
 language: de
+
+# Voice identifier
 voice: de-DE-ConradNeural
+
+# Sections to skip during TTS processing
 skip:
   - toc
   - toc-print
-  - cover
+  - bibliography
   - imprint
-  - impressum
+
+# Input: directory with *.md files OR path to a single .epub file
+# input: manuscript
+
+# Output: directory for generated .mp3 files
+# output: output/audiobook/de
+
+# Overwrite existing MP3 files (default: false, skips existing)
+# overwrite: false
+
+# Merge all chapter MP3s into a single audiobook file (requires ffmpeg)
+# merge: false
+
+# Exact filename for the merged audiobook (overrides auto-generated name)
+# merge_filename: my-book.mp3
+
+# Custom book title for the auto-generated merge filename
+# Only used when merge_filename is not set
+# title: My Book Title
+
+# Speech rate (pyttsx3 only)
+# rate: 200
 ```
 
-| Field      | Description                                                        |
-|------------|--------------------------------------------------------------------|
-| `language` | ISO language code (e.g. `de`, `en`, `es`)                          |
-| `voice`    | Edge TTS voice name (e.g. `de-DE-ConradNeural`)                    |
-| `skip`     | List of keywords to exclude chapters (case-insensitive)            |
+| Field            | CLI Flag           | Default | Description                                  |
+|------------------|--------------------|---------|----------------------------------------------|
+| `engine`         | `--engine`         | `edge`  | TTS engine to use                            |
+| `language`       | `--lang`           | `en`    | ISO language code                            |
+| `voice`          | `--voice`          | -       | Voice name or ID                             |
+| `rate`           | `--rate`           | `200`   | Speech rate (pyttsx3 only)                   |
+| `skip`           | `--skip`           | -       | Keywords to exclude chapters                 |
+| `input`          | `--input`          | -       | Input directory or EPUB file                 |
+| `output`         | `--output`         | -       | Output directory for MP3 files               |
+| `overwrite`      | `--overwrite`      | `false` | Regenerate existing files                    |
+| `merge`          | `--merge`          | `false` | Merge chapters into single file              |
+| `merge_filename` | `--merge-filename` | -       | Exact name for merged file                   |
+| `title`          | `--title`          | -       | Book title for auto-generated merge filename |
 
-Section order for audiobook is defined in `config/export-settings.yaml` under `section_order.audiobook`, not in voice-settings.
+Priority: CLI > voice-settings.yaml > defaults.
 
-You can still override any field via CLI:
-
-```bash
---voice "de-DE-KatjaNeural" --lang de
-```
+Section order for audiobook is defined in `config/export-settings.yaml` under `section_order.audiobook`, not in
+voice-settings.
 
 ## Section Order
 
@@ -284,7 +348,7 @@ Use `--merge` to combine all chapter MP3s into a single audiobook file:
 poetry run generate-audiobook \
   --input manuscript \
   --output audiobook/output/de \
-  --settings config/voice-settings.yaml \
+
   --merge
 ```
 
@@ -294,7 +358,8 @@ the directory name contains `-ebook`, it is replaced with `-audiobook`.
 
 Examples: `Conrad_eternity-audiobook.mp3`, `Katja_mein-buch.mp3`
 
-You can override the title with `--title` or via `"title"` in `voice-settings.yaml`.
+You can override the title with `--title` or via `title` in `voice-settings.yaml`.
+For full control over the filename, use `--merge-filename` or `merge_filename` in the config.
 
 Merging requires `ffmpeg`:
 
@@ -475,7 +540,7 @@ ffmpeg -i input.mp3 -af loudnorm=I=-16:TP=-1.5:LRA=11 -ar 44100 -b:a 192k output
 | No audio generated        | Check internet connection (Edge TTS requires online)                |
 | "No audio was received"   | Verify voice name is correct (`edge-tts --list-voices \| grep de-`) |
 | Script hangs on long text | Already handled by auto-chunking, check internet                    |
-| Wrong chapter order       | Configure `section_order` in `voice-settings.yaml`                  |
+| Wrong chapter order       | Configure `section_order.audiobook` in `export-settings.yaml`       |
 | Unwanted chapters in EPUB | Use `--list-chapters` to preview, then `--skip`                     |
 | EPUB chapters missing     | Some EPUBs have non-standard structure, check output                |
 | Merge fails               | Install ffmpeg: `sudo apt install ffmpeg`                           |
