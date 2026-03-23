@@ -14,10 +14,10 @@ book's section order, and outputs clean MP3 files per chapter.
 - Converts Markdown chapters and EPUB files to `.mp3`
 - Cleans Markdown and HTML (removes images, formatting, code, links, `<figure>` tags)
 - Supports multiple TTS engines: `edge` (recommended), `google`, `pyttsx3`, `elevenlabs`
-- Configurable section order (consistent with `full_export_book.py`)
+- Configurable section order (defined in `config/export-settings.yaml`)
 - CLI-ready via Poetry (`generate-audiobook`)
 - Language, voice, and speech rate configurable
-- Optional `voice-settings.json` for reusable configuration
+- Optional `voice-settings.yaml` for reusable configuration
 - Output per chapter, numbered in book order, ready for publishing
 - Preview EPUB chapters before export (`--list-chapters`)
 - Skip unwanted chapters by keyword (`--skip toc,cover,imprint`)
@@ -84,7 +84,7 @@ Install them with:
 poetry run generate-audiobook \
   --input manuscript \
   --output audiobook/output/de \
-  --settings config/voice-settings.json
+  --settings config/voice-settings.yaml
 ```
 
 ### Generate and merge into single audiobook file
@@ -93,29 +93,23 @@ poetry run generate-audiobook \
 poetry run generate-audiobook \
   --input manuscript \
   --output audiobook/output/de \
-  --settings config/voice-settings.json \
+  --settings config/voice-settings.yaml \
   --merge
 ```
 
 This generates all chapter MP3s and then merges them into a single file named `{VoiceName}_{ProjectName}.mp3` (e.g.
 `Conrad_eternity-audiobook.mp3`). Requires `ffmpeg` (`sudo apt install ffmpeg`).
 
-With a `config/voice-settings.json`:
+With a `config/voice-settings.yaml`:
 
-```json
-{
-  "language": "de",
-  "voice": "de-DE-ConradNeural",
-  "section_order": [
-    "front-matter/foreword.md",
-    "front-matter/preface.md",
-    "chapters",
-    "back-matter/epilogue.md",
-    "back-matter/glossary.md",
-    "back-matter/acknowledgments.md",
-    "back-matter/about-the-author.md"
-  ]
-}
+```yaml
+language: de
+voice: de-DE-ConradNeural
+skip:
+  - toc
+  - toc-print
+  - bibliography
+  - imprint
 ```
 
 ### From EPUB
@@ -156,7 +150,7 @@ Use --skip to exclude chapters by keyword, e.g. --skip toc,cover,imprint
 poetry run generate-audiobook \
   --input my-book.epub \
   --output output/audiobook/de \
-  --settings config/voice-settings.json \
+  --settings config/voice-settings.yaml \
   --skip toc,cover,imprint
 ```
 
@@ -203,8 +197,8 @@ poetry run generate-audiobook \
 | `--lang`          | Language code (e.g. `en`, `de`, `es`, `fr`, `el`)                          |
 | `--voice`         | Voice name or ID (depends on engine)                                       |
 | `--rate`          | Speech rate (pyttsx3 only)                                                 |
-| `--settings`      | Path to a `voice-settings.json` file with reusable settings                |
-| `--section-order` | Path to a JSON file defining section order for Markdown input              |
+| `--settings`      | Path to a `voice-settings.yaml` file with reusable settings                |
+| `--section-order` | Path to a YAML file defining section order for Markdown input              |
 | `--list-chapters` | List all chapters in the EPUB without generating audio, then exit          |
 | `--skip`          | Comma-separated keywords to exclude chapters (EPUB only, case-insensitive) |
 | `--merge`         | Merge all chapter MP3s into a single audiobook file (requires ffmpeg)      |
@@ -213,38 +207,29 @@ poetry run generate-audiobook \
 
 ## Voice Settings Configuration
 
-Instead of repeating CLI options, provide a reusable `voice-settings.json`:
+Instead of repeating CLI options, provide a reusable `voice-settings.yaml`:
 
-```json
-{
-  "language": "de",
-  "voice": "de-DE-ConradNeural",
-  "skip": [
-    "toc",
-    "cover",
-    "imprint",
-    "impressum"
-  ],
-  "title": "Ewigkeit",
-  "section_order": [
-    "front-matter/foreword.md",
-    "front-matter/preface.md",
-    "chapters",
-    "back-matter/epilogue.md",
-    "back-matter/glossary.md",
-    "back-matter/acknowledgments.md",
-    "back-matter/about-the-author.md"
-  ]
-}
+```yaml
+# TTS configuration for audiobook generation
+# Section order is defined centrally in export-settings.yaml (section_order.audiobook)
+
+language: de
+voice: de-DE-ConradNeural
+skip:
+  - toc
+  - toc-print
+  - cover
+  - imprint
+  - impressum
 ```
 
-| Field           | Description                                                   |
-|-----------------|---------------------------------------------------------------|
-| `language`      | ISO language code (e.g. `de`, `en`, `es`)                     |
-| `voice`         | Edge TTS voice name (e.g. `de-DE-ConradNeural`)               |
-| `skip`          | List of keywords to exclude EPUB chapters (case-insensitive)  |
-| `title`         | Custom book title for merged audiobook filename (optional)    |
-| `section_order` | Ordered list of Markdown paths/directories for audio sequence |
+| Field      | Description                                                        |
+|------------|--------------------------------------------------------------------|
+| `language` | ISO language code (e.g. `de`, `en`, `es`)                          |
+| `voice`    | Edge TTS voice name (e.g. `de-DE-ConradNeural`)                    |
+| `skip`     | List of keywords to exclude chapters (case-insensitive)            |
+
+Section order for audiobook is defined in `config/export-settings.yaml` under `section_order.audiobook`, not in voice-settings.
 
 You can still override any field via CLI:
 
@@ -255,7 +240,7 @@ You can still override any field via CLI:
 ## Section Order
 
 When using Markdown input, the script respects a configurable section order to produce audio files in correct book
-sequence. This is consistent with `full_export_book.py`.
+sequence. This is defined in `config/export-settings.yaml` under `section_order.audiobook`.
 
 The default order is:
 
@@ -299,7 +284,7 @@ Use `--merge` to combine all chapter MP3s into a single audiobook file:
 poetry run generate-audiobook \
   --input manuscript \
   --output audiobook/output/de \
-  --settings config/voice-settings.json \
+  --settings config/voice-settings.yaml \
   --merge
 ```
 
@@ -309,7 +294,7 @@ the directory name contains `-ebook`, it is replaced with `-audiobook`.
 
 Examples: `Conrad_eternity-audiobook.mp3`, `Katja_mein-buch.mp3`
 
-You can override the title with `--title` or via `"title"` in `voice-settings.json`.
+You can override the title with `--title` or via `"title"` in `voice-settings.yaml`.
 
 Merging requires `ffmpeg`:
 
@@ -344,7 +329,7 @@ The script shows detailed progress during generation:
   Engine:   edge
   Language: de
   Voice:    de-DE-ConradNeural
-  Settings: config/voice-settings.json
+  Settings: config/voice-settings.yaml
   Merge to: Conrad_eternity-audiobook.mp3
 ============================================================
 
@@ -490,7 +475,7 @@ ffmpeg -i input.mp3 -af loudnorm=I=-16:TP=-1.5:LRA=11 -ar 44100 -b:a 192k output
 | No audio generated        | Check internet connection (Edge TTS requires online)                |
 | "No audio was received"   | Verify voice name is correct (`edge-tts --list-voices \| grep de-`) |
 | Script hangs on long text | Already handled by auto-chunking, check internet                    |
-| Wrong chapter order       | Configure `section_order` in `voice-settings.json`                  |
+| Wrong chapter order       | Configure `section_order` in `voice-settings.yaml`                  |
 | Unwanted chapters in EPUB | Use `--list-chapters` to preview, then `--skip`                     |
 | EPUB chapters missing     | Some EPUBs have non-standard structure, check output                |
 | Merge fails               | Install ffmpeg: `sudo apt install ffmpeg`                           |

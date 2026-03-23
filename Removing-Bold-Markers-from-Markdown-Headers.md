@@ -187,7 +187,7 @@ poetry run pytest -q
 
 ### 🧰 Integrating into Your Build Pipeline
 
-Add the following step before your export or build command (e.g. in `Makefile`, `full_export_book.py`, or CI workflow):
+Add the following step before your export or build command (e.g. in `Makefile` or CI workflow):
 
 ```bash
 poetry run unbold-md-headers -r --no-backup

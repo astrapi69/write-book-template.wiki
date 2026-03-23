@@ -31,6 +31,7 @@ book-project/
 │   ├── metadata.yaml
 │   ├── export-settings.yaml
 │   ├── voice-settings.yaml
+│   ├── init-settings.yaml
 │── output/
 │── pyproject.toml
 │── Makefile
@@ -56,6 +57,7 @@ book-project/
     * `metadata.yaml` - Book metadata (title, author, language)
     * `export-settings.yaml` - Section order per book type, format settings
     * `voice-settings.yaml` - TTS voice and language for audiobook generation
+    * `init-settings.yaml` - Customizable project structure for init-bp (directories, files, excludes)
 
 4. **`output/`**
     All exported formats (PDF, EPUB, DOCX, HTML, Markdown) are saved here.

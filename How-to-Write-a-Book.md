@@ -99,12 +99,12 @@ isbn: "123-4567890123"
 
 Use the preferred script:
 
-- Recommended (robust and flexible): [`full_export_book.py`](#documentation-for-full-export-bookpy)
+- Recommended: use the export commands provided by manuscripta
 
 Run the script:
 
 ```bash
-python full_export_book.py
+poetry run full-export
 ```
 
 Outputs will be in the `output/` directory:
@@ -138,7 +138,7 @@ Enhance your book readability by adding:
 
 ---
 
-For detailed usage of the export script, see the [documentation for `full_export_book.py`](https://github.com/astrapi69/write-book-template/wiki/Automatically-Export-Book).
+For detailed usage of the export script, see the [export documentation](https://github.com/astrapi69/write-book-template/wiki/Automatically-Export-Book).
 
 ---
 

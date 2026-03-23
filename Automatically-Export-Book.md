@@ -2,7 +2,7 @@
 
 ## 📚 Overview
 
-The `full_export_book.py` script automates the export of a book into multiple formats (**Markdown, PDF, EPUB, DOCX**) using **Pandoc**.
+The export pipeline automates the export of a book into multiple formats (**Markdown, PDF, EPUB, DOCX**) using **Pandoc**.
 
 ### ✨ Features
 
@@ -398,23 +398,20 @@ book-project/
 │   ├── figures/
 │   │   ├── diagrams/
 │   │   ├── infographics/
-│── config/ # Project configuration (metadata, styling, and optional Pandoc settings)
-│   ├── metadata.yaml   # Title, author, ISBN, etc. (used for all formats: PDF, EPUB, MOBI)
-│   ├── styles.css      # Custom styles for PDF/eBook
-│   ├── template.tex    # LaTeX template (if needed)
+│── config/ # Project configuration (metadata, styling, and settings)
+│   ├── metadata.yaml          # Title, author, ISBN, etc.
+│   ├── export-settings.yaml   # Section order per book type, format settings
+│   ├── voice-settings.yaml    # TTS voice and language for audiobook
+│   ├── init-settings.yaml     # Customizable project structure for init-bp
+│   ├── styles.css             # Custom styles for PDF/eBook
 │── output/             # Compiled book formats
 │   ├── book.pdf
 │   ├── book.epub
-│   ├── book.mobi
 │   ├── book.docx
 │── pyproject.toml    # Dependencies: manuscripta, manuscript-tools
-│   ├── full_export_book.py            # Exports book to all publishing formats with backup
-│── create-project-documentation.md           # Documentation for generate the project structure
-│── full-export-documentation.md              # Documentation the export
-│── how-to-write.md                           # Documentation how to use the project structure and save the files
-│── LICENSE                                   # If open-source
-│── pyproject.toml                            # Configuration file for poetry
-│── README.md                                 # Project description
+│── Makefile
+│── LICENSE
+│── README.md
 ```
 
 ---

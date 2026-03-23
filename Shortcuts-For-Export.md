@@ -49,7 +49,7 @@ poetry run export-pdf
 ---------------------------
 
 All shortcuts now support **argument passthrough**.  
-You can add any valid option from `full_export_book.py` or `print_version_build.py`.
+You can add any valid option from the export commands.
 
 Examples:
 
@@ -90,7 +90,7 @@ poetry run export-epub2 --output-file=last-spark-de
 | **`export-docx-safe`**           | `export_docx_safe`                    | —             | DOCX export in **Safe Mode**      |
 | **`export-markdown-safe`**       | `export_markdown_safe`                | —             | Markdown export in **Safe Mode**  |
 
-📦 All shortcuts are backed by `full_export_book.py` and `print_version_build.py`.
+📦 All shortcuts are provided by the `manuscripta` library.
 
 * * *
 
