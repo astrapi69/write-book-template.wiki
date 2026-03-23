@@ -31,7 +31,7 @@ book's section order, and outputs clean MP3 files per chapter.
 
 ## Project Structure
 
-```text
+
 ## Supported Input Formats
 
 | Format             | Description                                                                       |
