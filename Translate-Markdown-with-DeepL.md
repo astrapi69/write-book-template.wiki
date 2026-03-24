@@ -1,7 +1,8 @@
 📘 Translate Markdown with DeepL – `translate_book_deepl.py`
 ============================================================
 
-This script translates Markdown (`.md`) files using the DeepL Free API, **overwrites the original files**, and maintains a `.skiplist` to prevent duplicate work.
+This script translates Markdown (`.md`) files using the DeepL Free API, **overwrites the original files**, and maintains
+a `.skiplist` to prevent duplicate work.
 
 * * *
 
@@ -9,19 +10,18 @@ This script translates Markdown (`.md`) files using the DeepL Free API, **overwr
 -----------
 
 * ✅ Translate single Markdown files or entire directories
-    
+
 * ✅ Overwrites original `.md` files
-    
+
 * ✅ Automatically skips and logs empty files
-    
+
 * ✅ `.skiplist` tracks already translated files
-    
+
 * ✅ Supports dry-run mode (no writing)
-    
+
 * ✅ Logs skipped files with reason to `logs/skipped.log`
-    
+
 * ✅ Reads DeepL API key from `.env` file
-    
 
 * * *
 
@@ -29,21 +29,18 @@ This script translates Markdown (`.md`) files using the DeepL Free API, **overwr
 --------
 
 1. **Install dependencies (via Poetry):**
-    
 
 ```bash
 poetry install
 ```
 
 2. **Set your DeepL API key in `.env`:**
-    
 
 ```
 DEEPL_AUTH_KEY=your_deepl_api_key_here
 ```
 
 3. **Make sure this line is in `.gitignore`:**
-    
 
 ```gitignore
 .skiplist
@@ -112,13 +109,13 @@ poetry run translate-book-deepl \
 ⚙️ Options
 ----------
 
-| Argument | Description | Example |
-| --- | --- | --- |
-| `--file` | Translate a specific Markdown file | `--file path/to/file.md` |
-| `--base-dir` | Translate all `.md` files recursively in folder | `--base-dir manuscript/` |
-| `--target-lang` | Language code to translate into (required) | `--target-lang DE` |
-| `--source-lang` | Language code to translate from (default: EN) | `--source-lang DE` |
-| `--dry-run` | Skip writing and `.skiplist` update | `--dry-run` |
+| Argument        | Description                                     | Example                  |
+|-----------------|-------------------------------------------------|--------------------------|
+| `--file`        | Translate a specific Markdown file              | `--file path/to/file.md` |
+| `--base-dir`    | Translate all `.md` files recursively in folder | `--base-dir manuscript/` |
+| `--target-lang` | Language code to translate into (required)      | `--target-lang DE`       |
+| `--source-lang` | Language code to translate from (default: EN)   | `--source-lang DE`       |
+| `--dry-run`     | Skip writing and `.skiplist` update             | `--dry-run`              |
 
 * * *
 
@@ -128,14 +125,12 @@ poetry run translate-book-deepl \
 ### `.skiplist`
 
 * Tracks files already processed
-    
+
 * Used to skip files in future runs
-    
 
 ### `logs/skipped.log`
 
 * Contains lines like:
-    
 
 ```
 skiplist: manuscript/chapters/01-intro.md
@@ -149,11 +144,10 @@ not_found: manuscript/chapters/ghost.md
 -----------------
 
 * 🛡 **Protect your `.env`** — never commit it to Git
-    
+
 * ✍ **Commit translations** after verification
-    
+
 * 🧪 Use `--dry-run` before bulk operations
-    
 
 * * *
 
@@ -182,9 +176,8 @@ If DeepL isn’t enough or you want fallback options, here are more tools:
 ### 1. **LibreTranslate**
 
 * 🔓 Open-source, REST API
-    
+
 * Public instance: `https://libretranslate.com`
-    
 
 ```bash
 curl -X POST https://libretranslate.com/translate \
@@ -200,9 +193,8 @@ curl -X POST https://libretranslate.com/translate \
 ### 2. **Argos Translate**
 
 * 🔒 100% offline/local translation
-    
+
 * Use in Python, no API key required
-    
 
 ```bash
 pip install argostranslate
@@ -211,17 +203,18 @@ pip install argostranslate
 ### 3. **MarianMT / OpenNMT (HuggingFace)**
 
 * 🧪 Best for custom/local AI setups
-    
+
 * Requires Python and GPU for best performance
-    
+
 * Self-hosted or offline use
-    
 
 * * *
 
 🏁 Conclusion
 -------------
 
-If you want to avoid the complexity and costs of Google Translate, the **DeepL Free API** is a fantastic choice—with generous limits, great quality, and ease of use. Combine it with **LibreTranslate** for fallback or **Argos Translate** for local, offline use.
+If you want to avoid the complexity and costs of Google Translate, the **DeepL Free API** is a fantastic choice—with
+generous limits, great quality, and ease of use. Combine it with **LibreTranslate** for fallback or **Argos Translate**
+for local, offline use.
 
 > ✨ Ready to build? Start with DeepL, and scale up with open-source alternatives when needed.

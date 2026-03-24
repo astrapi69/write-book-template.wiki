@@ -1,9 +1,12 @@
 # Welcome to the *write-book-template* Wiki
 
-The **write-book-template** is a complete, automation-ready starter kit for **writing, translating, and publishing books** across multiple formats.
-It unifies your entire author workflow, from project setup to final export for platforms like **Amazon KDP**, **Apple Books**, or **self-hosted releases**.
+The **write-book-template** is a complete, automation-ready starter kit for **writing, translating, and publishing books
+** across multiple formats.
+It unifies your entire author workflow, from project setup to final export for platforms like **Amazon KDP**, **Apple
+Books**, or **self-hosted releases**.
 
-All automation is provided by the [manuscripta](https://github.com/astrapi69/manuscripta) library, which is installed automatically as a dependency.
+All automation is provided by the [manuscripta](https://github.com/astrapi69/manuscripta) library, which is installed
+automatically as a dependency.
 
 ---
 
@@ -12,7 +15,8 @@ All automation is provided by the [manuscripta](https://github.com/astrapi69/man
 Get started by creating your base project structure and development environment.
 
 * **[Project Initialization](Project-Initialization)** - Create a ready-to-use book project with the recommended layout.
-* **[Generate Project Structure](Generate-Project-Structure)** - Scaffold all folders, templates, and configs automatically.
+* **[Generate Project Structure](Generate-Project-Structure)** - Scaffold all folders, templates, and configs
+  automatically.
 * **[How to Write a Book](How-to-Write-a-Book)** - Learn the conventions for chapters, metadata, and project flow.
 * **[Developer Workflow & Makefile](Makefile-Overview)** - Standardized commands for building and exporting.
 
@@ -27,7 +31,8 @@ Write, organize, and enrich your book content with automated tools.
 * **[Convert Markdown Images](Convert-Markdown-Images)** - Clean up or reformat embedded images.
 * **[Bulk Change File Extensions](Bulk-Change-File-Extensions)** - Rename or re-structure files in batches.
 * **[Restructure Chapters](Restructure-Chapters)** - Reorder, rename, or unify chapters automatically.
-* **[Remove Bold from Markdown Headers](Removing-Bold-Markers-from-Markdown-Headers)** - Clean Markdown headers by removing unwanted `**bold**` markers from titles.
+* **[Remove Bold from Markdown Headers](Removing-Bold-Markers-from-Markdown-Headers)** - Clean Markdown headers by
+  removing unwanted `**bold**` markers from titles.
 
 ---
 
@@ -47,10 +52,12 @@ Translate your entire manuscript with automated or local AI tools.
 Turn your manuscript into publish-ready formats.
 
 * **[Automatic Book Export](Automatically-Export-Book)** - Build all formats (PDF, EPUB, DOCX) at once.
-* **[Export HTML Chapters (Comics)](Export-HTML-Chapters-from-your-comic)** - Special export flow for illustrated projects.
+* **[Export HTML Chapters (Comics)](Export-HTML-Chapters-from-your-comic)** - Special export flow for illustrated
+  projects.
 * **[Export to EPUB 2](Export-to-EPUB-2)** - Generate EPUB files for all major e-readers.
 * **[Pandoc Batch Processor](Pandoc-Batch-Processor)** - Multi-target Markdown conversion via Pandoc.
-* **[Export HTML Books to PDF (KDP Ready)](Exporting-HTML-Books-to-PDF-with-Puppeteer-%28KDP-Ready%29)** - Print-ready PDFs optimized for KDP.
+* **[Export HTML Books to PDF (KDP Ready)](Exporting-HTML-Books-to-PDF-with-Puppeteer-%28KDP-Ready%29)** - Print-ready
+  PDFs optimized for KDP.
 * **[Shortcuts for Export](Shortcuts-For-Export)** - Streamlined commands for batch exports.
 
 ---
@@ -69,10 +76,13 @@ Add advanced features to your publishing pipeline.
 
 This template uses two external libraries:
 
-* **[manuscripta](https://github.com/astrapi69/manuscripta)** - Provides all CLI commands for export, translation, audiobook generation, and project management.
-* **[manuscript-tools](https://pypi.org/project/manuscript-tools/)** - Provides manuscript validation, sanitization, and metrics.
+* **[manuscripta](https://github.com/astrapi69/manuscripta)** - Provides all CLI commands for export, translation,
+  audiobook generation, and project management.
+* **[manuscript-tools](https://pypi.org/project/manuscript-tools/)** - Provides manuscript validation, sanitization, and
+  metrics.
 
-The template itself contains only your manuscript content, configuration, and assets. No Python scripts are stored locally. Updates to the pipeline arrive via `poetry update`.
+The template itself contains only your manuscript content, configuration, and assets. No Python scripts are stored
+locally. Updates to the pipeline arrive via `poetry update`.
 
 ---
 

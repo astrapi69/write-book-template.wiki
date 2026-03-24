@@ -40,12 +40,12 @@ poetry run init-bp --clean
 
 ## Overview
 
-| Makefile Target | Poetry Command | Description |
-| --------------- | -------------- | ----------- |
-| `make setup` | `poetry lock && poetry install && poetry run init-bp` | Full setup with dependency installation |
-| `make init-bp` | `poetry run init-bp` | Initialize book project structure |
-| `make init-project` | `poetry run init-bp` | Alias for init-bp |
-| `make lock-install` | `poetry lock && poetry install` | Lock and install dependencies |
+| Makefile Target     | Poetry Command                                        | Description                             |
+|---------------------|-------------------------------------------------------|-----------------------------------------|
+| `make setup`        | `poetry lock && poetry install && poetry run init-bp` | Full setup with dependency installation |
+| `make init-bp`      | `poetry run init-bp`                                  | Initialize book project structure       |
+| `make init-project` | `poetry run init-bp`                                  | Alias for init-bp                       |
+| `make lock-install` | `poetry lock && poetry install`                       | Lock and install dependencies           |
 
 ---
 
@@ -64,7 +64,9 @@ The initializer is idempotent and safe to re-run.
 
 ## Customization
 
-Edit `config/init-settings.yaml` to control which directories and files are created. See the [Project Initialization](Project-Initialization) page for full documentation on `include_directories`, `include_files`, `exclude`, and the `--clean` flag.
+Edit `config/init-settings.yaml` to control which directories and files are created. See
+the [Project Initialization](Project-Initialization) page for full documentation on `include_directories`,
+`include_files`, `exclude`, and the `--clean` flag.
 
 ---
 

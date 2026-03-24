@@ -1,14 +1,14 @@
 ⚡ Book Export Shortcuts (`shortcuts_export.py`)
 ===============================================
 
-This project offers a suite of **ready-to-use export commands** to generate your book in multiple formats — EPUB, PDF, DOCX, and Markdown.
+This project offers a suite of **ready-to-use export commands** to generate your book in multiple formats — EPUB, PDF,
+DOCX, and Markdown.
 
 All export shortcuts are defined in:
 
 * ✅ `export shortcuts CLI` (dispatcher + logic)
-    
+
 * 🧩 Provided by the `manuscripta` library
-    
 
 They can be run via **Poetry CLI**, the **dispatcher**, or directly with **Python**.
 
@@ -71,7 +71,7 @@ poetry run export-epub2 --output-file=last-spark-de
 ## 📋 Export Shortcut Overview
 
 | Poetry Shortcut                  | Dispatcher Name                       | Aliases       | Description                       |
-| -------------------------------- | ------------------------------------- | ------------- | --------------------------------- |
+|----------------------------------|---------------------------------------|---------------|-----------------------------------|
 | `export-epub`                    | `export_epub`                         | `export-e`    | Export book as EPUB               |
 | `export-epub2`                   | `export_epub2`                        | `export-e2`   | Export book as EPUB 2             |
 | `export-epub-with-cover`         | `export_epub_with_cover`              | `export-ewc`  | EPUB with cover                   |
@@ -92,6 +92,9 @@ poetry run export-epub2 --output-file=last-spark-de
 
 📦 All shortcuts are provided by the `manuscripta` library.
 
+> **Tip:** Instead of passing `--output-file`, `--lang`, etc. every time, set defaults in `config/export-settings.yaml`
+> under `export_defaults`. See the [Automatic Book Export](Automatically-Export-Book) page.
+
 * * *
 
 ## 🛡️ Safe Mode Exports
@@ -103,15 +106,15 @@ Safe Mode (`*-safe` shortcuts) produces **quick, draft-only builds**:
 * ✅ Skips Step 4 (no restore needed, repo stays untouched)
 * ✅ Forces protective flags:
 
-  * `--skip-images` → don’t process inline images
-  * `--keep-relative-paths` → don’t rewrite local asset paths
+    * `--skip-images` → don’t process inline images
+    * `--keep-relative-paths` → don’t rewrite local asset paths
 
 ⚠️ **Safe Mode trade-offs:**
 
 * Faster, safer (no repo modifications, great for CI/drafts)
 * Output may be incomplete (missing images, less polish)
 * Not suitable for final publishing
-        
+
 ### Safe Mode Examples
 
 ```bash
@@ -132,15 +135,14 @@ poetry run export-pvh-safe --output-file=hc-draft
 ------------------
 
 * ✍️ **Naming convention:**
-    
+
     * Poetry scripts = **kebab-case** (e.g. `export-pdf`)
-        
+
     * Dispatcher names = **snake_case** (e.g. `export_pdf`)
-        
+
 * 🔄 **Print version exports:**  
-    These may reset or modify files.  
-    👉 Commit or stash your changes before running `export-print-version-*`.
-    
+  These may reset or modify files.  
+  👉 Commit or stash your changes before running `export-print-version-*`.
 
 * * *
 

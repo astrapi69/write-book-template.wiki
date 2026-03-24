@@ -1,7 +1,8 @@
 🌐 Translation CLI Commands
 ---------------------------
 
-This project provides a flexible set of translation shortcuts and a universal CLI command to translate Markdown manuscripts using the DeepL API.
+This project provides a flexible set of translation shortcuts and a universal CLI command to translate Markdown
+manuscripts using the DeepL API.
 
 * * *
 
@@ -48,12 +49,12 @@ poetry run translate --from EN --to FR
 #### ✅ Supported Language Codes
 
 | Code | Language |
-| --- | --- |
-| EN | English |
-| DE | German |
-| ES | Spanish |
-| FR | French |
-| IT | Italian |
+|------|----------|
+| EN   | English  |
+| DE   | German   |
+| ES   | Spanish  |
+| FR   | French   |
+| IT   | Italian  |
 
 > ℹ️ Add more language codes in `translate shortcuts CLI` under the `SUPPORTED_LANGS` dictionary.
 
@@ -62,11 +63,10 @@ poetry run translate --from EN --to FR
 ### ⚠️ Validation & Safety
 
 * ✅ Only supported language codes are accepted
-    
+
 * ✅ Will abort with a clear error if source and target are the same
-    
+
 * ✅ Directory defaults to `manuscript` but can be overridden
-    
 
 * * *
 

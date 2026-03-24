@@ -1,7 +1,10 @@
 # Overview
 
-This repository includes a **Makefile** that standardizes exporting, translation, manuscript checking, and project initialization.
-All commands run inside the Poetry-managed virtual environment and use CLI tools provided by the [manuscripta](https://github.com/astrapi69/manuscripta) and [manuscript-tools](https://pypi.org/project/manuscript-tools/) libraries.
+This repository includes a **Makefile** that standardizes exporting, translation, manuscript checking, and project
+initialization.
+All commands run inside the Poetry-managed virtual environment and use CLI tools provided by
+the [manuscripta](https://github.com/astrapi69/manuscripta)
+and [manuscript-tools](https://pypi.org/project/manuscript-tools/) libraries.
 
 Show all available targets:
 
@@ -33,11 +36,11 @@ make lock-install
 
 Other setup commands:
 
-| Command            | Description                              |
-| ------------------ | ---------------------------------------- |
-| `make install`     | Install project dependencies             |
-| `make lock-install`| Lock and install project dependencies    |
-| `make update`      | Update all dependencies (incl. manuscripta) |
+| Command             | Description                                 |
+|---------------------|---------------------------------------------|
+| `make install`      | Install project dependencies                |
+| `make lock-install` | Lock and install project dependencies       |
+| `make update`       | Update all dependencies (incl. manuscripta) |
 
 ---
 
@@ -45,11 +48,11 @@ Other setup commands:
 
 ## All Formats
 
-| Command              | Description                               |
-| -------------------- | ----------------------------------------- |
-| `make export`        | Export all formats **with default cover**  |
+| Command              | Description                                       |
+|----------------------|---------------------------------------------------|
+| `make export`        | Export all formats **with default cover**         |
 | `make export-all`    | Export all formats **with default cover** (alias) |
-| `make export-all-nc` | Export all formats **without cover**       |
+| `make export-all-nc` | Export all formats **without cover**              |
 
 Formats included: PDF, EPUB, DOCX, Markdown, HTML.
 
@@ -58,7 +61,7 @@ Formats included: PDF, EPUB, DOCX, Markdown, HTML.
 ## Single Format Exports
 
 | Command         | Description     |
-| --------------- | --------------- |
+|-----------------|-----------------|
 | `make ebook`    | Export EPUB     |
 | `make pdf`      | Export PDF      |
 | `make docx`     | Export DOCX     |
@@ -71,16 +74,19 @@ Arguments can be passed:
 make ebook ARGS="--output-file=mybook --lang=en"
 ```
 
+Alternatively, set defaults in `config/export-settings.yaml` under `export_defaults` to avoid repeating flags. See
+the [Automatic Book Export](Automatically-Export-Book) page for details.
+
 ---
 
 ## Print Versions
 
-| Command              | Description                                      |
-| -------------------- | ------------------------------------------------ |
-| `make paperback`     | Export paperback version                          |
-| `make paperback-copy`| Export paperback and copy EPUB to ~/Downloads     |
-| `make hardcover`     | Export hardcover version                          |
-| `make hardcover-copy`| Export hardcover and copy EPUB to ~/Downloads     |
+| Command               | Description                                   |
+|-----------------------|-----------------------------------------------|
+| `make paperback`      | Export paperback version                      |
+| `make paperback-copy` | Export paperback and copy EPUB to ~/Downloads |
+| `make hardcover`      | Export hardcover version                      |
+| `make hardcover-copy` | Export hardcover and copy EPUB to ~/Downloads |
 
 ---
 
@@ -109,12 +115,12 @@ make audiobook ARGS="--engine edge --voice en-US-JennyNeural"
 
 # Translation
 
-| Command              | Description                            |
-| -------------------- | -------------------------------------- |
-| `make translate-de-en` | German -> English (DeepL)            |
-| `make translate-en-de` | English -> German (DeepL)            |
-| `make translate-en-es` | English -> Spanish (DeepL)           |
-| `make translate-de-es` | German -> Spanish (DeepL)            |
+| Command                | Description                |
+|------------------------|----------------------------|
+| `make translate-de-en` | German -> English (DeepL)  |
+| `make translate-en-de` | English -> German (DeepL)  |
+| `make translate-en-es` | English -> Spanish (DeepL) |
+| `make translate-de-es` | German -> Spanish (DeepL)  |
 
 ---
 
@@ -123,7 +129,7 @@ make audiobook ARGS="--engine edge --voice en-US-JennyNeural"
 Provided by the [manuscript-tools](https://pypi.org/project/manuscript-tools/) library.
 
 | Command                | Description                                    |
-| ---------------------- | ---------------------------------------------- |
+|------------------------|------------------------------------------------|
 | `make ms-check`        | Core style checks                              |
 | `make ms-check-strict` | All checks (filler, passive, sentence length)  |
 | `make ms-sanitize`     | Sanitize with backup                           |
@@ -141,7 +147,7 @@ Provided by the [manuscript-tools](https://pypi.org/project/manuscript-tools/) l
 # Markdown Quality
 
 | Command              | Description                            |
-| -------------------- | -------------------------------------- |
+|----------------------|----------------------------------------|
 | `make mdlint`        | Run markdownlint on all Markdown files |
 | `make mdlint-fix`    | Run markdownlint with auto-fix         |
 | `make codespell`     | Check spelling in manuscript           |
@@ -179,11 +185,11 @@ Interactive tool to generate tag messages and optionally create Git tags.
 
 # Cleanup
 
-| Command              | Description                              |
-| -------------------- | ---------------------------------------- |
-| `make clean`         | Remove output, backups, and cache files  |
-| `make clean-venv`    | Remove the Poetry virtual environment    |
-| `make clean-git-cache`| Remove the git cache                    |
+| Command                | Description                             |
+|------------------------|-----------------------------------------|
+| `make clean`           | Remove output, backups, and cache files |
+| `make clean-venv`      | Remove the Poetry virtual environment   |
+| `make clean-git-cache` | Remove the git cache                    |
 
 ---
 

@@ -1,10 +1,12 @@
 # How to Write a Book: Step-by-Step Guide
 
-This guide provides a structured approach to starting a new book project using provided scripts. Follow these steps to set up your project, write content, and generate various book formats.
+This guide provides a structured approach to starting a new book project using provided scripts. Follow these steps to
+set up your project, write content, and generate various book formats.
 
 ---
 
 ## 1. Install Required Software
+
 Before you start, install the necessary tools:
 
 ### Linux (Ubuntu/Debian)
@@ -30,7 +32,8 @@ brew install pandoc calibre
 
 ## 2. Create a New Book Project
 
-✅ Precondition: You’ve already created your own repository based on this [template](https://github.com/astrapi69/write-book-template/wiki#1%EF%B8%8F%E2%83%A3-create-your-book-repository-from-this-template).
+✅ Precondition: You’ve already created your own repository based on
+this [template](https://github.com/astrapi69/write-book-template/wiki#1%EF%B8%8F%E2%83%A3-create-your-book-repository-from-this-template).
 
 Run the following script to automatically generate a well-structured directory layout for your book project:
 
@@ -82,6 +85,7 @@ manuscript/chapters/01-introduction.md
 ---
 
 ## 4. Add Metadata and Style
+
 Edit `config/metadata.yaml` and `config/styles.css` to customize your book's metadata and style.
 
 Example metadata:
@@ -117,6 +121,7 @@ Outputs will be in the `output/` directory:
 ---
 
 ## 6. Preview and Edit
+
 - Open `output/book.pdf` for a preview.
 - Modify content in `manuscript/chapters/` as needed.
 - Re-run the export script to regenerate outputs.
@@ -124,21 +129,26 @@ Outputs will be in the `output/` directory:
 ---
 
 ## 7. Publish Your Book
+
 Once you're satisfied:
+
 - **Print it:** Upload `book.pdf` to a printing service like Amazon KDP.
 - **Ebooks:** Upload `book.epub` and `book.mobi` to Kindle Direct Publishing or other platforms.
 
 ---
 
 ## 8. Additional Book Sections
+
 Enhance your book readability by adding:
+
 - **Preface, Acknowledgments, Epilogue**
 - **Glossary, Bibliography, Appendix**
 - **Index, About the Author**
 
 ---
 
-For detailed usage of the export script, see the [export documentation](https://github.com/astrapi69/write-book-template/wiki/Automatically-Export-Book).
+For detailed usage of the export script, see
+the [export documentation](https://github.com/astrapi69/write-book-template/wiki/Automatically-Export-Book).
 
 ---
 

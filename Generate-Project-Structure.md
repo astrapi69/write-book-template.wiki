@@ -1,6 +1,7 @@
 # Overview
 
-For writing a book, an organized directory structure helps manage content, references, and publishing formats efficiently. Below is the recommended structure:
+For writing a book, an organized directory structure helps manage content, references, and publishing formats
+efficiently. Below is the recommended structure:
 
 ```
 book-project/
@@ -44,26 +45,27 @@ book-project/
 ## Explanation
 
 1. **`manuscript/`**
-    Contains the main content organized into:
+   Contains the main content organized into:
     * `chapters/` - Numbered chapter files in Markdown
     * `front-matter/` - TOC, preface, foreword
     * `back-matter/` - Epilogue, glossary, bibliography, imprint, etc.
 
 2. **`assets/`**
-    Stores images, covers, fonts, and Pandoc templates.
+   Stores images, covers, fonts, and Pandoc templates.
 
 3. **`config/`**
-    Project configuration files:
+   Project configuration files:
     * `metadata.yaml` - Book metadata (title, author, language)
-    * `export-settings.yaml` - Section order per book type, format settings
+    * `export-settings.yaml` - Section order per book type, format settings, and export defaults (output_file, lang,
+      etc.)
     * `voice-settings.yaml` - TTS voice and language for audiobook generation
     * `init-settings.yaml` - Customizable project structure for init-bp (directories, files, excludes)
 
 4. **`output/`**
-    All exported formats (PDF, EPUB, DOCX, HTML, Markdown) are saved here.
+   All exported formats (PDF, EPUB, DOCX, HTML, Markdown) are saved here.
 
 5. **`pyproject.toml`**
-    Declares `manuscripta` and `manuscript-tools` as dependencies. All CLI commands are provided by these libraries.
+   Declares `manuscripta` and `manuscript-tools` as dependencies. All CLI commands are provided by these libraries.
 
 * * *
 
@@ -100,6 +102,7 @@ To add new directories (e.g. `exercises/`), simply create them manually:
 mkdir -p manuscript/exercises
 ```
 
-The export pipeline only processes sections listed in `config/export-settings.yaml`, so custom directories won't interfere unless you explicitly add them to the section order.
+The export pipeline only processes sections listed in `config/export-settings.yaml`, so custom directories won't
+interfere unless you explicitly add them to the section order.
 
 * * *

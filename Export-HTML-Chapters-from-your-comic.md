@@ -79,16 +79,15 @@ export-comic = "scripts.full_export_comic:main"
 <hr>
 <h2>📦 CLI Options</h2>
 
-Argument | Description | Default
--- | -- | --
---chapter-dir | Folder with individual .html chapter files | ./manuscript/chapters
---output-html | Path to the final combined HTML file | ./output/nasenbohrer-komplett.html
---output-pdf | Path to the optional PDF output file | ./output/nasenbohrer-komplett.pdf
---stylesheet | Path to the CSS file used for HTML styling | config/comic.css
---title | HTML page title | "Die Nasenbohrer-Chroniken"
---lang | HTML lang attribute | de
---pdf | Add this flag to also generate a PDF via Pandoc | (optional)
-
+ Argument      | Description                                     | Default                            
+---------------|-------------------------------------------------|------------------------------------
+ --chapter-dir | Folder with individual .html chapter files      | ./manuscript/chapters              
+ --output-html | Path to the final combined HTML file            | ./output/nasenbohrer-komplett.html 
+ --output-pdf  | Path to the optional PDF output file            | ./output/nasenbohrer-komplett.pdf  
+ --stylesheet  | Path to the CSS file used for HTML styling      | config/comic.css                   
+ --title       | HTML page title                                 | "Die Nasenbohrer-Chroniken"        
+ --lang        | HTML lang attribute                             | de                                 
+ --pdf         | Add this flag to also generate a PDF via Pandoc | (optional)                         
 
 <hr>
 <h2>📄 PDF Export Requirements</h2>
@@ -111,9 +110,11 @@ Argument | Description | Default
 
 # 🧩 `full_export_comic.py` – Combine HTML Chapters & Export to PDF
 
-This script is part of the `manuscripta` library and is used to **merge multiple HTML comic chapters into a single, styled HTML file** – and optionally convert it to a PDF using Pandoc.
+This script is part of the `manuscripta` library and is used to **merge multiple HTML comic chapters into a single,
+styled HTML file** – and optionally convert it to a PDF using Pandoc.
 
-It was developed for the project **“Die Nasenbohrer-Chroniken”** but can be reused for any HTML-based comic chapter structure.
+It was developed for the project **“Die Nasenbohrer-Chroniken”** but can be reused for any HTML-based comic chapter
+structure.
 
 ---
 
@@ -201,14 +202,14 @@ poetry run export-comic \
 
 ## 📦 CLI Options
 
-| Argument        | Description                                     | Default                              |
-| --------------- | ----------------------------------------------- | ------------------------------------ |
-| `--chapter-dir` | Folder with individual `.html` chapter files    | `./manuscript/chapters`              |
-| `--output-html` | Path to the final combined HTML file            | `./output/nasenbohrer-komplett.html` |
-| `--output-pdf`  | Path to the optional PDF output file            | `./output/nasenbohrer-komplett.pdf`  |
-| `--stylesheet`  | Path to the CSS file used for HTML styling      | `config/comic.css`                   |
-| `--title`       | HTML page title                                 | `"Die Nasenbohrer-Chroniken"`        |
-| `--lang`        | HTML `lang` attribute                           | `de`                                 |
+| Argument        | Description                                                            | Default                              |
+|-----------------|------------------------------------------------------------------------|--------------------------------------|
+| `--chapter-dir` | Folder with individual `.html` chapter files                           | `./manuscript/chapters`              |
+| `--output-html` | Path to the final combined HTML file                                   | `./output/nasenbohrer-komplett.html` |
+| `--output-pdf`  | Path to the optional PDF output file                                   | `./output/nasenbohrer-komplett.pdf`  |
+| `--stylesheet`  | Path to the CSS file used for HTML styling                             | `config/comic.css`                   |
+| `--title`       | HTML page title                                                        | `"Die Nasenbohrer-Chroniken"`        |
+| `--lang`        | HTML `lang` attribute                                                  | `de`                                 |
 | `--pdf`         | Add this flag to also generate a PDF via [Pandoc](https://pandoc.org/) | *(optional)*                         |
 
 ---
@@ -239,57 +240,59 @@ At a glance
 -----------
 
 * Test runner: **pytest**
-    
+
 * Coverage: **pytest‑cov**
-    
+
 * Primary target: the `manuscripta` comic export module
-    
+
 * CI quality gates (recommended):
-    
+
     * **Lines** ≥ 90%
-        
+
     * **Branches** ≥ 80%
-        
+
     * **No** uncovered critical paths (error handling, sorting, extraction)
-        
 
 * * *
 
 1) Use‑case coverage matrix
+
 ---------------------------
 
 ### 1.1 `combine_html_chapters()`
 
-| Use case | Test file | Test(s) |
-| --- | --- | --- |
-| Numeric sorting by prefix (then filename) | `tests/test_full_export_comic_combine.py` | `test_sorting_by_numeric_prefix_then_name` |
-| Extract only `<body>` content from chapters | `tests/test_full_export_comic_combine.py` | `test_combines_html_extracts_bodies` |
-| Fallback: include whole file if no `<body>` | `tests/test_full_export_comic_combine.py` | `test_includes_whole_file_when_no_body` |
-| Error: missing chapter directory | `tests/test_full_export_comic_combine.py` | `test_raises_when_no_html_or_missing_dir` |
-| Error: directory exists but no `.html` files | `tests/test_full_export_comic_combine.py` | `test_raises_when_no_html_or_missing_dir` |
-| Writes HTML shell (doctype, lang, meta, stylesheet, title) | `tests/test_full_export_comic_combine.py` | `test_combines_html_extracts_bodies` |
-| Appends chapter markers for debug | `tests/test_full_export_comic_combine.py` | `test_combines_html_extracts_bodies` |
+| Use case                                                   | Test file                                 | Test(s)                                    |
+|------------------------------------------------------------|-------------------------------------------|--------------------------------------------|
+| Numeric sorting by prefix (then filename)                  | `tests/test_full_export_comic_combine.py` | `test_sorting_by_numeric_prefix_then_name` |
+| Extract only `<body>` content from chapters                | `tests/test_full_export_comic_combine.py` | `test_combines_html_extracts_bodies`       |
+| Fallback: include whole file if no `<body>`                | `tests/test_full_export_comic_combine.py` | `test_includes_whole_file_when_no_body`    |
+| Error: missing chapter directory                           | `tests/test_full_export_comic_combine.py` | `test_raises_when_no_html_or_missing_dir`  |
+| Error: directory exists but no `.html` files               | `tests/test_full_export_comic_combine.py` | `test_raises_when_no_html_or_missing_dir`  |
+| Writes HTML shell (doctype, lang, meta, stylesheet, title) | `tests/test_full_export_comic_combine.py` | `test_combines_html_extracts_bodies`       |
+| Appends chapter markers for debug                          | `tests/test_full_export_comic_combine.py` | `test_combines_html_extracts_bodies`       |
 
 ### 1.2 `export_pdf_from_html()`
 
-| Use case | Test file | Test(s) |
-| --- | --- | --- |
-| Pandoc invocation success path (mocked) | `tests/test_full_export_comic_pdf.py` | `test_export_pdf_success_invokes_pandoc` |
-| Failure path returns `False` on `CalledProcessError` | `tests/test_full_export_comic_pdf.py` | `test_export_pdf_failure_returns_false` |
-| Custom engine/fonts/extra args passthrough | _(implicit via args inspected in success test)_ | `test_export_pdf_success_invokes_pandoc` |
+| Use case                                             | Test file                                       | Test(s)                                  |
+|------------------------------------------------------|-------------------------------------------------|------------------------------------------|
+| Pandoc invocation success path (mocked)              | `tests/test_full_export_comic_pdf.py`           | `test_export_pdf_success_invokes_pandoc` |
+| Failure path returns `False` on `CalledProcessError` | `tests/test_full_export_comic_pdf.py`           | `test_export_pdf_failure_returns_false`  |
+| Custom engine/fonts/extra args passthrough           | _(implicit via args inspected in success test)_ | `test_export_pdf_success_invokes_pandoc` |
 
 ### 1.3 CLI (`main()`)
 
-| Use case | Test file | Test(s) |
-| --- | --- | --- |
-| HTML‑only run completes and writes output | `tests/test_full_export_comic_cli.py` | `test_cli_main_success_html_only` |
-| Exit codes: 1 on combine error, 2 on PDF error | _(add when CLI error paths are needed)_ | — |
+| Use case                                       | Test file                               | Test(s)                           |
+|------------------------------------------------|-----------------------------------------|-----------------------------------|
+| HTML‑only run completes and writes output      | `tests/test_full_export_comic_cli.py`   | `test_cli_main_success_html_only` |
+| Exit codes: 1 on combine error, 2 on PDF error | _(add when CLI error paths are needed)_ | —                                 |
 
-> Tip: If you add a CLI flag later (e.g., `--extra-pandoc "-V geometry=margin=2cm"`), add a focused test to confirm argv parsing and propagation to `export_pdf_from_html()`.
+> Tip: If you add a CLI flag later (e.g., `--extra-pandoc "-V geometry=margin=2cm"`), add a focused test to confirm argv
+> parsing and propagation to `export_pdf_from_html()`.
 
 * * *
 
 2) How to run tests & coverage
+
 ------------------------------
 
 ### With Poetry
@@ -315,6 +318,7 @@ poetry run pytest --cov=manuscripta --cov-report=html
 * * *
 
 3) Quality gates (recommended)
+
 ------------------------------
 
 Add to CI (e.g., GitHub Actions):
@@ -327,49 +331,49 @@ poetry run pytest \
 ```
 
 * **Lines ≥ 90%** overall.
-    
+
 * Keep **branch coverage ≥ 80%** (add `--cov-branch` if you want to enforce it).
-    
+
 * Ensure error paths and edge cases are covered (see checklist below).
-    
 
 * * *
 
 4) Common pitfalls & how we test them
+
 -------------------------------------
 
 * **External tools (Pandoc):** We **mock** `subprocess.run` to avoid slow/flaky PDF exports.
-    
+
 * **HTML variability:** `_extract_body()` tolerates attributes/whitespace. Tests include:
-    
+
     * Proper `<body>` extraction
-        
+
     * **Fallback** to entire file if no `<body>` is found
-        
+
 * **Sorting stability:** Numeric prefix first, then filename. Covered by `test_sorting_by_numeric_prefix_then_name`.
-    
 
 * * *
 
 5) Adding new tests (checklist)
+
 -------------------------------
 
-*  Identify the **user-visible behavior** (new flag, new error, new output).
-    
-*  Unit‑test the **pure function** if possible (no I/O).
-    
-*  If I/O or external tool is involved, **mock** it (`unittest.mock.patch`).
-    
-*  Include **at least one** negative/error path test.
-    
-*  Update this page’s **Use‑case coverage matrix**.
-    
-*  Keep coverage thresholds **green** in CI.
-    
+* Identify the **user-visible behavior** (new flag, new error, new output).
+
+* Unit‑test the **pure function** if possible (no I/O).
+
+* If I/O or external tool is involved, **mock** it (`unittest.mock.patch`).
+
+* Include **at least one** negative/error path test.
+
+* Update this page’s **Use‑case coverage matrix**.
+
+* Keep coverage thresholds **green** in CI.
 
 * * *
 
 6) FAQ
+
 ------
 
 **Q: Do I need Pandoc installed to run tests?**  
@@ -384,6 +388,7 @@ A: Call `fec.main([...])` with an explicit list (see `test_cli_main_success_html
 * * *
 
 7) Badge (optional)
+
 -------------------
 
 If you push coverage to a service (Codecov/Coveralls), add a badge here. Example (Codecov):
@@ -395,13 +400,13 @@ If you push coverage to a service (Codecov/Coveralls), add a badge here. Example
 * * *
 
 8) Related pages
+
 ----------------
 
 * **Build & Export** (how to run HTML/PDF exports)
-    
+
 * **Contribution Guide** (coding style, commit messages, PR checklist)
-    
+
 * **Troubleshooting** (Pandoc, LaTeX, fonts)
-    
 
 * * *

@@ -1,6 +1,7 @@
 # Overview & Usage
 
-The script replace_md_bullet_points.py replaces Markdown list markers (`-` or `*`) with the typographic bullet `•`, preserving structure and optionally adding Markdown hard-breaks (two trailing spaces).
+The script replace_md_bullet_points.py replaces Markdown list markers (`-` or `*`) with the typographic bullet `•`,
+preserving structure and optionally adding Markdown hard-breaks (two trailing spaces).
 It is designed to normalize Markdown formatting without touching fenced code blocks.
 
 ---
@@ -11,8 +12,8 @@ It is designed to normalize Markdown formatting without touching fenced code blo
 
 * Converts:
 
-  * `- Item` → `• Item␠␠`
-  * `* Item` → `• Item␠␠`
+    * `- Item` → `• Item␠␠`
+    * `* Item` → `• Item␠␠`
 * Preserves **multi-line list items**
 * Adds **hard-breaks** to all list lines (default)
 * Ignores fenced code blocks (` ``` `)
@@ -45,9 +46,9 @@ Key mechanisms:
 
 * Tracks:
 
-  * `in_list` – whether a list is active
-  * `last_list_indent` – indentation of the current bullet
-  * `in_code_block` – toggled by encountering ` ``` `
+    * `in_list` – whether a list is active
+    * `last_list_indent` – indentation of the current bullet
+    * `in_code_block` – toggled by encountering ` ``` `
 
 ### List-processing rules
 
@@ -57,8 +58,8 @@ Key mechanisms:
 2. **Continuation line**
    Treated as part of the bullet item if:
 
-   * indentation increases
-   * line is not empty
+    * indentation increases
+    * line is not empty
 
 3. **List termination**
    Any unindented or empty line resets state.

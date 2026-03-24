@@ -2,21 +2,21 @@
 
 ### Overview
 
-The `convert_images` tool transforms all Markdown image references (`![alt](src "title")`) into semantic HTML `<figure>` blocks with captions.  
+The `convert_images` tool transforms all Markdown image references (`![alt](src "title")`) into semantic HTML `<figure>`
+blocks with captions.  
 It works both on **single files** and **entire directories** (recursive, e.g. `manuscript/`).
 
 ### Why?
 
 * Provides semantic HTML (`<figure>` + `<figcaption>`) for better accessibility.
-    
+
 * Captions are automatically taken from the image title (if present), otherwise from the alt text.
-    
+
 * Keeps code snippets safe: ignores images inside fenced code blocks (```/~~~) and inline code (`` ` ``).
-    
+
 * Reference-style images (`![alt][id]` + `[id]: url "title"`) are fully supported.
-    
+
 * Designed for book projects where images need consistent and accessible formatting.
-    
 
 * * *
 
@@ -85,17 +85,16 @@ poetry run convert-images manuscript --backup
 Unit tests ensure:
 
 * Inline & reference-style images are converted.
-    
+
 * Captions prefer the title, fallback to alt text.
-    
+
 * Angle-bracket URLs (`<file with spaces.png>`) are handled.
-    
+
 * Images in code blocks or inline code are ignored.
-    
+
 * Directory recursion works across nested folders.
-    
+
 * Backup handling (`--backup`) works correctly.
-    
 
 Run all tests with Poetry:
 

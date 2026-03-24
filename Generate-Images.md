@@ -4,29 +4,28 @@
 **Updated for:**
 
 * ✅ Default paths for prompt file and output directory
-    
+
 * ✅ Chapter-based prompts
-    
+
 * ✅ Character profile injection
-    
+
 * ✅ Style override support
-    
+
 * ✅ CLI overrides (e.g., API key)
-    
+
 * ✅ Auto-skip existing images
-    
 
 * * *
 
 📌 Overview
 -----------
 
-| Task | File / Script | Description |
-| --- | --- | --- |
-| 🧠 Generate images | the `generate-images` CLI command | Creates images using DeepAI based on structured JSON prompt files |
-| ✍️ Inject into chapters | the `inject-images` CLI command | Inserts `![image](...)` tags into Markdown files |
-| 🧰 Character descriptions | `character_profiles.json` (managed by manuscripta) | Stores reusable character descriptions for image prompts |
-| 🧰 Prompt JSON file | `image_prompts.json` (managed by manuscripta) | Default prompt template with chapters, characters, and prompts |
+| Task                      | File / Script                                      | Description                                                       |
+|---------------------------|----------------------------------------------------|-------------------------------------------------------------------|
+| 🧠 Generate images        | the `generate-images` CLI command                  | Creates images using DeepAI based on structured JSON prompt files |
+| ✍️ Inject into chapters   | the `inject-images` CLI command                    | Inserts `![image](...)` tags into Markdown files                  |
+| 🧰 Character descriptions | `character_profiles.json` (managed by manuscripta) | Stores reusable character descriptions for image prompts          |
+| 🧰 Prompt JSON file       | `image_prompts.json` (managed by manuscripta)      | Default prompt template with chapters, characters, and prompts    |
 
 * * *
 
@@ -53,21 +52,18 @@ project-root/
 --------
 
 1. **Install dependencies**
-    
 
 ```bash
 poetry install
 ```
 
 2. **Set your DeepAI API key in `.env`**
-    
 
 ```dotenv
 DEEPAI_API_KEY=your_deepai_key_here
 ```
 
 3. **Optional: Register CLI shortcuts**
-    
 
 ```toml
 the manuscripta library
@@ -80,7 +76,8 @@ inject-images = "scripts.inject_images:main"
 🧠 Step 1: Create Prompt JSON File
 ----------------------------------
 
-The file must define a `style` and a list of `chapters`. Each chapter contains image prompts with optional character references.
+The file must define a `style` and a list of `chapters`. Each chapter contains image prompts with optional character
+references.
 
 Example (`image_prompts.json` (managed by manuscripta)):
 
@@ -136,9 +133,8 @@ poetry run generate-images
 This uses:
 
 * Prompt file: `image_prompts.json` (managed by manuscripta)
-    
+
 * Output directory: `assets/illustrations`
-    
 
 ### 🧾 With Custom Prompt File or Output Directory
 
@@ -197,14 +193,13 @@ Adds image markdown like:
 ------
 
 * Use consistent filenames like `holiday_ch1_01_arrival.png`
-    
+
 * Define default prompt styles to unify your visual output
-    
+
 * Separate characters from prompts for modularity
-    
+
 * Use `--api-key` to override or rotate credentials
-    
+
 * Works great with `inject-images` and Pandoc/HTML exporters
-    
 
 * * *

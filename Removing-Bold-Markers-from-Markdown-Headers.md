@@ -1,6 +1,7 @@
 ### Overview
 
-**`unbold_md_headers.py`** is a command-line utility that removes Markdown bold markers (`**...**`) from header lines — for example:
+**`unbold_md_headers.py`** is a command-line utility that removes Markdown bold markers (`**...**`) from header lines —
+for example:
 
 ```markdown
 ### **From Paper to Practice**
@@ -13,13 +14,15 @@ becomes
 ```
 
 This keeps Markdown headers consistent and avoids unwanted double emphasis.
-The script is safe, fast, and works perfectly in automation pipelines (e.g. Pandoc, GitHub Pages, or book-generation scripts).
+The script is safe, fast, and works perfectly in automation pipelines (e.g. Pandoc, GitHub Pages, or book-generation
+scripts).
 
 ---
 
 ### 💡 Why This Script Exists
 
-When Markdown is generated automatically (e.g. from AI models, converters, or copy-pasted sources), it often includes bold text in headers.
+When Markdown is generated automatically (e.g. from AI models, converters, or copy-pasted sources), it often includes
+bold text in headers.
 While visually harmless, it breaks Markdown formatting and semantic consistency.
 
 Example before cleanup:
@@ -41,7 +44,7 @@ After cleanup:
 ### 🛠️ Features
 
 | Feature                   | Description                                                |
-| ------------------------- | ---------------------------------------------------------- |
+|---------------------------|------------------------------------------------------------|
 | 🎯 **Header detection**   | Detects and fixes Markdown headers (`#` to `######`) only. |
 | ⚙️ **Level filtering**    | Limit cleanup to specific header levels (e.g. `###` only). |
 | 📂 **Paths support**      | Process one file, multiple files, or entire directories.   |
@@ -90,7 +93,7 @@ poetry run unbold-md-headers [options]
 #### **Positional argument: `paths`**
 
 | Parameter | Description                                                                                                 |
-| --------- | ----------------------------------------------------------------------------------------------------------- |
+|-----------|-------------------------------------------------------------------------------------------------------------|
 | `paths`   | One or more file or directory paths to process. If omitted, the current directory (`.`) is used by default. |
 
 **Examples:**
@@ -111,7 +114,7 @@ unbold-md-headers ./docs
 #### **Options**
 
 | Option              | Description                                                                               |
-| ------------------- | ----------------------------------------------------------------------------------------- |
+|---------------------|-------------------------------------------------------------------------------------------|
 | `-r`, `--recursive` | Recursively scan all subdirectories.                                                      |
 | `-e`, `--ext`       | Comma-separated list of file extensions to include. Default: `.md,.markdown`.             |
 | `-L`, `--levels`    | Restrict cleanup to certain header levels (e.g. `3` or `2,3,4`). Default: all levels 1–6. |

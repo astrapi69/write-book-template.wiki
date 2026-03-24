@@ -1,7 +1,8 @@
 📘 Chapter File Generator
 =========================
 
-This tool helps you **automatically create empty Markdown files** for chapters (or scenes, parts, lessons—your choice) in your book project. It is designed to work with a typical structure like:
+This tool helps you **automatically create empty Markdown files** for chapters (or scenes, parts, lessons—your choice)
+in your book project. It is designed to work with a typical structure like:
 
 ```
 your-project/
@@ -12,7 +13,8 @@ your-project/
 │       └── ...
 ```
 
-The script is written in **Python**, designed for use with **Poetry**, and includes a command-line interface for convenience.
+The script is written in **Python**, designed for use with **Poetry**, and includes a command-line interface for
+convenience.
 
 * * *
 
@@ -20,19 +22,18 @@ The script is written in **Python**, designed for use with **Poetry**, and inclu
 ----------
 
 * ✅ **Flexible filenames via `--name-pattern`** (e.g. `{num:02d}-scene.md`, `{num}-part.md`)
-    
+
 * ✅ **Autodetects the next number** based on your chosen pattern
-    
+
 * ✅ Optional **manual start** via `--start`
-    
+
 * ✅ **Dry-run mode** to preview without writing files
-    
+
 * ✅ Ensures the `manuscript/chapters/` directory exists
-    
+
 * ✅ Clean **Poetry CLI** integration
-    
+
 * ✅ Works with default or custom **project root**
-    
 
 > ℹ️ The `--name-pattern` **must include** a `{num}` placeholder (with optional formatting like `:02d`).  
 > Examples: `{num:02d}-chapter.md`, `{num:03d}_scene.md`, `{num}-part.md`
@@ -63,9 +64,8 @@ If no `--project-dir` is provided, files are created under:
 -----------------------
 
 1. Ensure `manuscripta` is installed via `poetry install`.
-    
+
 2. Register the CLI entry in `pyproject.toml`:
-    
 
 ```toml
 the manuscripta library
@@ -73,7 +73,6 @@ create-chapters = "scripts.create_chapters:main"
 ```
 
 3. Run `poetry install` if needed.
-    
 
 You can now invoke it from anywhere inside your project:
 
@@ -169,13 +168,13 @@ Shows what would be created without touching the filesystem.
 ---------------
 
 1. Builds the target directory: `<project-root>/manuscript/chapters/` (or under `--project-dir`).
-    
+
 2. **Parses your `--name-pattern`** and converts it to a regex so it can detect existing files that match the pattern.
-    
-3. If `--start` is omitted, it **finds the highest existing number** that matches the pattern and continues from there; otherwise it uses your `--start`.
-    
+
+3. If `--start` is omitted, it **finds the highest existing number** that matches the pattern and continues from there;
+   otherwise it uses your `--start`.
+
 4. Creates empty Markdown files using your pattern (e.g., `{num:02d}-chapter.md` → `03-chapter.md`).
-    
 
 > 🔐 Safety: Existing files are not overwritten—`touch(exist_ok=True)` is used.
 
@@ -231,13 +230,12 @@ Creates:
 --------------
 
 * The pattern **must** contain `{num}` (optionally formatted like `{num:02d}`).
-    
+
 * To include a literal brace in your pattern, **double it** (e.g., `{{` or `}}`) due to `str.format` rules.
-    
+
 * Non-matching files in the folder are **ignored** during autodetection.
-    
+
 * Use `--dry-run` to validate your pattern and the planned filenames before creation.
-    
 
 * * *
 
@@ -247,15 +245,14 @@ Creates:
 A pytest suite covers:
 
 * default vs. custom project dirs
-    
+
 * autodetection of the next number based on your pattern
-    
+
 * explicit `--start` behavior
-    
+
 * dry-run behavior
-    
+
 * pattern validation (missing `{num}` raises an error)
-    
 
 * * *
 

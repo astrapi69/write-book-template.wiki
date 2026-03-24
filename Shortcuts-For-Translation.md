@@ -1,14 +1,14 @@
 🌍 Translation Shortcuts (`shortcuts_translate.py`)
 ===================================================
 
-This module provides shortcut commands to translate your book manuscript using the **DeepL API**. You can translate between supported languages via the command line or predefined functions.
+This module provides shortcut commands to translate your book manuscript using the **DeepL API**. You can translate
+between supported languages via the command line or predefined functions.
 
 Shortcuts are implemented in:
 
 * ✅ `translate shortcuts CLI` (dispatcher + shortcut functions)
-    
+
 * 🧩 Uses the `translate-book-deepl` command from manuscripta internally
-    
 
 * * *
 
@@ -47,13 +47,13 @@ poetry run translate-en-de
 📋 Translation Shortcut Overview
 --------------------------------
 
-| Poetry Shortcut | Python Function | Description |
-| --- | --- | --- |
-| `translate` | `translate()` | General CLI for custom source/target languages |
-| `translate-de-en` | `translate_manuscript_from_german_to_english()` | German → English |
-| `translate-en-de` | `translate_manuscript_to_german()` | English → German |
-| `translate-en-es` | `translate_manuscript_from_english_to_spanish()` | English → Spanish |
-| `translate-de-es` | `translate_manuscript_from_german_to_spanish()` | German → Spanish |
+| Poetry Shortcut   | Python Function                                  | Description                                    |
+|-------------------|--------------------------------------------------|------------------------------------------------|
+| `translate`       | `translate()`                                    | General CLI for custom source/target languages |
+| `translate-de-en` | `translate_manuscript_from_german_to_english()`  | German → English                               |
+| `translate-en-de` | `translate_manuscript_to_german()`               | English → German                               |
+| `translate-en-es` | `translate_manuscript_from_english_to_spanish()` | English → Spanish                              |
+| `translate-de-es` | `translate_manuscript_from_german_to_spanish()`  | German → Spanish                               |
 
 > 📂 Default folder: `manuscript/`  
 > You can override with `--dir your_folder` in generic mode.
