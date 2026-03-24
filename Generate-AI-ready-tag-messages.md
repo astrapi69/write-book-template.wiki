@@ -497,10 +497,12 @@ poetry run make-tag-message --help
 ```python
 # Test log filtering
 from scripts.make_tag_message import LogProcessor
+
 filtered = LogProcessor.filter_log(raw_log, ["merge", "wip"])
 
 # Test git operations
-from scripts.make_tag_message import GitOperations  
+from scripts.make_tag_message import GitOperations
+
 last_tag = GitOperations.get_last_tag("develop-de", "*-de")
 ```
 

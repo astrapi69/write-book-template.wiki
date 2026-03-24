@@ -29,6 +29,7 @@ Example before cleanup:
 
 ```markdown
 # **Introduction**
+
 ### **From Paper to Practice**
 ```
 
@@ -36,6 +37,7 @@ After cleanup:
 
 ```markdown
 # Introduction
+
 ### From Paper to Practice
 ```
 

@@ -70,11 +70,12 @@ poetry run convert-images manuscript --backup
 **Converted HTML**
 
 ```html
+
 <figure>
-  <img src="images/cat.png" alt="A cute cat" />
-  <figcaption>
-    <em>Fluffy cat</em>
-  </figcaption>
+    <img src="images/cat.png" alt="A cute cat"/>
+    <figcaption>
+        <em>Fluffy cat</em>
+    </figcaption>
 </figure>
 ```
 

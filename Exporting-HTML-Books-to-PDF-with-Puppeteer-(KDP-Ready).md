@@ -267,8 +267,9 @@ If you see an error like this:
 ```markdown
 Error: Cannot find module 'puppeteer'  
 Require stack:
+
 * /your/path/export-printable-book-pdf.js
-...
+  ...
 ```
 
 ✅ **Solution**: Run the following command in the same folder where your export scripts are located:
@@ -313,7 +314,7 @@ Or add this to the top of your script:
 ```js
 const fs = require('fs');
 const path = require('path');
-fs.mkdirSync(path.resolve(__dirname, '../output'), { recursive: true });
+fs.mkdirSync(path.resolve(__dirname, '../output'), {recursive: true});
 ```
 
 > 💡 Tip: Always ensure your output directory exists before writing a PDF file.

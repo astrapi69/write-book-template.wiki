@@ -109,7 +109,7 @@ poetry run replace-md-bullet-points .
       name: Replace Markdown bullet points with •
       entry: poetry run replace-md-bullet-points .
       language: system
-      types: [markdown]
+      types: [ markdown ]
 ```
 
 Applies bullet normalization automatically before each commit.

@@ -23,6 +23,7 @@ without a blank line:
 
 ```markdown
 ---
+
 *This text may be misinterpreted by Pandoc*
 ```
 

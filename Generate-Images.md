@@ -89,7 +89,10 @@ Example (`image_prompts.json` (managed by manuscripta)):
       "title": "Chapter 1 – Arrival",
       "prompts": [
         {
-          "character": ["Chris", "Das Auto"],
+          "character": [
+            "Chris",
+            "Das Auto"
+          ],
           "prompt": "driving toward a city sign that says 'Welcome to Ohio', excited faces",
           "filename": "holiday_ch1_01_arrival.png"
         },
