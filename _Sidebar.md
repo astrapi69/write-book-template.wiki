@@ -45,5 +45,5 @@
 
 ---
 
-**Libraries:** 
+**Libraries:**  
 [manuscripta](https://github.com/astrapi69/manuscripta) | [manuscript-tools](https://pypi.org/project/manuscript-tools/)
