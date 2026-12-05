@@ -79,14 +79,36 @@ the [Automatic Book Export](Automatically-Export-Book) page for details.
 
 ---
 
-## Print Versions
+## Print for KDP
 
-| Command               | Description                                   |
-|-----------------------|-----------------------------------------------|
-| `make paperback`      | Export paperback version                      |
-| `make paperback-copy` | Export paperback and copy EPUB to ~/Downloads |
-| `make hardcover`      | Export hardcover version                      |
-| `make hardcover-copy` | Export hardcover and copy EPUB to ~/Downloads |
+The paperback and the hardcover take the same interior: the EPUB set on 6 x 9 in pages (`manuscripta-print-pdf`,
+`config/print.css`) and checked so that nothing runs into the paper edge. Only the cover differs.
+
+| Command               | Description                                                                      |
+|-----------------------|----------------------------------------------------------------------------------|
+| `make paperback`      | Interior PDF, margin check, and the paperback cover for its page count           |
+| `make hardcover`      | The same interior and the hardcover cover at the size in `config/metadata.yaml`  |
+| `make print-interior` | Interior PDF and margin check only, without a cover                              |
+| `make ebook-cover`    | E-book cover with title, from the background `assets/covers/cover.png`           |
+
+Each target exports the e-book first, which empties `output/`, so build both print editions in one call:
+
+```bash
+make paperback hardcover
+```
+
+KDP publishes no formula for the size of a hardcover cover; its cover calculator and its upload check name it for a
+page count. That size and its page count go into `config/metadata.yaml`:
+
+```yaml
+hardcover_cover:
+  size: "14.365x10.417"   # WIDTHxHEIGHT in inches, as KDP names it
+  pages: 267              # the interior KDP named it for
+```
+
+`make hardcover` stops when the interior has another page count; take the size for it from KDP. To try a size
+without writing it down: `make hardcover HARDCOVER_SIZE=WIDTHxHEIGHT`. The system packages the print needs are in the
+README, section "Print for KDP".
 
 ---
 
