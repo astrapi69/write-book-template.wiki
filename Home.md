@@ -59,6 +59,8 @@ Turn your manuscript into publish-ready formats.
 * **[Export HTML Books to PDF (KDP Ready)](Exporting-HTML-Books-to-PDF-with-Puppeteer-%28KDP-Ready%29)** - Print-ready
   PDFs optimized for KDP.
 * **[Shortcuts for Export](Shortcuts-For-Export)** - Streamlined commands for batch exports.
+* **[Editions and Releases](Editions-and-Releases)** - Branches and tags per edition, the release gate
+  `make release-check`, and the steps of a release.
 
 ---
 

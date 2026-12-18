@@ -33,6 +33,7 @@
 * [Export to EPUB 2](https://github.com/astrapi69/write-book-template/wiki/Export-to-EPUB-2)
 * [Pandoc Batch Processor](https://github.com/astrapi69/write-book-template/wiki/Pandoc-Batch-Processor)
 * [Export HTML Books to PDF (KDP Ready)](https://github.com/astrapi69/write-book-template/wiki/Exporting-HTML-Books-to-PDF-with-Puppeteer-(KDP-Ready))
+* [Editions and Releases](https://github.com/astrapi69/write-book-template/wiki/Editions-and-Releases)
 
 ## Audio Tools
 
