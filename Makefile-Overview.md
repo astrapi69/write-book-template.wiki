@@ -177,6 +177,41 @@ Provided by the [manuscript-tools](https://pypi.org/project/manuscript-tools/) l
 
 ---
 
+# Checks and Reviewed Edits
+
+Provided by [manuscripta](https://github.com/astrapi69/manuscripta) 0.14.0 and 0.15.0. None of these is a step of
+`make release-check`; each is run when its subject changed.
+
+| Command                    | Description                                                                                  |
+|----------------------------|----------------------------------------------------------------------------------------------|
+| `make check-links`         | Fetch every outside link of the EPUBs in `output/` (build first: `make ebook`)               |
+| `make kdp-description`     | Check `config/book-description.html` against what KDP takes                                  |
+| `make kdp-description-fix` | Convert `config/book-description.html` in place to what KDP takes                            |
+| `make check-translation`   | Compare the manuscript with its original: `SOURCE_REF=<git ref>` or `SOURCE_DIR=<directory>` |
+| `make apply-edits`         | Apply a reviewed list of replacements: `EDITS=<JSON file>`                                   |
+| `make apply-edits-dry`     | Report whether every edit of `EDITS=<JSON file>` fits, and write nothing                     |
+
+`make check-links` needs the network. A dead link (404, 410, a host name that does not resolve) fails it; with
+`ARGS="--strict"` a link that could not be verified fails it too.
+
+`make check-translation` compares the Markdown files of the manuscript with their original, which lies at a git ref
+(`SOURCE_REF`, for a book whose editions are branches) or in a directory (`SOURCE_DIR`). What differs on purpose
+goes into `config/translation-check.yaml`.
+
+```bash
+make check-translation SOURCE_REF=origin/develop-de
+```
+
+`make apply-edits` takes a JSON file whose paths count from the repository root, and writes no file when one edit
+does not fit. `make apply-edits-dry` tells beforehand whether every edit fits.
+
+```bash
+make apply-edits-dry EDITS=edits.json
+make apply-edits EDITS=edits.json
+```
+
+---
+
 # Project Initialization
 
 Initialize a new book project:
@@ -203,8 +238,9 @@ Creates the full directory and metadata structure.
 | `make epubcheck`     | Validate every EPUB in `output/` with EPUBCheck (build it first: `make ebook`)     |
 | `make tag-message`   | Interactive tool to generate tag messages and optionally create Git tags           |
 
-`make release-check` refuses a working tree with uncommitted changes and stops at the first step that fails. It
-builds the print files the book has the input for: the interior always, the paperback cover when
+`make release-check` refuses a working tree with uncommitted changes and stops at the first step that fails. After
+its steps it looks at the working tree again and fails when they changed it. It builds the print files the book has
+the input for: the interior always, the paperback cover when
 `assets/covers/cover.png` exists, the hardcover files when `config/metadata.yaml` also has `hardcover_cover`.
 [EPUBCheck](https://www.w3.org/publishing/epubcheck/) has to be installed; name its command with
 `EPUBCHECK=<command>` when it is not called `epubcheck`.

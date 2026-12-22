@@ -37,7 +37,9 @@ make release-check
    (`make epubcheck`).
 
 It refuses a working tree with uncommitted changes, since its result stands for a commit, and it stops at the first
-step that fails. Its last line names the commit it passed for.
+step that fails. After its steps it looks at the working tree again: when they changed it (a hook that rewrote a
+file, an export that left a file git does not ignore), it fails, because the result would no longer stand for the
+commit. Its last line names the commit it passed for.
 
 EPUBCheck has to be installed. When its command is not called `epubcheck`, name it:
 
