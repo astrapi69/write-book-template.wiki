@@ -32,7 +32,8 @@ make release-check
 1. every pre-commit hook on all files (`make precommit`);
 2. the e-book and the print files the book has the input for: the interior always (`make print-interior`), the
    paperback cover when `assets/covers/cover.png` exists (`make paperback`), the hardcover files when
-   `config/metadata.yaml` also has `hardcover_cover` (`make paperback hardcover`);
+   `config/metadata.yaml` also has `hardcover_cover` (`make paperback hardcover`); `make print-targets` names
+   which of the three it will be, and the Export workflow takes its print targets from the same place;
 3. [EPUBCheck](https://www.w3.org/publishing/epubcheck/), the EPUB validator of the W3C, on every EPUB in `output/`
    (`make epubcheck`).
 

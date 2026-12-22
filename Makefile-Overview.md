@@ -235,6 +235,7 @@ Creates the full directory and metadata structure.
 | Command              | Description                                                                        |
 |----------------------|------------------------------------------------------------------------------------|
 | `make release-check` | Release gate for a commit: pre-commit on all files, e-book, print files, EPUBCheck |
+| `make print-targets` | Name the print targets this book has the input for                                 |
 | `make epubcheck`     | Validate every EPUB in `output/` with EPUBCheck (build it first: `make ebook`)     |
 | `make tag-message`   | Interactive tool to generate tag messages and optionally create Git tags           |
 
@@ -242,6 +243,8 @@ Creates the full directory and metadata structure.
 its steps it looks at the working tree again and fails when they changed it. It builds the print files the book has
 the input for: the interior always, the paperback cover when
 `assets/covers/cover.png` exists, the hardcover files when `config/metadata.yaml` also has `hardcover_cover`.
+`make print-targets` names them without building anything; the Export workflow asks the same target, so the
+workflow and the local gate build the same files.
 [EPUBCheck](https://www.w3.org/publishing/epubcheck/) has to be installed; name its command with
 `EPUBCHECK=<command>` when it is not called `epubcheck`.
 
