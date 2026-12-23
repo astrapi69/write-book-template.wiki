@@ -156,13 +156,40 @@ Provided by the [manuscript-tools](https://pypi.org/project/manuscript-tools/) l
 | `make ms-check-strict` | All checks (filler, passive, sentence length)  |
 | `make ms-sanitize`     | Sanitize with backup                           |
 | `make ms-sanitize-dry` | Preview sanitization                           |
-| `make ms-quotes`       | Fix German quotation marks                     |
+| `make ms-quotes`       | Fix quotation marks (book's language, backup)  |
 | `make ms-quotes-dry`   | Preview quotation mark fixes                   |
 | `make ms-format`       | Fix broken bold/italic formatting              |
 | `make ms-format-dry`   | Preview formatting fixes                       |
 | `make ms-metrics`      | Word counts and readability                    |
 | `make ms-validate`     | Full pipeline (sanitize + check + readability) |
-| `make ms-validate-fix` | Full pipeline with auto-fix                    |
+| `make ms-validate-fix` | Full pipeline with auto-fix (German books)     |
+
+## Quotation marks follow the book's language
+
+`make ms-quotes` and `make fix-quotes ARGS=<paths>`, and their previews `make ms-quotes-dry` and
+`make fix-quotes-dry ARGS=<paths>`, run the quote command [manuscripta](https://github.com/astrapi69/manuscripta) has
+for the book's language: `fix-german-quotes` (de), `fix-english-quotes` (en), `fix-french-quotes` (fr) or
+`fix-spanish-quotes` (es). `make quotes-command` names it.
+
+The language is the key `language` of `config/metadata.yaml`, else its key `lang`, as the export reads them; `de-DE`
+counts as `de`. `BOOK_LANGUAGE=<code>` stands in for the file.
+
+```bash
+make quotes-command
+make ms-quotes-dry
+make fix-quotes-dry ARGS=manuscript/chapters BOOK_LANGUAGE=fr
+```
+
+No target falls back to German: a missing metadata file, one that names no language, or a language without a quote
+command stops it with a message and exit code 2.
+
+`make ms-quotes` works on the manuscript folder and writes `<file>.bak` beside each file it changes. `make fix-quotes`
+takes its paths from `ARGS` and writes a backup only for a file Git does not track.
+
+`make ms-validate-fix` runs for a German book only: the second phase of its pipeline converts to German quotation
+marks and cannot be left out ([manuscript-tools#24](https://github.com/astrapi69/manuscript-tools/issues/24)). For a
+book in another language it stops before a file is written; run `make ms-sanitize`, `make ms-quotes` and
+`make ms-format` one by one.
 
 ---
 
